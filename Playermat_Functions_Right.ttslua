@@ -1,0 +1,1178 @@
+local InvestigatorSetupId = '581acb'
+local setupVariablesId = 'f9d0b7'
+local ControlPanelVariables = getObjectFromGUID('bf1ea5')
+local PerformInvestigatorSetupId = '5f012d'
+local GlobalVariablesId = '7fc89f'
+local SetupVariablesId = 'f9d0b7'
+local InnsmouthVariablesId = '5c39a4'
+local DunwichVariablesId = '5c39a4'
+local KingsportVariablesId = '5932f9'
+
+local Setup = false
+local currentGuid = ''
+
+function onSave()
+  local stats = {}
+
+  stats.Setup = Setup
+  stats.currentGuid = currentGuid
+
+  return JSON.encode_pretty(stats)
+end
+
+function onLoad(saveState)
+    DeclareButtonsLoadStuff()
+    if saveState ~= "" then
+
+        local data = JSON.decode(saveState)
+
+        Setup = data.Setup
+        currentGuid = data.currentGuid
+    end
+    -- To reset the Mat
+    -- Setup = false
+    if Setup == false then
+        self.createButton(SetupButton_param)
+    else
+        self.createButton(GetToPlayerMarkerBoardButton_param)
+        self.createButton(GetArkhamEncounterButton_param)
+        self.createButton(GetOtherWorldEncounterButton_param)
+        self.createButton(DevourRetireButton_param)
+        self.createButton(GetFirstPlayerMarkerButton_param)
+    end
+end
+
+function DeclareButtonsLoadStuff()
+    SetupButton_param = {
+        click_function = 'SetupInvestigator',
+        function_owner = self,
+        label = "Setup Investigator",
+        position = {-1.09, 0.150000005960464, -0.9},
+        scale = {0.6, 0.6, 0.4},
+        width = 280,
+        height = 50,
+        font_size = 30,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Setup Investigator"
+    }
+
+    GetFirstPlayerMarkerButton_param = {
+        click_function = 'getFirstPlayerMarker',
+        function_owner = self,
+        label = "Get First Player Marker",
+        position = {1.13, 0.15, -0.89},
+        scale = {0.6, 0.6, 0.4},
+        width = 320,
+        height = 10,
+        font_size = 25,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Get First Player Marker"
+    }
+
+    DevourRetireButton_param = {click_function = "RetireDevourInvestigator",
+    function_owner = self,
+    label = "Devour/Retire Investigator",
+    position = {-1.1, 0.1, -0.89},
+    scale = {0.5, 0.5, 0.5},
+    width = 480,
+    height = 50,
+    font_size = 30,
+    tooltip = "Devours/Retires Current Investigator (Removes items)"
+    }
+
+    GetToPlayerMarkerBoardButton_param = {
+        click_function = 'ToFigurine',
+        function_owner = self,
+        label = "Go to Player Marker",
+        position = {0.75, 0.15, -0.89},
+        scale = {0.6, 0.60, 0.40},
+        width = 320,
+        height = 10,
+        font_size = 25,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Go to the Player Marker on Board"
+    }
+
+    GetArkhamEncounterButton_param = {
+        click_function = "getArkhamEncounter",
+        function_owner = self,
+        label = "Get Arkham Encounter",
+        position = {0.35, 0.15, -0.89},
+        scale = {0.6, 0.6, 0.4},
+        width = 320,
+        height = 10,
+        font_size = 25,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Get Arkham Location Encounter Card"
+    }
+
+    GetOtherWorldEncounterButton_param = {
+        click_function = "getOtherWorldEncounter",
+        function_owner = self,
+        label = "Get Other World Encounter",
+        position = {-0.05, 0.150000005960464, -0.89},
+        scale = {0.60, 0.60, 0.4},
+        width = 320,
+        height = 10,
+        font_size = 25,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Get Other World Encounter Card"
+    }
+
+end
+
+function SetupInvestigator()
+
+    InvestigatorSetup = getObjectFromGUID(InvestigatorSetupId)
+
+    local objectsInMatZone = getObjectFromGUID(Mat_Scripting_Zone).getObjects()
+
+    --then you have to loop these objects
+    for _, obj in pairs(objectsInMatZone) do
+
+        guid = obj.getGUID()
+
+        local isInvestigatorSheet = InvestigatorSetup.call('isInvestigatorSheet',guid)
+
+        --{MONEY, Clues, FixedCommon, FixedUnique, FixedSpell, FixedSkill, FixedAlly, FixedSpecial,
+        --  RandomCommon, RandomUnique, RandomSpell, RandomSkill, RandomAlly, RandomSpecial}
+        if isInvestigatorSheet == true then
+            currentGuid = guid
+            local PerformInvestigatorSetup = getObjectFromGUID(PerformInvestigatorSetupId)
+
+            Setup = true
+            onSave()
+            local investigatorSetupTable = InvestigatorSetup.call('getInvestigatorStartTokensById', guid)
+
+            SetupSanity(investigatorSetupTable[1])
+            SetupStamina(investigatorSetupTable[2])
+            SetupMoney(investigatorSetupTable[3])
+            SetupClues(investigatorSetupTable[4])
+
+            setupVariables = getObjectFromGUID(setupVariablesId)
+
+            local FixedCommonItems = InvestigatorSetup.call('getInvestigatorStartCommonById', guid)
+
+            if FixedCommonItems ~= nil then
+                SetupFixedCommonItems(FixedCommonItems)
+            end
+
+            local FixedUniqueItems = InvestigatorSetup.call('getInvestigatorStartUniqueById', guid)
+
+            if FixedUniqueItems ~= nil then
+                SetupFixedUniqueItems(FixedUniqueItems)
+            end
+
+            local FixedSpellItems = InvestigatorSetup.call('getInvestigatorStartSpellById', guid)
+
+            if FixedSpellItems ~= nil then
+                SetupFixedSpellItems(FixedSpellItems)
+            end
+
+            local FixedSkillItems = InvestigatorSetup.call('getInvestigatorStartSkillById', guid)
+
+            if FixedSkillItems ~= nil then
+                SetupFixedSkillItems(FixedSkillItems)
+            end
+
+            local FixedAllyItems = InvestigatorSetup.call('getInvestigatorStartAllyById', guid)
+
+            if FixedAllyItems ~= nil then
+                SetupFixedAllyItems(FixedAllyItems)
+            end
+
+            local FixedSpecialItems = InvestigatorSetup.call('getInvestigatorStartFixedSpecialById', guid)
+
+            if FixedSpecialItems ~= nil then
+                SetupFixedSpecialItems(FixedSpecialItems)
+            end
+
+            local RandomDeckItems = InvestigatorSetup.call('getInvestigatorStartRandomDeckById', guid)
+
+            if RandomDeckItems ~= nil then
+                SetupRandomDeckItems(RandomDeckItems)
+            end
+
+            local RandomSpecialItems = InvestigatorSetup.call('getInvestigatorStartSpecialById', guid)
+
+            if RandomSpecialItems ~= nil then
+                SetupRandomSpecialItems(RandomSpecialItems)
+            end
+            self.clearButtons()
+            self.createButton(GetFirstPlayerMarkerButton_param)
+            self.createButton(GetArkhamEncounterButton_param)
+            self.createButton(GetOtherWorldEncounterButton_param)
+            self.createButton(GetToPlayerMarkerBoardButton_param)
+            self.createButton(DevourRetireButton_param)
+            break
+        end
+
+    end
+end
+
+----------------------------- SETUP Functions ----------------------------------
+
+function SetupMoney(money)
+
+    if money > 0 then
+            dollarBag = getObjectFromGUID(Money_Bag)
+            if dollarBag ~= nil then
+
+            for var=1,money,1 do
+                initialmoney = dollarBag.takeObject({
+                    position = moneyPosition,
+                    rotation = moneyRotation,
+                })
+            end
+        else
+            print("Infinite money bag not found. Perform setup manually.")
+        end
+    end
+end
+function SetupClues(clues)
+
+    if clues > 0 then
+            cluesBag = getObjectFromGUID(clues_Bag_Id)
+            if cluesBag ~= nil then
+
+            for var=1,clues,1 do
+                initialClues = cluesBag.takeObject({
+                    position = cluesPosition,
+                    rotation = cluesRotation
+                })
+            end
+        else
+            print("Infinite Clue bag not found. Perform setup manually.")
+        end
+    end
+end
+
+function SetupStamina(stamina)
+
+    if stamina > 0 then
+            StaminaBag = getObjectFromGUID(StaminaToken)
+            if StaminaBag ~= nil then
+
+            for var=1,stamina,1 do
+                initialStamina = StaminaBag.takeObject({
+                    position = staminaPosition,
+                    rotation = staminaRotation,
+                })
+            end
+        else
+            print("Infinite Stamina bag not found. Perform setup manually.")
+        end
+    end
+end
+
+function SetupSanity(sanity)
+
+    if sanity > 0 then
+            SanityBag = getObjectFromGUID(SanityToken)
+            if SanityBag ~= nil then
+
+            for var=1,sanity,1 do
+                initialSanity = SanityBag.takeObject({
+                    position = sanityPosition,
+                    rotation = sanityRotation,
+                })
+            end
+        else
+            print("Infinite Sanity bag not found. Perform setup manually.")
+        end
+    end
+end
+
+function SetupFixedCommonItems(FixedCommonItems)
+
+    local CommonItemDeckId = setupVariables.call('getBoardCommondeckId')
+    local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
+
+    local CommonItemDeckObjects = CommonItemDeck.getObjects()
+
+    local numberItems = FixedCommonItems[1]
+
+    local nudgeZ = 0
+
+    for var=1,numberItems,1 do
+        local k = var + 1
+        local ItemName = FixedCommonItems[k]
+        foundFixedItem = false
+        for _, obj in pairs(CommonItemDeckObjects) do
+
+            if obj.name == ItemName  then
+                CommonItem = CommonItemDeck.takeObject({
+                    guid = obj.guid,
+                    position = {FixedCommonPosition[1], FixedCommonPosition[2], FixedCommonPosition[3]+nudgeZ},
+                    rotation = FixedCommonRotation,
+                })
+                foundFixedItem = true
+                break
+            end
+        end
+        nudgeZ = nudgeZ + 3
+    end
+
+    -- Yes, It's hammering a solution, but I'm happy with it!
+    -- The foundFixedItem works, since both items are from the same expansion
+    if guid == InvestigatorSetup.getVar('Mark_Harrigan_Sheet') and foundFixedItem == false then
+        local DunwichPlacement = getObjectFromGUID('d05de5')
+        local DunwichRemove = getObjectFromGUID('25872f')
+        local DunwichVariables = getObjectFromGUID('5932f9')
+        DunwichPlacement.call('placeCommon')
+
+        local DunwichCommonDeck = getObjectFromGUID(DunwichVariables.call('getDunwichCommonDeckId'))
+        local DunwichCommonDeckObjects = DunwichCommonDeck.getObjects()
+        for var=1,numberItems,1 do
+            local k = var + 1
+            local ItemName = FixedCommonItems[k]
+            for _, obj in pairs(DunwichCommonDeckObjects) do
+
+                if obj.name == ItemName  then
+                    CommonItem = DunwichCommonDeck.takeObject({
+                        guid = obj.guid,
+                        position = {FixedCommonPosition[1], FixedCommonPosition[2], FixedCommonPosition[3]+nudgeZ},
+                        rotation = FixedCommonRotation,
+                    })
+                    break
+                end
+            end
+            nudgeZ = nudgeZ + 3
+        end
+        Wait.time(function() DunwichRemove.call('DunwichRemove') end,1)
+
+    end
+    -- Yes, It's hammering a solution, but I'm happy with it!
+    -- The foundFixedItem works, since both items are from the same expansion
+    if guid == InvestigatorSetup.getVar('Tony_Morgan_Sheet') and foundFixedItem == false then
+        local 	KingsportPlacement = getObjectFromGUID('674ce4')
+        local KingsportRemove = getObjectFromGUID('358fed')
+        local KingsportVariables = getObjectFromGUID('00ac75')
+        KingsportPlacement.call('placeCommon')
+
+        local KingsportCommonDeck = getObjectFromGUID(KingsportVariables.call('getKingsportCommonDeckId'))
+        local KingsportCommonDeckObjects = KingsportCommonDeck.getObjects()
+        for var=1,numberItems,1 do
+            local k = var + 1
+            local ItemName = FixedCommonItems[k]
+            for _, obj in pairs(KingsportCommonDeckObjects) do
+
+                if obj.name == ItemName  then
+                    CommonItem = KingsportCommonDeck.takeObject({
+                        guid = obj.guid,
+                        position = {FixedCommonPosition[1], FixedCommonPosition[2], FixedCommonPosition[3]+nudgeZ},
+                        rotation = FixedCommonRotation,
+                    })
+                    break
+                end
+            end
+            nudgeZ = nudgeZ + 3
+        end
+        Wait.time(function() KingsportRemove.call('KingsportRemove') end,1)
+    end
+end
+
+function SetupFixedUniqueItems(FixedUniqueItems)
+
+    local UniqueItemDeckId = setupVariables.call('getBoardUniquedeckId')
+    local UniqueItemDeck = getObjectFromGUID(UniqueItemDeckId)
+
+    local UniqueItemDeckObjects = UniqueItemDeck.getObjects()
+
+    local numberItems = FixedUniqueItems[1]
+    foundFixedUniqueItem = false
+
+    local nudgeZ = 0
+
+    for var=1,numberItems,1 do
+        local k = var + 1
+        local ItemName = FixedUniqueItems[k]
+        for _, obj in pairs(UniqueItemDeckObjects) do
+            if obj.name == ItemName  then
+                UniqueItem = UniqueItemDeck.takeObject({
+                    guid = obj.guid,
+                    position = {FixedUniquePosition[1], FixedUniquePosition[2], FixedUniquePosition[3]+nudgeZ},
+                    rotation = FixedUniqueRotation,
+                })
+                foundFixedUniqueItem = true
+                break
+            end
+        end
+        nudgeZ = nudgeZ + 3
+    end
+
+    -- Yes, It's hammering a solution, but I'm happy with it!
+    if guid == InvestigatorSetup.getVar('Jim_Culver_Sheet') and foundFixedUniqueItem == false then
+        local DunwichPlacement = getObjectFromGUID('d05de5')
+        local DunwichRemove = getObjectFromGUID('25872f')
+        local DunwichVariables = getObjectFromGUID('5932f9')
+        DunwichPlacement.call('placeUnique')
+
+        local DunwichUniqueDeck = getObjectFromGUID(DunwichVariables.call('getDunwichUniqueDeckId'))
+        local DunwichUniqueDeckObjects = DunwichUniqueDeck.getObjects()
+
+        nudgeZ = 0
+
+        for var=1,numberItems,1 do
+            local k = var + 1
+            local ItemName = FixedUniqueItems[k]
+            for _, obj in pairs(DunwichUniqueDeckObjects) do
+
+                if obj.name == ItemName  then
+                    UniqueItem = DunwichUniqueDeck.takeObject({
+                        guid = obj.guid,
+                        position = {FixedUniquePosition[1], FixedUniquePosition[2], FixedUniquePosition[3]+nudgeZ},
+                        rotation = FixedUniqueRotation,
+                    })
+                    break
+                end
+            end
+            nudgeZ = nudgeZ + 3
+        end
+        Wait.time(function() DunwichRemove.call('DunwichRemove') end,1)
+
+    end
+    -- Yes, It's hammering a solution, but I'm happy with it!
+    if guid == InvestigatorSetup.getVar('Daisy_Walker_Sheet') and foundFixedUniqueItem == false then
+        local KingsportPlacement = getObjectFromGUID('674ce4')
+        local KingsportRemove = getObjectFromGUID('358fed')
+        local KingsportVariables = getObjectFromGUID('00ac75')
+        KingsportPlacement.call('placeUnique')
+
+        local KingsportUniqueDeck = getObjectFromGUID(KingsportVariables.call('getKingsportUniqueDeckId'))
+        local KingsportUniqueDeckObjects = KingsportUniqueDeck.getObjects()
+
+        nudgeZ = 0
+
+        for var=1,numberItems,1 do
+            local k = var + 1
+            local ItemName = FixedUniqueItems[k]
+            for _, obj in pairs(KingsportUniqueDeckObjects) do
+
+                if obj.name == ItemName  then
+                    UniqueItem = KingsportUniqueDeck.takeObject({
+                        guid = obj.guid,
+                        position = {FixedUniquePosition[1], FixedUniquePosition[2], FixedUniquePosition[3]+nudgeZ},
+                        rotation = FixedUniqueRotation,
+                    })
+                    break
+                end
+            end
+            nudgeZ = nudgeZ + 3
+        end
+        Wait.time(function() KingsportRemove.call('KingsportRemove') end,1)
+
+    end
+end
+
+function SetupFixedSpellItems(FixedSpellItems)
+
+    local SpellItemDeckId = setupVariables.call('getBoardSpellsdeckId')
+    local SpellItemDeck = getObjectFromGUID(SpellItemDeckId)
+
+    local SpellItemDeckObjects = SpellItemDeck.getObjects()
+
+    local numberItems = FixedSpellItems[1]
+
+
+    for var=1,numberItems,1 do
+        local k = var + 1
+        local ItemName = FixedSpellItems[k]
+        for _, obj in pairs(SpellItemDeckObjects) do
+
+            if obj.name == ItemName  then
+                SpellItem = SpellItemDeck.takeObject({
+                    guid = obj.guid,
+                    position = FixedSpellPosition,
+                    rotation = FixedSpellRotation,
+                })
+                break
+            end
+        end
+    end
+end
+
+function SetupFixedSkillItems(FixedSkillItems)
+
+    local SkillItemDeckId = setupVariables.call('getBoardSkillsdeckId')
+    local SkillItemDeck = getObjectFromGUID(SkillItemDeckId)
+
+    local SkillItemDeckObjects = SkillItemDeck.getObjects()
+
+    local numberItems = FixedSkillItems[1]
+
+    local nudgeZ = 0
+
+    for var=1,numberItems,1 do
+        local k = var + 1
+        local ItemName = FixedSkillItems[k]
+        foundFixedSkill = false
+        for _, obj in pairs(SkillItemDeckObjects) do
+            if obj.name == ItemName  then
+                SkillItem = SkillItemDeck.takeObject({
+                    guid = obj.guid,
+                    position = {FixedSkillPosition[1] , FixedSkillPosition[1], FixedSkillPosition[1] + nudgeZ},
+                    rotation = FixedSkillRotation,
+                })
+                foundFixedSkill = true
+                break
+            end
+        end
+        nudgeZ = nudgeZ + 3
+    end
+    -- Yes, It's hammering a solution, but I'm happy with it!
+    -- The foundFixedItem works, since both items are from the same expansion
+    if guid == InvestigatorSetup.getVar('Lily_Chen_Sheet') and foundFixedSkill == false then
+        local KingsportPlacement = getObjectFromGUID('674ce4')
+        local KingsportRemove = getObjectFromGUID('358fed')
+        local KingsportVariables = getObjectFromGUID('00ac75')
+        KingsportPlacement.call('placeSkills')
+
+        local nudgeZ = 0
+
+        local KingsportSkillDeck = getObjectFromGUID(KingsportVariables.call('getKingsportSkillsDeckId'))
+        local KingsportSkillDeckObjects = KingsportSkillDeck.getObjects()
+
+        for var=1,numberItems,1 do
+            local k = var + 1
+            local SkillName = FixedSkillItems[k]
+
+            for _, obj in pairs(KingsportSkillDeckObjects) do
+
+                if obj.name == SkillName  then
+                    theskill = KingsportSkillDeck.takeObject({
+                        guid = obj.guid,
+                        position = {FixedSkillPosition[1], FixedSkillPosition[2], FixedSkillPosition[3]+ nudgeZ},
+                        rotation = FixedSkillRotation
+                    })
+                    break
+                end
+            end
+            nudgeZ = nudgeZ + 3
+        end
+        Wait.time(function() KingsportRemove.call('KingsportRemove') end,1)
+
+    end
+end
+
+function SetupFixedAllyItems(FixedAllyItems)
+
+    local AllyItemDeckId = setupVariables.call('getBoardAlliesdeckId')
+    local AllyItemDeck = getObjectFromGUID(AllyItemDeckId)
+
+    local AllyItemDeckObjects = AllyItemDeck.getObjects()
+
+    local numberItems = FixedAllyItems[1]
+
+    local nudgeZ = 0
+    for var=1,numberItems,1 do
+        local k = var + 1
+        local ItemName = FixedAllyItems[k]
+        for _, obj in pairs(AllyItemDeckObjects) do
+            if obj.name == ItemName  then
+                AllyItem = AllyItemDeck.takeObject({
+                    guid = obj.guid,
+                    position = {FixedAllyPosition[1], FixedAllyPosition[2], FixedAllyPosition[3] + nudgeZ},
+                    rotation = FixedAllyRotation
+                })
+                break
+            end
+        end
+        nudgeZ = nudgeZ + 3
+    end
+end
+
+function SetupFixedSpecialItems(FixedSpecialItems)
+
+    local numberItems = FixedSpecialItems[1]
+    local nudgeZ = 0
+
+    for var=1,numberItems,1 do
+        local k = var + 1
+        local ItemName = FixedSpecialItems[k]
+
+        if ItemName == 'Blessing' or ItemName =='Curse' then
+            local SetupVariables = getObjectFromGUID('f9d0b7')
+
+            local BlessdeckId = SetupVariables.call('getBoardBlessingCurseDeckId')
+            local Blessdeck = getObjectFromGUID(BlessdeckId)
+
+            if ItemName == 'Blessing' then
+                SpecialItem = Blessdeck.takeObject({
+                    position = {FixedSpecialPosition[1], FixedSpecialPosition[2], FixedSpecialPosition[3] + nudgeZ},
+                    rotation = FixedSpecialRotation,
+                })
+            else
+                SpecialItem = Blessdeck.takeObject({
+                    position = {FixedSpecialPosition[1] + nudgeZ, FixedSpecialPosition[2], FixedSpecialPosition[3]},
+                    rotation = {FixedSpecialRotation[1], FixedSpecialRotation[2], 180},
+                })
+            end
+        end
+
+        if ItemName == 'Retainer' then
+            local SetupVariables = getObjectFromGUID('f9d0b7')
+
+            local RetainerdeckId = SetupVariables.call('getBoardRetainerDeckId')
+            local Retainerdeck = getObjectFromGUID(RetainerdeckId)
+
+            SpecialItem = Retainerdeck.takeObject({
+                position = {FixedSpecialPosition[1], FixedSpecialPosition[2], FixedSpecialPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+        end
+
+        if ItemName == 'Bank Loan' then
+            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local BankLoandeckId = SetupVariables.call('getBankLoanId')
+            local BankLoandeck = getObjectFromGUID(BankLoandeckId)
+            SpecialItem = BankLoandeck.takeObject({
+                position = {FixedSpecialPosition[1], FixedSpecialPosition[2], FixedSpecialPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+        end
+        if ItemName == 'Silver Twilight Lodge Membership' then
+
+            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local SilverTwilightLodgedeckId = SetupVariables.call('getSilverTwilightLodgeDeckId')
+            local SilverTwilightLodgedeck = getObjectFromGUID(SilverTwilightLodgedeckId)
+
+            SpecialItem = SilverTwilightLodgedeck.takeObject({
+                position = {FixedSpecialPosition[1], FixedSpecialPosition[2], FixedSpecialPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+        end
+        nudgeZ = nudgeZ + 3
+    end
+
+end
+
+function SetupRandomDeckItems(FixedSpecialItems)
+
+    local numberCommonItems = FixedSpecialItems[1]
+
+    local nudgeX = 0
+    local nudgeZ = 0
+
+    if numberCommonItems > 0 then
+        local CommonItemDeckId = setupVariables.call('getBoardCommondeckId')
+        local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
+
+        for var=1,numberCommonItems,1 do
+            CommonItem = CommonItemDeck.takeObject({
+                position = {RandomDeckPosition[1] + nudgeX, RandomDeckPosition[2], RandomDeckPosition[3] + nudgeZ},
+                rotation = RandomDeckRotation
+            })
+            nudgeZ = nudgeZ + 2
+            -- log(CommonItem.getDescription())
+        end
+    end
+    -- Reset the nudge for the next item
+    nudgeZ = 0
+    --Increment Nudge in the Z coordinates
+    nudgeX = nudgeX - 2
+
+    local numberUniqueItems = FixedSpecialItems[2]
+
+    if numberUniqueItems > 0 then
+        local UniqueItemDeckId = setupVariables.call('getBoardUniquedeckId')
+        local UniqueItemDeck = getObjectFromGUID(UniqueItemDeckId)
+
+        for var=1,numberUniqueItems,1 do
+            UniqueItem = UniqueItemDeck.takeObject({
+                position = {RandomDeckPosition[1] + nudgeX, RandomDeckPosition[2], RandomDeckPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+            nudgeZ = nudgeZ + 2
+        end
+    end
+
+    -- Reset the nudge for the next item
+    nudgeZ = 0
+    --Increment Nudge in the Z coordinates
+    nudgeX = nudgeX - 2
+
+    local numberSpellItems = FixedSpecialItems[3]
+
+    if numberSpellItems > 0 then
+        local SpellItemDeckId = setupVariables.call('getBoardSpellsdeckId')
+        local SpellItemDeck = getObjectFromGUID(SpellItemDeckId)
+
+        for var=1,numberSpellItems,1 do
+            SpellItem = SpellItemDeck.takeObject({
+                position = {RandomDeckPosition[1] + nudgeX, RandomDeckPosition[2], RandomDeckPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+            nudgeZ = nudgeZ + 2
+        end
+    end
+    -- Reset the nudge for the next item
+    nudgeZ = 0
+    --Increment Nudge in the Z coordinates
+    nudgeX = nudgeX - 2
+
+    local numberSkillItems = FixedSpecialItems[4]
+
+    if numberSkillItems > 0 then
+        local SkillItemDeckId = setupVariables.call('getBoardSkillsdeckId')
+        local SkillItemDeck = getObjectFromGUID(SkillItemDeckId)
+
+        for var=1,numberSkillItems,1 do
+            SkillItem = SkillItemDeck.takeObject({
+                position = {RandomDeckPosition[1] + nudgeX, RandomDeckPosition[2], RandomDeckPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+            nudgeZ = nudgeZ + 2
+        end
+    end
+    -- Reset the nudge for the next item
+    nudgeZ = 0
+    --Increment Nudge in the Z coordinates
+    nudgeX = nudgeX - 2
+
+    local numberAllyItems = FixedSpecialItems[5]
+
+    if numberAllyItems > 0 then
+        local AllyItemDeckId = setupVariables.call('getBoardAlliesdeckId')
+        local AllyItemDeck = getObjectFromGUID(AllyItemDeckId)
+
+        for var=1,numberAllyItems,1 do
+            AllyItem = AllyItemDeck.takeObject({
+                position = {RandomDeckPosition[1] + nudgeX, RandomDeckPosition[2], RandomDeckPosition[3] + nudgeZ},
+                rotation = FixedSpecialRotation
+            })
+            nudgeZ = nudgeZ + 2
+        end
+    end
+end
+
+function SetupRandomSpecialItems(RandomSpecialItems)
+
+    local numberItems = RandomSpecialItems[1]
+    local ItemName = RandomSpecialItems[2]
+
+    if ItemName == 'Monster' then
+        for var=1,numberItems,1 do
+
+            local BoardMonsterBagId = setupVariables.call('getBoardMonsterBagId')
+            local BoardMonsterBag = getObjectFromGUID(BoardMonsterBagId)
+
+            Monster = BoardMonsterBag.takeObject({
+                position = RandomSpecialPosition,
+                rotation = RandomSpecialRotation
+            })
+        end
+    end
+    if ItemName == 'Gate' then
+
+        LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
+
+        local BoardMonsterBagId = ''
+
+        for var=1,numberItems,1 do
+
+            if LurkerGateSet == true then
+                LurkerVariables = getObjectFromGUID('edd1ef')
+                BoardGateBagId = LurkerVariables.call('getLurkerGateMarkerBagId')
+            else
+                BoardGateBagId = setupVariables.call('getBoardGateBagId')
+            end
+            local BoardGateBag = getObjectFromGUID(BoardGateBagId)
+
+            Gate = BoardGateBag.takeObject({
+                position = RandomSpecialPosition,
+                rotation = RandomSpecialRotation
+            })
+        end
+    end
+end
+
+function getFirstPlayerMarker()
+
+    local setupVariables = getObjectFromGUID(setupVariablesId)
+    local FirstPlayerMarkerId = setupVariables.call('getFirstPlayerMarker')
+    local FirstPlayerMarker = getObjectFromGUID(FirstPlayerMarkerId)
+
+
+    local PhaseControllerId = setupVariables.call('getPhaseController')
+    local PhaseController = getObjectFromGUID(PhaseControllerId)
+
+    FirstPlayerMarker.setPosition(FirstplayerPosition)
+    FirstPlayerMarker.setRotation(FirstplayerRotation)
+    PhaseController.setPosition(PhaseIndicatorPosition)
+    PhaseController.setRotation(PhaseIndicatorRotation)
+end
+
+function RetireDevourInvestigator()
+
+    local StriptingZone = getObjectFromGUID(Mat_Scripting_Zone)
+    local objectsInStriptingZone = StriptingZone.getObjects()
+    local trash = getObjectFromGUID(TrashId)
+
+    local Sheet = getObjectFromGUID(currentGuid)
+    if Sheet ~= nil then
+        local MarkerGUID = Sheet.call('getInvestigatorMarker')
+    end
+
+    for _, obj in pairs(objectsInStriptingZone) do
+        -- We don't want our beautiful table in the trash, hence sending all
+        -- Other non-locked objects to Oblivion
+        -- Same applies to the wonderful Player Mats!
+        if obj.getGUID() ~= '4ee1f2'
+        and obj.getGUID() ~= MarkerGUID
+        and obj.getGUID() ~= currentSheetId
+        and obj.getName() ~= 'Player Mat'
+        and obj.type ~= 'Figurine'
+        and obj.type ~= 'Tile'
+        and obj.type ~= 'Generic'  then
+            local Distributable = getObjectFromGUID('b2340f')
+
+            local trashable =  Distributable.call('DistributeStuffInTrash',obj)
+            if trashable == true then
+                trash.putObject(obj)
+            end
+        end
+    end
+
+    if Sheet ~= nil then
+        Sheet.call('cleanSliders')
+    end
+
+    Setup = false
+    currentGuid = ''
+    self.clearButtons()
+    self.createButton(SetupButton_param)
+end
+
+function ToFigurine(obj, clicker_color)
+
+    local Sheet = getObjectFromGUID(currentGuid)
+
+    if Sheet ~= nil then
+        local MarkerGUID = Sheet.call('getInvestigatorMarker')
+
+        local playerFigurine = getObjectFromGUID(MarkerGUID)
+
+        local Figurineposition = playerFigurine.getPosition()
+
+        Player[clicker_color].lookAt({
+            position = {Figurineposition[1], Figurineposition[2], Figurineposition[3]},
+            pitch    = 65,
+            yaw      = 270,
+            distance = 14,
+        })
+    end
+end
+
+function getArkhamEncounter(obj, clicker_color)
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+
+    local Sheet = getObjectFromGUID(currentGuid)
+
+    if Sheet ~= nil then
+        local MarkerGUID = Sheet.call('getInvestigatorMarker')
+
+        local playerFigurine = getObjectFromGUID(MarkerGUID)
+
+        local FigurineTile = playerFigurine.call('getCurrentTile')
+
+        local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
+
+        if investigator_Other_World == true then
+            broadcastToColor("Your investigator is not currently in Arkham. Wait for Other World Encounters Phase", clicker_color)
+        else
+            local EncounterCard = GlobalVariables.call('getLocationEncounter', FigurineTile)
+            local deckId = ''
+
+            local playerFigurineName = playerFigurine.getName()
+
+            if EncounterCard == 'None' then
+                broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)
+            end
+
+            local SetupVariables = getObjectFromGUID(SetupVariablesId)
+            deckId = SetupVariables.call('Switch_All_Locations', {FigurineTile})
+
+            if deckId ~= nil then
+                local deck = getObjectFromGUID(deckId)
+
+                local cardposition = self.getPosition()
+                locationCard = deck.takeObject({
+                    position = {cardposition[1], 2, cardposition[3]},
+                    rotation = RandomDeckRotation
+                })
+
+                if playerFigurineName == 'Darrell Simmons' then
+                    locationCard = deck.takeObject({
+                        position = {cardposition[1], 2, cardposition[3] + 2},
+                        rotation = RandomDeckRotation
+                    })
+                end
+            end
+        end
+    end
+end
+
+function getOtherWorldEncounter(obj, clicker_color)
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+
+    local Sheet = getObjectFromGUID(currentGuid)
+
+    if Sheet ~= nil then
+        local MarkerGUID = Sheet.call('getInvestigatorMarker')
+
+        local playerFigurine = getObjectFromGUID(MarkerGUID)
+
+        local FigurineTile = playerFigurine.call('getCurrentTile')
+
+        local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
+
+        if investigator_Other_World == true then
+            local EncounterTable = GlobalVariables.call('getOWLocationEncounter', FigurineTile)
+
+            local playerFigurineName = playerFigurine.getName()
+
+            if EncounterCard == 'None' then
+                broadcastToColor(playerFigurineName .." : No Other World encounter.", clicker_color)
+            else
+                if playerFigurineName == 'Gloria Goldberg' then
+                    broadcastToColor(playerFigurineName .." receives 2 gate cards. Searching... please wait.", clicker_color)
+                else
+                    broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
+                end
+                GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
+            end
+
+        else
+            broadcastToColor("Your investigator is not in Other Worlds. You must encounter on Arkham Encounters Phase.", clicker_color)
+        end
+    end
+end
+
+function GetCardFromTable(table, playerFigurineName, clicker_color)
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+
+    local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
+
+    local Board_Gate_Discard_Scripting_zone_Id = SetupVariables.call('getBoardGateDiscardScriptingId')
+    local Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
+
+    local Board_Gate_Deck_Scripting_zone_Id = SetupVariables.call('getBoardGateDeckScriptingZoneId')
+    local Board_Gate_Deck_Scripting_zone = getObjectFromGUID(Board_Gate_Deck_Scripting_zone_Id)
+
+    local cardposition = self.getPosition()
+
+    local OWCardsReceived = 1
+    local cardsDelivered = 0
+
+    -- Gloria gets 2 cards and chooses one
+    if playerFigurineName == 'Gloria Goldberg' then
+        OWCardsReceived = 2
+    end
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+
+        repeat
+            --check for a discard deck on each cycle, since it can change
+            local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+            local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
+
+            local GateDeck = getObjectFromGUID(GateDeckGuid)
+            local gateCard = ''
+
+            if GateDeck ~= nil then
+                if GateDeck.type == 'Deck' then
+                    gateCard = GateDeck.takeObject({
+                        -- position = {BoardGateDiscardPosition[1], 3, BoardGateDiscardPosition[3]},
+                        rotation = {0,90,0}
+                    })
+                else
+                    if GateDeck.type == 'Card' then
+                        gateCard = getObjectFromGUID(GateDeckGuid)
+                        gateCard.setRotation({0,90,0})
+                        -- gateCard.setPosition({BoardGateDiscardPosition[1], 3, BoardGateDiscardPosition[3]})
+                    end
+                end
+            else
+                broadcastToAll("Can't find Gate deck. Please place gate deck and retry.", Table)
+                break
+            end
+
+        waitFrames(80)
+        cardsDelivered = evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
+
+    until (OWCardsReceived <= cardsDelivered)
+    broadcastToColor("Cards found. Please read the appropriate section.", clicker_color)
+    return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+end
+startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
+
+    local OWCardNudgeZ = 0
+
+    cardColor = gateCard.getDescription()
+
+    if cardColor == 'White' then
+
+        ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
+
+    else
+        gateCardFound = CompareColorTable(table, cardColor)
+
+        if gateCardFound == true then
+            if cardsDelivered > 0 then
+                OWCardNudgeZ = OWCardNudgeZ + 2
+            end
+            cardsDelivered = cardsDelivered + 1
+
+            --Found a suitable card. It exits the cycle
+            gateCard.setPosition({cardposition[1], 2, cardposition[3] + OWCardNudgeZ})
+            gateCard.setRotation(RandomDeckRotation)
+            waitFrames(30)
+        else
+            --check for a discard deck on each cycle, since it can change
+            local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+
+            if discardGuid ~= '' then
+                -- There is a discard Pile
+                local discardDeck = getObjectFromGUID(discardGuid)
+                discardDeck.putObject(gateCard)
+            else
+                --1st card
+                local SetupVariables = getObjectFromGUID(SetupVariablesId)
+
+                local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
+
+                gateCard.setPosition({BoardGateDiscardPosition[1], 1, BoardGateDiscardPosition[3]})
+                gateCard.setRotation(RandomDeckRotation)
+            end
+
+        end
+    end
+    return cardsDelivered
+end
+
+
+function CompareColorTable(table, cardColor)
+
+    for _, tableColor in pairs(table) do
+
+        if cardColor == RedGreen then
+            if tableColor == 'Red' or tableColor == 'Green' then
+                return true
+            end
+        end
+
+        if cardColor == RedYellow then
+            if tableColor == 'Red' or tableColor == 'Yellow' then
+                return true
+            end
+        end
+        if cardColor == BlueYellow then
+            if tableColor == 'Blue' or tableColor == 'Yellow' then
+                return true
+            end
+        end
+
+        if tableColor == cardColor then
+            return true
+        end
+    end
+    return false
+end
+
+function ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
+
+    local gateDeck = ''
+
+    local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+    local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
+
+    local discardDeck = getObjectFromGUID(discardGuid)
+    local gateDeck = getObjectFromGUID(GateDeckGuid)
+
+    if discardDeck ~= nil then
+        discardDeck.setRotation({0,90,180})
+    end
+
+    if discardDeck ~= nil then
+        discardDeck.putObject(gateCard)
+    else
+        gateDeck.putObject(gateCard)
+    end
+
+    waitFrames(30)
+    -- We've just changed the pieces. Check deck status!
+    local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+    local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
+
+    local discardDeck = getObjectFromGUID(discardGuid)
+    local gateDeck = getObjectFromGUID(GateDeckGuid)
+
+
+    -- Is there a Discard Pile?
+    if discardGuid ~= '' then
+
+        --Is there a gate deck?
+        if GateDeckGuid ~= '' then
+            -- Yes, there is a gate deck
+            gateDeck.putObject(discardDeck)
+        else
+            -- Dr. Jones, Dr. Jones, no more Gate Cards!
+            local SetupVariables = getObjectFromGUID(SetupVariablesId)
+            local gateDeckPosition =  SetupVariables.call('getBoardGatedeckPosition')
+            discardDeck.setPosition({gateDeckPosition[1], 1, gateDeckPosition[3]})
+            --The Discard deck is now the Gate Deck
+            gateDeck = getObjectFromGUID(discardGuid)
+            gateDeck.setName("Other Worlds Deck")
+            gateDeck.setDescription("Discard until you draw a card with a border color matching your Other World location")
+            waitFrames(30)
+        end
+    else
+        --No Discard Pile
+        if GateDeckGuid ~= '' then
+            gateDeck = getObjectFromGUID(GateDeckGuid)
+            gateDeck.putObject(gateCard)
+        else
+            broadcastToAll("Gate Deck not found. Please put Gate deck in place.")
+        end
+    end
+
+    waitFrames(30)
+    gateDeck.randomize()
+
+end
+
+function isThereDeck(TheZone)
+    -- local objGUID = ''
+    local found = false
+    local objectsInZone = TheZone.getObjects()
+
+    --search for the deck
+    for _, obj in pairs(objectsInZone) do
+        if obj.type == 'Deck' then
+                return obj.guid
+        end
+    -- It might not be a deck, but a single card...
+        if obj.type == 'Card' then
+            return obj.guid
+        end
+    end
+
+
+
+    return ''
+
+end
+
+-- For Coroutines, waits X frames
+function waitFrames(frames)
+  while frames > 0 do
+    coroutine.yield(0)
+    frames = frames - 1
+  end
+end

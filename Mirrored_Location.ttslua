@@ -1,0 +1,46 @@
+local currentTile = ""
+numberFrames = 0
+local Active = false
+
+function onSave()
+  local state = {}
+
+  state.currentTile = currentTile
+
+  return JSON.encode_pretty(state)
+end
+
+--[[ The onLoad event is called after the game save finishes loading. --]]
+function onLoad(saveState)
+
+    if saveState ~= "" then
+        local data = JSON.decode(saveState)
+
+        currentTile = data.currentTile
+    end
+end
+
+--[[ The onUpdate event is called once per frame. --]]
+function onUpdate ()
+    if Active == true then
+        numberFrames = numberFrames + 1
+        if  numberFrames > 60 then
+            NumberFramesMonsterCount = NumberFramesMonsterCount + 1
+            -- getPlacements()
+            numberFrames = 0
+        end
+    end
+end
+
+function onCollisionStay(collision_info)
+    currentTile = collision_info.collision_object.getName()
+end
+
+function getCurrentTile()
+    return currentTile
+end
+
+-- Activates the mat only when there's an active player
+function setActive(toSet)
+    Active = toSet
+end

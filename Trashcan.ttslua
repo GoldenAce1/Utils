@@ -1,0 +1,7 @@
+function tryObjectEnter(object)
+
+    local Distributable = getObjectFromGUID('b2340f')
+
+    return Distributable.call('DistributeStuffInTrash',object)
+
+end

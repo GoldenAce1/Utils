@@ -1,0 +1,86 @@
+function onLoad ()
+	createHealthTracker()
+end
+Health = startingHealth
+HealthDisplayButton = 0
+HealthDisplayButton2 = 1
+function createHealthTracker()
+	self.clearButtons()
+
+	local largeFont = 400
+	local smallFont = 100
+	local centerX = 0
+	local centerY = 0
+	local leftX = 0.5
+	local rightX = 2.1
+	local altitude = 0.15
+	local bottomY = 0
+	local bottomX = 1
+
+	local buttonBoxSize = 200
+	local white = {1,1,1}
+	local black = {0,0,0}
+
+
+	self.createButton({index=HealthDisplayButton,
+	label=" ", click_function = "none", font_color = white,
+	function_owner = self,  position={0.1, 4, 0}, rotation = {0,270,90}, height=500, width=650,
+	font_size = largeFont, color = black
+	})
+
+	updateHealthDisplay()
+
+	self.createButton({ index=2,
+		label="+", click_function = "increaseHealth", font_color = white, color=black,
+		function_owner = self,  position={bottomX, altitude, centerY -0.30},
+		height=buttonBoxSize, width=buttonBoxSize,
+		font_size = smallFont
+	})
+
+	self.createButton({index = 3,
+		label="-", click_function = "decreaseHealth", font_color = white, color=black,
+		function_owner = self,  position={bottomX, altitude, centerY  + 0.30},rotation = {0,90,0},
+		height=buttonBoxSize, width=buttonBoxSize,
+		font_size = smallFont
+	})
+
+	self.createButton({index = 4,
+		label="c", click_function = "resetHealth", font_color = white, color=black,
+		function_owner = self,  position={bottomX, altitude, bottomY}, rotation = {0,270,0},
+		height=buttonBoxSize, width=buttonBoxSize,
+		font_size = smallFont
+	})
+
+
+end
+function none()
+end
+function updateHealthDisplay()
+    self.editButton({index=HealthDisplayButton, label= Health})
+
+end
+
+
+function increaseHealth()
+	changeHealth(1)
+end
+function decreaseHealth()
+	changeHealth(-1)
+end
+
+
+
+function resetHealth()
+	Health=startingHealth
+	updateHealthDisplay(health)
+end
+
+function changeHealth(delta)
+
+	local score = Health
+	score = score + delta
+	if (score > -1) then
+		Health=score
+	end
+	updateHealthDisplay()
+end
