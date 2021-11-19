@@ -145,7 +145,6 @@ function SetupInvestigator()
 
             MirroredLocations.call('setActive', markerGUID)
 
-
             Setup = true
             onSave()
             local investigatorSetupTable = InvestigatorSetup.call('getInvestigatorStartTokensById', guid)

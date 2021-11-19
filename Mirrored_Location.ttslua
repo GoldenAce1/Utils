@@ -23,6 +23,11 @@ function onLoad(saveState)
         markerGUID = data.markerGUID
         objectsMirrored = data.objectsMirrored
     end
+    numberFrames = 0
+
+    if objectsMirrored == nil then
+        objectsMirrored = {}
+    end
 end
 
 --[[ The onUpdate event is called once per frame. --]]
@@ -54,23 +59,70 @@ function mirrorLocationObjects()
 
     local investigatorMarker = getObjectFromGUID(markerGUID)
     local currentTileGUID = investigatorMarker.call('getCurrentTileGuid')
+    local currentTileName = investigatorMarker.call('getCurrentTile')
 
-    local currentTile = getObjectFromGUID(currentTileGUID)
-    local ObjectsOnTile = currentTile.call('getCurrentObjectList')
-    duplicateObjects(ObjectsOnTile)
+    local currentTileObject = getObjectFromGUID(currentTileGUID)
 
+    local objectsOnZone = currentTileObject.call('getCurrentObjectList', {currentTileName})
+
+    if objectsOnZone ~= nil and objectsOnZone ~= {} then
+        duplicateObjects(objectsOnZone)
+    end
 end
 
 function duplicateObjects(ObjectsArray)
     destroyObjects()
 
-    for var=1,3,1 do
-        local objectToClone = getObjectFromGUID(ObjectsArray[var])
-        if objectToClone ~= nil then
-            local clonedObj = objectToClone.clone(object1Position)
-            clonedObj.setRotation(object1Rotation)
-            clonedObj.lock = true
+    local nudgeZ = 0
+    local counter = 0
+    local nothing = ''
+
+    for _, obj in pairs(ObjectsArray) do
+
+        local description = obj.getDescription()
+    	local objname = obj.getName()
+
+        --and obj.type ~= 'Generic'
+
+        -- We don't want our beautiful table in the trash, hence sending all
+        -- Other non-locked objects to Oblivion
+        -- Same applies to the wonderful Player Mats!
+        if obj.getGUID() == '4ee1f2'
+        or obj.getGUID() == '1d5b69'
+        or obj.getGUID() == 'bd605e'
+        or obj.getGUID() == '64ebaa'
+        or obj.getGUID() == '354605'
+        or objname == 'Player Mat'
+        or description == "Southside" or objname == "Southside"
+		or description == "Uptown" or objname == "Uptown"
+		or description == "French Hill" or objname == "French Hill"
+		or description == "Miskatonic University" or objname == "Miskatonic University"
+		or description == "Rivertown" or objname == "Rivertown"
+		or description == "Merchant District" or objname == "Merchant District"
+		or description == "Easttown" or objname == "Easttown"
+		or description == "Downtown" or objname == "Downtown"
+		or description == "Northside" or objname == "Northside"
+		or description == "Factory District" or objname == "Factory District"
+		or description == "Church Green" or objname == "Church Green"
+		or description == "Innsmouth Shore" or objname == "Innsmouth Shore"
+		or description == "Village Commons" or objname == "Village Commons"
+		or description == "Blasted Heath" or objname == "Blasted Heath"
+		or description == "Backwoods Country" or objname == "Backwoods Country"
+		or description == "Central Hill" or objname == "Central Hill"
+		or description == "South Shore" or objname == "South Shore"
+		or description == "Harborside" or objname == "Harborside"
+		or description == "Kingsport Head" or objname == "Kingsport Head"
+        then
+            --Just to make sure that we con't clony any bad stuff
+            nothing = ''
+        else
+            local objectToClone = ObjectsArray[conter]
+            if objectToClone ~= nil then
+                local clonedObj = objectToClone.clone({objectPosition[1], objectPosition[2], objectPosition[3]+nudgeZ })
+                clonedObj.setRotation(objectRotation)
+            end
         end
+        conter = counter + 1
     end
 end
 
