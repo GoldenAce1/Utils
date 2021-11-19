@@ -1,11 +1,14 @@
-local currentTile = ""
 numberFrames = 0
 local Active = false
+local markerGUID = ''
+objectsMirrored = {}
 
 function onSave()
   local state = {}
 
-  state.currentTile = currentTile
+  state.Active = Active
+  state.markerGUID = markerGUID
+  state.objectsMirrored = objectsMirrored
 
   return JSON.encode_pretty(state)
 end
@@ -16,31 +19,66 @@ function onLoad(saveState)
     if saveState ~= "" then
         local data = JSON.decode(saveState)
 
-        currentTile = data.currentTile
+        Active = data.Active
+        markerGUID = data.markerGUID
+        objectsMirrored = data.objectsMirrored
     end
 end
 
 --[[ The onUpdate event is called once per frame. --]]
 function onUpdate ()
+
+    -- print("Mirrored Location --> Active ", Active)
     if Active == true then
         numberFrames = numberFrames + 1
-        if  numberFrames > 60 then
-            NumberFramesMonsterCount = NumberFramesMonsterCount + 1
-            -- getPlacements()
+        if  numberFrames > 120 then
+            mirrorLocationObjects()
             numberFrames = 0
         end
     end
 end
 
-function onCollisionStay(collision_info)
-    currentTile = collision_info.collision_object.getName()
-end
-
-function getCurrentTile()
-    return currentTile
-end
-
 -- Activates the mat only when there's an active player
-function setActive(toSet)
-    Active = toSet
+function setActive(guid)
+    Active = true
+    markerGUID = guid
+end
+
+-- Deactivates the mat
+function setUnactive()
+    Active = false
+    markerGUID = ''
+end
+
+function mirrorLocationObjects()
+
+    local investigatorMarker = getObjectFromGUID(markerGUID)
+    local currentTileGUID = investigatorMarker.call('getCurrentTileGuid')
+
+    local currentTile = getObjectFromGUID(currentTileGUID)
+    local ObjectsOnTile = currentTile.call('getCurrentObjectList')
+    duplicateObjects(ObjectsOnTile)
+
+end
+
+function duplicateObjects(ObjectsArray)
+    destroyObjects()
+
+    for var=1,3,1 do
+        local objectToClone = getObjectFromGUID(ObjectsArray[var])
+        if objectToClone ~= nil then
+            local clonedObj = objectToClone.clone(object1Position)
+            clonedObj.setRotation(object1Rotation)
+            clonedObj.lock = true
+        end
+    end
+end
+
+function destroyObjects()
+    if objectsMirrored ~= {} then
+        for index = 1, #objectsMirrored do
+            local obj = getObjectFromGUID(objGUID)
+            obj.destruct()
+        end
+    end
 end

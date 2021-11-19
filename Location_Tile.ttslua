@@ -1,0 +1,118 @@
+currentObjectList = {}
+local ScriptingZonesExpansions = getObjectFromGUID('70a568')
+
+function onSave()
+  local state = {}
+
+  state.currentObjectList = currentObjectList
+
+  return JSON.encode_pretty(state)
+end
+
+--[[ The onLoad event is called after the game save finishes loading. --]]
+function onLoad(saveState)
+
+    if saveState ~= "" then
+        local data = JSON.decode(saveState)
+
+        currentObjectList = data.currentObjectList
+    end
+end
+
+-- Used as a switch to check if the figurine is in a location
+local switch_scr_Zone_locations = {
+	["Ye Olde Magick Shoppe"] = function (x) return 'c8adf2' end,
+	["Woods"] = function (x) return '2761b1' end,
+	["Historical Society"] = function (x) return 'edff3f' end,
+	["South Church"] = function (x) return 'b1c9e9' end,
+	["Ma's Boarding House"] = function (x) return 'db38b7' end,
+	["Southside Streets"] = function (x) return 'bef8bb' end,
+	["Uptown Streets"] = function (x) return 'c7bb37' end,
+	["St. Mary's Hospital"] = function (x) return '4b9b7d' end,
+	["Administration"] = function (x) return '5fbc32' end,
+	["Library"] = function (x) return '7a5923' end,
+	["Science Building"] = function (x) return '5f02d6' end,
+	["Silver Twilight Lodge"] = function (x) return '23fe18' end,
+	["The Witch House"] = function (x) return 'ae8009' end,
+	["French Hill Streets"] = function (x) return 'ad4f9d' end,
+	["Miskatonic University Streets"] = function (x) return '776e39' end,
+	["River Docks"] = function (x) return '90dfea' end,
+	["The Unnamable"] = function (x) return '75df91' end,
+	["General Store"] = function (x) return '6f7fd8' end,
+	["Black Cave"] = function (x) return 'dfbd5a'  end,
+	["Graveyard"] = function (x) return '995dd3' end,
+	["Rivertown Streets"] = function (x) return '6165e2'  end,
+	["Merchant District Streets"] = function (x) return 'bafc99'  end,
+	["Unvisited Isle"] = function (x) return '9bb07f' end,
+	["Curiositie Shoppe"] = function (x) return '64c832' end,
+	["Easttown Streets"] = function (x) return '46c132'  end,
+	["Police Station"] = function (x) return '98b894' end,
+	["Velma's Diner"] = function (x) return '9af418' end,
+	["Hibb's Roadhouse"] = function (x) return '2e89d5' end,
+	["Downtown Streets"] = function (x) return '2cb42f' end,
+	["Northside Streets"] = function (x) return 'cfdf67'  end,
+	["Newspaper"] = function (x) return '530923' end,
+	["Train Station"] = function (x) return '15cbb3'  end,
+	["Bank of Arkham"] = function (x) return '282bef'  end,
+	["Arkham Asylum"] = function (x) return '4abaa8'  end,
+	["Independence Square"] = function (x) return '08e727' end,
+	["Falcon Point"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneFalconPointid')  end,
+	["Innsmouth Shore Streets"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneInnsmouthShoreid')  end,
+	["Marsh Refinery"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneMarshRefineryid')  end,
+	["Gilman House Hotel"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneGilmanHouseHotelid')  end,
+	["First National Grocery"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneFirstNationalGroceryid')  end,
+	["Factory District Streets"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneFactoryDistrictid')  end,
+	["Church Green Streets"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneChurchGreenid')  end,
+	["Joe Sargent's Bus Service"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneJoeSargentsid')  end,
+	["Y'ha-Nthlei"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneYhaNthleiid')  end,
+	["Devil Reef"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneDevilReefid')  end,
+	["Esoteric Order of Dagon"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneEsotericDagonid')  end,
+	["Sawbone Alley"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneSawboneAlleyid')  end,
+	["Innsmouth Jail"] = function (x) return ScriptingZonesExpansions.call('getInnsmouthScrZoneJailid')  end,
+	["Darke's Carnival"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneDarkesCarnivalid')  end,
+	["Bishop's Brook Bridge"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneBishopBrookeid')  end,
+	["Dunwich Village"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneDunwichVillageid')  end,
+	["Harney Jones' Shack"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneHarneyJonesShackid') end,
+	["Cold Spring Glen"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneColdSpringid')  end,
+	["Village Commons Streets"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneVillageCommonsid')  end,
+	["Devil's Hopyard"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneDevilsHopyardid')  end,
+	["Blasted Heath Streets"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneBlastedHeathid')  end,
+	["Sentinel Hill"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneSentinelHillid')  end,
+	["Backwoods Country Streets"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneBackwoodsid')  end,
+	["Wizard's Hill"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneWizardsHillid')  end,
+	["Whateley Farm"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneWhateleyFarmid')  end,
+	["Gardners' Place"] = function (x) return ScriptingZonesExpansions.call('getDunwichScrZoneGardnersPlaceid')  end,
+	["Neil's Curiosity Shop"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneNeilsCuriosityid')  end,
+	["The Hall School"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneHallSchoolid')  end,
+	["Artists' Colony"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneArtistsColonyid')  end,
+	["7th House on the left"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZone7thHouseid')  end,
+	["Congregational Hospital"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneCongregationalHospitalid')  end,
+	["Central Hill Streets"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneCentralHillid')  end,
+	["South Shore Streets"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneSouthShoreid')  end,
+	["The Causeway"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneTheCausewayid')  end,
+	["Harborside Streets"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneHarborsideid')  end,
+	["St. Erasmus's Home"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneStErasmusid')  end,
+	["607 Water St"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZone607WaterStreetid')  end,
+	["The Rope and Anchor"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneRopeAndAnchorCommonsid')  end,
+	["North Point Lighthouse"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneNorthPointLighthouseid')  end,
+	["Wireless Station"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneWirelessStationid')  end,
+	["Strange High House in The Mist"] = function (x) return ScriptingZonesExpansions.call('getKingsportScrZoneStrangeHighHouseid')  end,
+	["default"] = function (x) return ''  end
+}
+
+function getCurrentObjectList(name)
+    local ScriptinsZoneId = Switch_All_Locations(switch_scr_Zone_locations,name)
+    local ScriptinsZone = getObjectFromGUID(ScriptinsZoneId)
+    local scriptingZoneObjects = ScriptinsZone.getObjects()
+        -- Zone.getObjects() returns {Object, ...}
+    return scriptingZoneObjects
+end
+
+local function Switch_All_Locations(statement, input)
+
+	if statement[input] ~= nil then
+		return statement[input]()
+	else
+		return statement[default]()
+	end
+end

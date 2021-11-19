@@ -1,9 +1,11 @@
 local currentTile = ""
+local currentTileGuid = ""
 
 function onSave()
   local state = {}
 
   state.currentTile = currentTile
+  state.currentTileGuid = currentTileGuid
 
   return JSON.encode_pretty(state)
 end
@@ -15,14 +17,20 @@ function onLoad(saveState)
         local data = JSON.decode(saveState)
 
         currentTile = data.currentTile
+        currentTileGuid = data.currentTileGuid
     end
 end
 
 
-function onCollisionStay(collision_info)
-    currentTile = collision_info.collision_object.getName()
+function onCollisionStay(collision_Object)
+    currentTile = collision_Object.collision_object.getName()
+    currentTileGuid = collision_Object.collision_object.getGUID()
 end
 
 function getCurrentTile()
     return currentTile
+end
+
+function getCurrentTileGuid()
+    return currentTileGuid
 end
