@@ -2,13 +2,14 @@ numberFrames = 0
 local Active = false
 local markerGUID = ''
 objectsMirrored = {}
+originalObjectsGUID = {}
+refreshObjectsGUID = {}
 
 function onSave()
   local state = {}
 
   state.Active = Active
   state.markerGUID = markerGUID
-  state.objectsMirrored = objectsMirrored
 
   return JSON.encode_pretty(state)
 end
@@ -21,7 +22,6 @@ function onLoad(saveState)
 
         Active = data.Active
         markerGUID = data.markerGUID
-        objectsMirrored = data.objectsMirrored
     end
     numberFrames = 0
 
@@ -36,7 +36,7 @@ function onUpdate ()
     -- print("Mirrored Location --> Active ", Active)
     if Active == true then
         numberFrames = numberFrames + 1
-        if  numberFrames > 120 then
+        if  numberFrames > 240 then
             mirrorLocationObjects()
             numberFrames = 0
         end
@@ -63,74 +63,136 @@ function mirrorLocationObjects()
 
     local currentTileObject = getObjectFromGUID(currentTileGUID)
 
-    local objectsOnZone = currentTileObject.call('getCurrentObjectList', {currentTileName})
+    local objectsInZone = currentTileObject.call('getCurrentObjectList', {currentTileName})
 
-    if objectsOnZone ~= nil and objectsOnZone ~= {} then
-        duplicateObjects(objectsOnZone)
+    if objectsInZone == nil then
+        objectsInZone = {}
+    end
+
+    cleanArray(objectsInZone)
+
+    local hasChanged = compareToExistant()
+
+    print("Mirrored Location --> hasChanged ", hasChanged)
+    if hasChanged == true then
+        duplicateObjects()
     end
 end
 
-function duplicateObjects(ObjectsArray)
+function duplicateObjects()
     destroyObjects()
+
+    originalObjectsGUID = {}
+    originalObjectsGUID = refreshObjectsGUID
+    -- originalObjectsGUID = { unpack(refreshObjectsGUID) }
+    refreshObjectsGUID = {}
 
     local nudgeZ = 0
     local counter = 0
     local nothing = ''
 
-    for _, obj in pairs(ObjectsArray) do
+    for _, objGUID in pairs(originalObjectsGUID) do
+        -- local description = obj.getDescription()
+    	-- local objname = obj.getName()
+        --
+        -- -- We don't want our beautiful table cloned, hence sending all
+        -- -- Other non-locked objects to Oblivion
+        -- -- Same applies to the wonderful Player Mats!
+        --
+        -- if objname == 'Clue Token'
+        -- or description == 'Monster'
+        -- or description == 'Figurine'
+        -- then
+            local objectToClone = getObjectFromGUID(objGUID)
 
-        local description = obj.getDescription()
-    	local objname = obj.getName()
-
-        --and obj.type ~= 'Generic'
-
-        -- We don't want our beautiful table in the trash, hence sending all
-        -- Other non-locked objects to Oblivion
-        -- Same applies to the wonderful Player Mats!
-        if obj.getGUID() == '4ee1f2'
-        or obj.getGUID() == '1d5b69'
-        or obj.getGUID() == 'bd605e'
-        or obj.getGUID() == '64ebaa'
-        or obj.getGUID() == '354605'
-        or objname == 'Player Mat'
-        or description == "Southside" or objname == "Southside"
-		or description == "Uptown" or objname == "Uptown"
-		or description == "French Hill" or objname == "French Hill"
-		or description == "Miskatonic University" or objname == "Miskatonic University"
-		or description == "Rivertown" or objname == "Rivertown"
-		or description == "Merchant District" or objname == "Merchant District"
-		or description == "Easttown" or objname == "Easttown"
-		or description == "Downtown" or objname == "Downtown"
-		or description == "Northside" or objname == "Northside"
-		or description == "Factory District" or objname == "Factory District"
-		or description == "Church Green" or objname == "Church Green"
-		or description == "Innsmouth Shore" or objname == "Innsmouth Shore"
-		or description == "Village Commons" or objname == "Village Commons"
-		or description == "Blasted Heath" or objname == "Blasted Heath"
-		or description == "Backwoods Country" or objname == "Backwoods Country"
-		or description == "Central Hill" or objname == "Central Hill"
-		or description == "South Shore" or objname == "South Shore"
-		or description == "Harborside" or objname == "Harborside"
-		or description == "Kingsport Head" or objname == "Kingsport Head"
-        then
-            --Just to make sure that we con't clony any bad stuff
-            nothing = ''
-        else
-            local objectToClone = ObjectsArray[conter]
             if objectToClone ~= nil then
-                local clonedObj = objectToClone.clone({objectPosition[1], objectPosition[2], objectPosition[3]+nudgeZ })
+
+                clone_parameters = {}
+                clone_parameters.position = {objectPosition[1], objectPosition[2], objectPosition[3] + nudgeZ }
+                clone_parameters.snap_to_grid = false
+
+                local clonedObj = objectToClone.clone(clone_parameters)
                 clonedObj.setRotation(objectRotation)
+
+                objectsMirrored[counter] = clonedObj.getGUID()
+                originalObjectsGUID[counter] = objectToClone.getGUID()
+                counter = counter + 1
+                nudgeZ = nudgeZ + 2
             end
+        -- end
+
+        if counter >= 3 then
+            break
         end
-        conter = counter + 1
     end
 end
 
 function destroyObjects()
     if objectsMirrored ~= {} then
-        for index = 1, #objectsMirrored do
+        for _, objGUID in pairs(objectsMirrored) do
             local obj = getObjectFromGUID(objGUID)
             obj.destruct()
         end
     end
+    objectsMirrored = {}
+end
+
+function cleanArray(objectsInZone)
+
+    local counter = 0
+    refreshObjectsGUID = {}
+
+    for _, obj in pairs(objectsInZone) do
+        local description = obj.getDescription()
+        local objname = obj.getName()
+
+        if objname == 'Clue Token'
+        or description == 'Monster'
+        or (description == 'Figurine'
+        and markerGUID ~= obj.getGUID()) then
+            print("Mirrored Location --> description ", description)
+            refreshObjectsGUID[counter] = obj.getGUID()
+            counter = counter + 1
+        end
+
+        if counter >= 3 then
+            break
+        end
+    end
+end
+
+
+-- Returns:
+   -- True if there are changes
+   -- False if nothing has changed
+function compareToExistant()
+
+    local tester
+
+    local lengthRefresh = #refreshObjectsGUID
+    local lengthOriginal = #originalObjectsGUID
+
+    print("Mirrored Location --> lengthRefresh ", lengthRefresh)
+    print("Mirrored Location --> lengthOriginal ", lengthOriginal)
+
+    -- Not the same length? then it has changed
+    if lengthRefresh ~= lengthOriginal then
+        return true
+    end
+
+    for _, guid in pairs(refreshObjectsGUID) do
+        print("Mirrored Location --> guid ", guid)
+        print("Mirrored Location --> originalObjectsGUID[guid] ", originalObjectsGUID[guid])
+        tester = setContains(originalObjectsGUID, guid)
+
+        if tester ~= true then
+            return true
+        end
+    end
+    return false
+end
+
+-- True if exists, otherwise, false
+function setContains(set, key)
+    return set[key] ~= nil
 end

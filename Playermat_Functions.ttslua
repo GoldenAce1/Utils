@@ -817,6 +817,9 @@ function RetireDevourInvestigator()
     local Sheet = getObjectFromGUID(currentGuid)
 	if Sheet ~= nil then
 		local MarkerGUID = Sheet.call('getInvestigatorMarker')
+        local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid) 
+
+        MirroredLocations.call('setUnactive')
 	end
 
     for _, obj in pairs(objectsInStriptingZone) do
