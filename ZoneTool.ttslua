@@ -1,0 +1,44 @@
+--List of Mirrored Object Zones
+Mirrored_Location_Zone = {'799185'
+}
+
+--This will activate any time an object is picked up
+function onObjectPickedUp(player_color, objectPickedUp)
+
+        local pickedUpInScriptingZone = objectInProtectedZone(objectPickedUp)
+        --If the object is not inside one of the mirrored Zones...
+        if pickedUpInScriptingZone==false then
+            --If not, end function here
+            return
+        else
+            --someone tried to pick up an object inside a mirrored Zone
+            stopPickUp(player_color, objectPickedUp)
+        end
+end
+
+--returns true if Object is in a Mirrored_Location_Zone
+function objectInProtectedZone(objectPickedUp)
+    -- iterates through the
+    print('ZoneTool --> objectPickedUp ', objectPickedUp.getGUID())
+    for _, GUIDZone in pairs(Mirrored_Location_Zone) do
+        print('ZoneTool --> Mirrored_Location_Zone OK ')
+        local Zone = getObjectFromGUID(GUIDZone)
+
+        local objectsInZone = Zone.getObjects()
+        print('ZoneTool --> GUIDZone OK objectsInZone ', objectsInZone)
+        if objectsInZone ~= nil then
+            for _, obj in ipairs(objectsInZone) do
+                if obj == objectPickedUp then
+                    return true
+                end
+            end
+        end
+    end
+    return false
+end
+
+-- Stops Object Pick Up and sends a warning
+function stopPickUp(color, obj)
+    obj.reload()
+    broadcastToColor("Do not Pick Up Objects in Mirrored Zones. Pick them in Locations or use Button.", color, {0.9,0.2,0.2})
+end

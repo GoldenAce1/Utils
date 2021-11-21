@@ -1,0 +1,23 @@
+-- True if exists, otherwise, false
+function setContains(set, key)
+    return set[key] ~= nil
+end
+
+--Clone table
+-- Blind method
+function table.clone(org)
+  return {table.unpack(org)}
+end
+
+function contentTester(tableToTest)
+    print("------------TABLECONTENTTESTER : ")
+
+    if tableToTest ~= nil then
+        for _, guid in pairs(tableToTest) do
+            print("Tables --> tableToTest[tableToTest] ", guid)
+        end
+    else
+        print("Tables --> tableToTest[tableToTest] ", tableToTest)  
+    end
+
+end

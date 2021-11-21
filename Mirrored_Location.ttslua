@@ -28,6 +28,13 @@ function onLoad(saveState)
     if objectsMirrored == nil then
         objectsMirrored = {}
     end
+
+    if originalObjectsGUID == nil then
+        originalObjectsGUID = {}
+    end
+    if refreshObjectsGUID == nil then
+        refreshObjectsGUID = {}
+    end
 end
 
 --[[ The onUpdate event is called once per frame. --]]
@@ -72,8 +79,6 @@ function mirrorLocationObjects()
     cleanArray(objectsInZone)
 
     local hasChanged = compareToExistant()
-
-    print("Mirrored Location --> hasChanged ", hasChanged)
     if hasChanged == true then
         duplicateObjects()
     end
@@ -82,46 +87,31 @@ end
 function duplicateObjects()
     destroyObjects()
 
-    originalObjectsGUID = {}
+    originalObjectsGUID = nil
     originalObjectsGUID = refreshObjectsGUID
-    -- originalObjectsGUID = { unpack(refreshObjectsGUID) }
-    refreshObjectsGUID = {}
+    refreshObjectsGUID = nil
 
     local nudgeZ = 0
     local counter = 0
-    local nothing = ''
 
     for _, objGUID in pairs(originalObjectsGUID) do
-        -- local description = obj.getDescription()
-    	-- local objname = obj.getName()
-        --
-        -- -- We don't want our beautiful table cloned, hence sending all
-        -- -- Other non-locked objects to Oblivion
-        -- -- Same applies to the wonderful Player Mats!
-        --
-        -- if objname == 'Clue Token'
-        -- or description == 'Monster'
-        -- or description == 'Figurine'
-        -- then
-            local objectToClone = getObjectFromGUID(objGUID)
+        local objectToClone = getObjectFromGUID(objGUID)
 
-            if objectToClone ~= nil then
+        if objectToClone ~= nil then
 
-                clone_parameters = {}
-                clone_parameters.position = {objectPosition[1], objectPosition[2], objectPosition[3] + nudgeZ }
-                clone_parameters.snap_to_grid = false
+            clone_parameters = {}
+            clone_parameters.position = {objectPosition[1], objectPosition[2], objectPosition[3] + nudgeZ }
+            clone_parameters.snap_to_grid = false
 
-                local clonedObj = objectToClone.clone(clone_parameters)
-                clonedObj.setRotation(objectRotation)
+            local clonedObj = objectToClone.clone(clone_parameters)
+            clonedObj.setRotation(objectRotation)
 
-                objectsMirrored[counter] = clonedObj.getGUID()
-                originalObjectsGUID[counter] = objectToClone.getGUID()
-                counter = counter + 1
-                nudgeZ = nudgeZ + 2
-            end
-        -- end
+            objectsMirrored[counter] = clonedObj.getGUID()
+            counter = counter + 1
+            nudgeZ = nudgeZ + 2
+        end
 
-        if counter >= 3 then
+        if counter >= 4 then
             break
         end
     end
@@ -145,17 +135,17 @@ function cleanArray(objectsInZone)
     for _, obj in pairs(objectsInZone) do
         local description = obj.getDescription()
         local objname = obj.getName()
+        local objGUID = obj.getGUID()
 
         if objname == 'Clue Token'
         or description == 'Monster'
         or (description == 'Figurine'
-        and markerGUID ~= obj.getGUID()) then
-            print("Mirrored Location --> description ", description)
-            refreshObjectsGUID[counter] = obj.getGUID()
+        and markerGUID ~= objGUID) then
+            refreshObjectsGUID[objGUID] = objGUID
             counter = counter + 1
         end
 
-        if counter >= 3 then
+        if counter >= 4 then
             break
         end
     end
@@ -168,12 +158,8 @@ end
 function compareToExistant()
 
     local tester
-
     local lengthRefresh = #refreshObjectsGUID
     local lengthOriginal = #originalObjectsGUID
-
-    print("Mirrored Location --> lengthRefresh ", lengthRefresh)
-    print("Mirrored Location --> lengthOriginal ", lengthOriginal)
 
     -- Not the same length? then it has changed
     if lengthRefresh ~= lengthOriginal then
@@ -181,10 +167,7 @@ function compareToExistant()
     end
 
     for _, guid in pairs(refreshObjectsGUID) do
-        print("Mirrored Location --> guid ", guid)
-        print("Mirrored Location --> originalObjectsGUID[guid] ", originalObjectsGUID[guid])
         tester = setContains(originalObjectsGUID, guid)
-
         if tester ~= true then
             return true
         end
@@ -192,7 +175,4 @@ function compareToExistant()
     return false
 end
 
--- True if exists, otherwise, false
-function setContains(set, key)
-    return set[key] ~= nil
-end
+#include Tables
