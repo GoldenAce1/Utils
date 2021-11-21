@@ -1,5 +1,5 @@
 --List of Mirrored Object Zones
-Mirrored_Location_Zone = {'799185'
+Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323' 
 }
 
 --This will activate any time an object is picked up
@@ -18,14 +18,13 @@ end
 
 --returns true if Object is in a Mirrored_Location_Zone
 function objectInProtectedZone(objectPickedUp)
-    -- iterates through the
-    print('ZoneTool --> objectPickedUp ', objectPickedUp.getGUID())
+    -- iterates through the Mirrored Zones)
     for _, GUIDZone in pairs(Mirrored_Location_Zone) do
-        print('ZoneTool --> Mirrored_Location_Zone OK ')
+
         local Zone = getObjectFromGUID(GUIDZone)
 
         local objectsInZone = Zone.getObjects()
-        print('ZoneTool --> GUIDZone OK objectsInZone ', objectsInZone)
+
         if objectsInZone ~= nil then
             for _, obj in ipairs(objectsInZone) do
                 if obj == objectPickedUp then
