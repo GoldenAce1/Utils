@@ -9,6 +9,20 @@ function table.clone(org)
   return {table.unpack(org)}
 end
 
+function tableLength(table)
+    local size = 0
+
+    if table == nil then
+        size = 0
+    end
+
+    for _ in pairs(table) do
+        size = size + 1
+    end
+
+    return size
+end
+
 function contentTester(tableToTest)
     print("------------TABLECONTENTTESTER : ")
 
@@ -17,7 +31,53 @@ function contentTester(tableToTest)
             print("Tables --> tableToTest[tableToTest] ", guid)
         end
     else
-        print("Tables --> tableToTest[tableToTest] ", tableToTest)  
+        print("Tables --> tableToTest[tableToTest] ", tableToTest)
     end
 
+end
+
+-- Removes element by key
+function removeValueByKey(tab, val)
+    if tab ~= nil then
+        if val ~= nil then
+          tab[val] = nil
+        end
+    end
+end
+
+-- Removes element by key
+function searchAndRemove(tab, val)
+    local counter = 0
+    local value = ''
+
+    if tab ~= nil then
+        if val ~= nil then
+            for _, guid in pairs(tab) do
+                if tab[counter] == val then
+                    value = tab[counter]
+                    tab[counter] = nil
+                    break
+                end
+                counter = counter + 1
+            end
+        end
+    end
+    return value
+end
+
+-- Removes element by key
+function searchbyIndex(tab, val)
+    local counter = 0
+
+    if tab ~= nil then
+        if val ~= nil then
+            for _, guid in pairs(tab) do
+                if counter == val then
+                    return tab[guid]
+                end
+                counter = counter + 1
+            end
+        end
+    end
+    return ''
 end

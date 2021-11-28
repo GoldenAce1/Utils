@@ -1,6 +1,39 @@
+local protected = {}
 --List of Mirrored Object Zones
-Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323' 
+Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323'
 }
+
+function onSave()
+  local state = {}
+
+  state.protected = protected
+
+  return JSON.encode_pretty(state)
+end
+
+--[[ The onLoad event is called after the game save finishes loading. --]]
+function onLoad(saveState)
+
+    if saveState ~= "" then
+        local data = JSON.decode(saveState)
+
+        protected = data.protected
+    else
+        protected = Mirrored_Location_Zone
+    end
+end
+
+function checkProtected(GUID)
+    return setContains(protected, GUID)
+end
+
+function unprotect(GUID)
+    local removedGUID = searchAndRemove(protected, GUID)
+end
+
+function protect(GUID)
+    table.insert(protected, GUID)
+end
 
 --This will activate any time an object is picked up
 function onObjectPickedUp(player_color, objectPickedUp)
@@ -16,10 +49,10 @@ function onObjectPickedUp(player_color, objectPickedUp)
         end
 end
 
---returns true if Object is in a Mirrored_Location_Zone
+--returns true if Object is in a protected zone
 function objectInProtectedZone(objectPickedUp)
     -- iterates through the Mirrored Zones)
-    for _, GUIDZone in pairs(Mirrored_Location_Zone) do
+    for _, GUIDZone in pairs(protected) do
 
         local Zone = getObjectFromGUID(GUIDZone)
 
@@ -41,3 +74,5 @@ function stopPickUp(color, obj)
     obj.reload()
     broadcastToColor("Do not Pick Up Objects in Mirrored Zones. Pick them in Locations or use Button.", color, {0.9,0.2,0.2})
 end
+
+#include Tables

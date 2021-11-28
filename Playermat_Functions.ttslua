@@ -142,11 +142,13 @@ function SetupInvestigator()
             local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid)
             local Sheet = getObjectFromGUID(currentGuid)
             local markerGUID = Sheet.call('getInvestigatorMarker')
+            local matGUID = self.getGUID()
 
-            MirroredLocations.call('setActive', markerGUID)
+            MirroredLocations.call('setActive', {markerGUID, matGUID})
 
             Setup = true
             onSave()
+
             local investigatorSetupTable = InvestigatorSetup.call('getInvestigatorStartTokensById', guid)
 
             SetupSanity(investigatorSetupTable[1])
@@ -173,6 +175,7 @@ function SetupInvestigator()
             if FixedSpellItems ~= nil then
                 SetupFixedSpellItems(FixedSpellItems)
             end
+
 
             local FixedSkillItems = InvestigatorSetup.call('getInvestigatorStartSkillById', guid)
 
@@ -817,7 +820,7 @@ function RetireDevourInvestigator()
     local Sheet = getObjectFromGUID(currentGuid)
 	if Sheet ~= nil then
 		local MarkerGUID = Sheet.call('getInvestigatorMarker')
-        local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid) 
+        local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid)
 
         MirroredLocations.call('setUnactive')
 	end
