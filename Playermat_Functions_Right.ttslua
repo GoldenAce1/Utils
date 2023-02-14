@@ -34,11 +34,13 @@ function onLoad(saveState)
     if Setup == false then
         self.createButton(SetupButton_param)
     else
-        self.createButton(GetToPlayerMarkerBoardButton_param)
+        self.createButton(GetFirstPlayerMarkerButton_param)
+
         self.createButton(GetArkhamEncounterButton_param)
         self.createButton(GetOtherWorldEncounterButton_param)
+        self.createButton(GetToPlayerMarkerBoardButton_param)
         self.createButton(DevourRetireButton_param)
-        self.createButton(GetFirstPlayerMarkerButton_param)
+
     end
 end
 
@@ -139,6 +141,20 @@ function SetupInvestigator()
         if isInvestigatorSheet == true then
             currentGuid = guid
             local PerformInvestigatorSetup = getObjectFromGUID(PerformInvestigatorSetupId)
+
+            local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid)
+            local Sheet = getObjectFromGUID(currentGuid)
+            local markerGUID = Sheet.call('getInvestigatorMarker')
+            local matGUID = self.getGUID()
+
+            MirroredLocations.call('setActive', {markerGUID, matGUID})
+
+            local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid)
+            local Sheet = getObjectFromGUID(currentGuid)
+            local markerGUID = Sheet.call('getInvestigatorMarker')
+            local matGUID = self.getGUID()
+
+            MirroredLocations.call('setActive', {markerGUID, matGUID})
 
             Setup = true
             onSave()
@@ -812,6 +828,9 @@ function RetireDevourInvestigator()
     local Sheet = getObjectFromGUID(currentGuid)
     if Sheet ~= nil then
         local MarkerGUID = Sheet.call('getInvestigatorMarker')
+        local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid)
+
+        MirroredLocations.call('setUnactive')
     end
 
     for _, obj in pairs(objectsInStriptingZone) do

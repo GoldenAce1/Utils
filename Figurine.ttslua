@@ -1,11 +1,17 @@
 local currentTile = ""
 local currentTileGuid = ""
+local FigurineActive = false
+SpeedDisplayButton = 0
+local sheetGUID = ''
 
 function onSave()
   local state = {}
 
   state.currentTile = currentTile
   state.currentTileGuid = currentTileGuid
+  state.FigurineActive = FigurineActive
+  state.SpeedDisplayButton = SpeedDisplayButton
+  state.sheetGUID = sheetGUID
 
   return JSON.encode_pretty(state)
 end
@@ -18,7 +24,29 @@ function onLoad(saveState)
 
         currentTile = data.currentTile
         currentTileGuid = data.currentTileGuid
+        FigurineActive = data.FigurineActive
+        SpeedDisplayButton = data.SpeedDisplayButton
+        sheetGUID = data.sheetGUID
+    else
+        FigurineActive = false
+        SpeedDisplayButton = '0'
+        sheetGUID = ''
     end
+
+end
+
+function setFigurineActive(GUID)
+    FigurineActive = true
+    sheetGUID = GUID
+end
+
+function setFigurineInactive()
+    FigurineActive = false
+    clearButtons()
+end
+
+function isFigurineActive()
+    return FigurineActive
 end
 
 
@@ -33,4 +61,76 @@ end
 
 function getCurrentTileGuid()
     return currentTileGuid
+end
+
+function createSpeedTracker(speed)
+    createButtons()
+
+    updateSpeedDisplay(speed)
+
+end
+
+function updateSpeedTracker(speed)
+    createButtons()
+    updateSpeedDisplay(speed)
+
+end
+
+function createButtons()
+    self.clearButtons()
+
+    local largeFont = 200
+    local smallFont = 100
+    local white = {1,1,1}
+    local black = {0,0,0}
+    local buttonBoxheight = 200
+    local buttonBoxwidth = 270
+
+    self.createButton({index=SpeedDisplayButton,
+    label=" ", click_function = "none", font_color = white,
+    function_owner = self,  position={0.1, 3, 0}, rotation = {270,270,90}, height=300, width=250,
+    font_size = largeFont, color = black, tooltip = "Current Speed"
+    })
+
+    self.createButton({ index=2,
+        label="Sheet", click_function = "ToSheet", font_color = white, color=black,
+        function_owner = self,  position={1, 0.15, 0},
+        height=buttonBoxheight, width=buttonBoxwidth,
+        font_size = smallFont, tooltip = "To sheet"
+    })
+end
+
+function none()
+end
+
+function updateSpeedDisplay(Speed)
+
+    self.editButton({index=SpeedDisplayButton, label=Speed})
+end
+
+-- function changeSpeed(delta)
+--     SpeedDisplayButton = delta
+--
+-- 	updateHealthDisplay()
+-- end
+
+function clearButtons()
+        self.clearButtons()
+end
+
+function ToSheet(obj, clicker_color)
+
+    local Sheet = getObjectFromGUID(sheetGUID)
+
+    if Sheet ~= nil then
+
+        local Sheetposition = Sheet.getPosition()
+
+        Player[clicker_color].lookAt({
+            position = {Sheetposition[1], Sheetposition[2], Sheetposition[3]},
+            pitch    = 65,
+            yaw      = 270,
+            distance = 14,
+        })
+    end
 end

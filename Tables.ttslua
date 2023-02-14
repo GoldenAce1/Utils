@@ -53,12 +53,15 @@ function searchAndRemove(tab, val)
     if tab ~= nil then
         if val ~= nil then
             for _, guid in pairs(tab) do
+                -- Note to self - LUA tables start at 1
+                counter = counter + 1
+
                 if tab[counter] == val then
+
                     value = tab[counter]
                     tab[counter] = nil
                     break
                 end
-                counter = counter + 1
             end
         end
     end

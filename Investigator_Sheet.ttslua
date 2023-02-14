@@ -19,12 +19,15 @@ StaminaIndex = 0
 
 function onSave()
   local stats = {}
+  --
+  -- MarkerGUID = nil
 
   stats.stamina = Currentstamina
   stats.sanity = Currentsanity
   stats.speedV = speedV
   stats.fightV = fightV
   stats.loreV = loreV
+  stats.MarkerGUID = MarkerGUID
 
 
   if speed ~= nil then
@@ -61,17 +64,13 @@ function onLoad(saveState)
         if data.loreTracker ~= nil then
             lore = getObjectFromGUID(data.loreTracker)
         end
-    end
-
-    if speed ~= nil or fight ~= nil or lore ~= nil then
-        rotateWithMath()
-        loadState()
-
-    else
-        self.createButton(loadButton_param)
+        if data.MarkerGUID ~= nil then
+            MarkerGUID = getObjectFromGUID(data.MarkerGUID)
+        end
     end
 
     if getObjectFromGUID(MarkerGUID) == nil then
+
         local NewMarkerGuid = refreshMarkerStatus()
 
         if NewMarkerGuid == '' then
@@ -80,6 +79,15 @@ function onLoad(saveState)
             MarkerGUID = NewMarkerGuid
         end
     end
+
+    if speed ~= nil or fight ~= nil or lore ~= nil then
+        rotateWithMath()
+        loadState()
+    else
+        self.createButton(loadButton_param)
+    end
+
+
 end
 
 function DeclareButtonsLoadSliders()
@@ -262,6 +270,8 @@ end
 function findBag()
     found = false
     for _, obj in ipairs(getAllObjects()) do
+        print(obj.getName())
+        print(obj.tag)
         if obj.getName() == 'Skill Slider' and obj.tag == 'Infinite' then
             sliderBag = obj
             found = true
@@ -332,6 +342,7 @@ function loadState()
     self.createButton(sanity_param)
     updateStaminaDisplay()
     updateSanityDisplay()
+    updateFigurine()
     self.createButton(sanityplusButton_param)
     self.createButton(sanityminusButton_param)
     self.createButton(staminaplusButton_param)
@@ -392,6 +403,7 @@ function speedPlus()
         speed.setPosition({speed.getPosition()['x'] + spaceX, speed.getPosition()['y'], speed.getPosition()['z'] + spaceZ})
         speedV = speedV + 1
         updateSpeed()
+        changeSpeedFigurine()
     end
 end
 
@@ -401,6 +413,7 @@ function speedMinus()
         speed.setPosition({speed.getPosition()['x'] - spaceX, speed.getPosition()['y'], speed.getPosition()['z']- spaceZ})
         speedV = speedV - 1
         updateSpeed()
+        changeSpeedFigurine()
     end
 end
 
@@ -488,6 +501,7 @@ function SetInvestigatorMarker()
     local Marker = getObjectFromGUID(MarkerGUID)
     local InvestigatorSetup = getObjectFromGUID(InvestigatorSetupId)
     local StartLocation = InvestigatorSetup.call('InvestigatorStart', self.guid)
+    activateFigurine()
 
     if Marker ~= nil then
         if StartLocation == 'Player\'s Choice' then
@@ -505,17 +519,58 @@ function SetInvestigatorMarker()
     else
         broadcastToAll("Please remove the figurine from the bag.")
     end
-
-
 end
 
 function SetInvestigatorMarkerOut()
     local Marker = getObjectFromGUID(MarkerGUID)
 
     if Marker ~= nil then
+        deactivateFigurine()
         local position = self.getPosition()
         Marker.setPosition({position[1], 2, position[3]})
     end
+end
+
+function activateFigurine()
+
+    local Marker = getObjectFromGUID(MarkerGUID)
+
+    local GUID = self.getGUID()
+    Marker.call('setFigurineActive', GUID)
+
+    local curSpeed = speedArray[speedV]
+    updateSpeed()
+
+    Marker.call('createSpeedTracker',curSpeed)
+
+
+end
+
+function updateFigurine()
+
+    local Marker = getObjectFromGUID(MarkerGUID)
+
+    local GUID = self.getGUID()
+    Marker.call('setFigurineActive', GUID)
+
+    local curSpeed = speedArray[speedV]
+
+    Marker.call('updateSpeedTracker',curSpeed)
+
+end
+
+function changeSpeedFigurine()
+    local Marker = getObjectFromGUID(MarkerGUID)
+
+    local curSpeed = speedArray[speedV]
+
+    Marker.call('updateSpeedDisplay',curSpeed)
+end
+
+function deactivateFigurine()
+
+    local Marker = getObjectFromGUID(MarkerGUID)
+    Marker.call('setFigurineInactive')
 end
 
 function getInvestigatorMarker()
@@ -524,7 +579,7 @@ end
 
 function refreshMarkerStatus()
 
-    for k, v in pairs(getAllObjects()) do
+    for _, v in pairs(getAllObjects()) do
         if v.getName() == self.getName() and v.getDescription() == 'Figurine' then
             return v.getGUID()
         end

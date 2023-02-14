@@ -1,0 +1,11 @@
+function isSubstring(string, substr)
+
+    local strPos = string.find(string, substr)
+
+    if strPos ~= nil then
+        return true
+    else
+        return false
+    end
+
+end

@@ -134,8 +134,12 @@ function duplicateObjects()
             clone_parameters.position = {objectPosition[1], objectPosition[2], objectPosition[3] + nudgeZ }
             clone_parameters.snap_to_grid = false
 
+            local objectToCloneName = objectToClone.getName()
+            local objectToCloneDescription = objectToClone.getDescription()
             local clonedObj = objectToClone.clone(clone_parameters)
             clonedObj.setRotation(objectRotation)
+            clonedObj.setName(objectToCloneName..' Clone')
+            clonedObj.setDescription(objectToCloneDescription..' Clone')
 
             objectsMirrored[counter] = clonedObj.getGUID()
             counter = counter + 1
@@ -170,6 +174,7 @@ function cleanArray(objectsInZone)
 
         if objname == 'Clue Token'
         or description == 'Monster'
+        or description == 'Gate Marker'
         or (description == 'Figurine'
         and markerGUID ~= objGUID) then
             refreshObjectsGUID[objGUID] = objGUID

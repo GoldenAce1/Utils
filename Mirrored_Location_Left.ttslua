@@ -1,0 +1,391 @@
+numberFrames = 0
+local Active = false
+local markerGUID = ''
+local matGUID = ''
+objectsMirrored = {}
+originalObjectsGUID = {}
+refreshObjectsGUID = {}
+local Scr_Zone_prot = '7e203f'
+
+function onSave()
+  local state = {}
+
+  state.Active = Active
+  state.markerGUID = markerGUID
+  state.matGUID = matGUID
+
+  return JSON.encode_pretty(state)
+end
+
+--[[ The onLoad event is called after the game save finishes loading. --]]
+function onLoad(saveState)
+
+    if saveState ~= "" then
+        local data = JSON.decode(saveState)
+
+        Active = data.Active
+        markerGUID = data.markerGUID
+        matGUID = data.matGUID
+
+        local ScrZoneProtect = getObjectFromGUID(Scr_Zone_prot)
+        local isZoneProtected = ScrZoneProtect.call('checkProtected', Mirrored_Location_Scripting_Zone)
+
+        createClaim1Button()
+        createClaim2Button()
+        createClaim3Button()
+        createClaim4Button()
+
+    else
+        isZoneProtected = true
+    end
+    numberFrames = 0
+
+    if objectsMirrored == nil then
+        objectsMirrored = {}
+    end
+
+    if originalObjectsGUID == nil then
+        originalObjectsGUID = {}
+    end
+    if refreshObjectsGUID == nil then
+        refreshObjectsGUID = {}
+    end
+
+    declareButtons()
+
+    if isZoneProtected == true then
+        createProtectButton()
+    else
+        createUnprotectButton()
+    end
+
+end
+
+--[[ The onUpdate event is called once per frame. --]]
+function onUpdate ()
+
+    -- print("Mirrored Location --> Active ", Active)
+    if Active == true then
+        numberFrames = numberFrames + 1
+        if  numberFrames > 240 then
+            mirrorLocationObjects()
+            numberFrames = 0
+        end
+    end
+end
+
+-- Activates the mat only when there's an active player
+function setActive(table)
+    Active = true
+    markerGUID = table[1]
+    matGUID = table[2]
+    createClaim1Button()
+    createClaim2Button()
+    createClaim3Button()
+    createClaim4Button()
+end
+
+-- Deactivates the mat
+function setUnactive()
+    Active = false
+    markerGUID = ''
+    matGUID = ''
+end
+
+function mirrorLocationObjects()
+
+    local investigatorMarker = getObjectFromGUID(markerGUID)
+    local currentTileGUID = investigatorMarker.call('getCurrentTileGuid')
+    local currentTileName = investigatorMarker.call('getCurrentTile')
+
+    local currentTileObject = getObjectFromGUID(currentTileGUID)
+
+    local objectsInZone = currentTileObject.call('getCurrentObjectList', {currentTileName})
+
+    if objectsInZone == nil then
+        objectsInZone = {}
+    end
+
+    cleanArray(objectsInZone)
+
+    local hasChanged = compareToExistant()
+
+    if hasChanged == true then
+        duplicateObjects()
+    end
+end
+
+function duplicateObjects()
+    destroyObjects()
+
+    originalObjectsGUID = nil
+    originalObjectsGUID = refreshObjectsGUID
+    refreshObjectsGUID = nil
+
+    local nudgeX = 0
+    local counter = 0
+
+    for _, objGUID in pairs(originalObjectsGUID) do
+        local objectToClone = getObjectFromGUID(objGUID)
+
+        if objectToClone ~= nil then
+
+            clone_parameters = {}
+            clone_parameters.position = {objectPosition[1] + nudgeX , objectPosition[2], objectPosition[3] }
+            clone_parameters.snap_to_grid = false
+
+            local objectToCloneName = objectToClone.getName()
+            local objectToCloneDescription = objectToClone.getDescription()
+
+            local clonedObj = objectToClone.clone(clone_parameters)
+
+            clonedObj.setRotation(objectRotation)
+            clonedObj.setName(objectToCloneName..' Clone')
+            clonedObj.setDescription(objectToCloneDescription..' Clone')
+
+            objectsMirrored[counter] = clonedObj.getGUID()
+            counter = counter + 1
+            nudgeX = nudgeX + 2
+        end
+
+        if counter >= 4 then
+            break
+        end
+    end
+end
+
+function destroyObjects()
+    if objectsMirrored ~= {} then
+        for _, objGUID in pairs(objectsMirrored) do
+            local obj = getObjectFromGUID(objGUID)
+            obj.destruct()
+        end
+    end
+    objectsMirrored = {}
+end
+
+function cleanArray(objectsInZone)
+
+    local counter = 0
+    refreshObjectsGUID = {}
+
+    for _, obj in pairs(objectsInZone) do
+        local description = obj.getDescription()
+        local objname = obj.getName()
+        local objGUID = obj.getGUID()
+
+        if objname == 'Clue Token'
+        or description == 'Monster'
+        or description == 'Gate Marker'
+        or (description == 'Figurine'
+        and markerGUID ~= objGUID) then
+            refreshObjectsGUID[objGUID] = objGUID
+            counter = counter + 1
+        end
+
+        if counter >= 4 then
+            break
+        end
+    end
+end
+
+
+-- Returns:
+   -- True if there are changes
+   -- False if nothing has changed
+function compareToExistant()
+
+    local tester = false
+    local lengthRefresh = tableLength(refreshObjectsGUID)
+    local lengthOriginal = tableLength(originalObjectsGUID)
+
+    -- Not the same length? then it has changed
+    if lengthRefresh ~= lengthOriginal then
+        return true
+    end
+
+    for _, guid in pairs(refreshObjectsGUID) do
+        tester = setContains(originalObjectsGUID, guid)
+        if tester ~= true then
+            return true
+        end
+    end
+    return false
+end
+
+function declareButtons()
+
+    UnprotectButton = {
+        click_function = "unprotect",
+        function_owner = self,
+        label = "Unprotect",
+        position = {1.5, 0.1, -0.8},
+        scale = {0.2, 0.2, 0.2},
+        width = 2000,
+        height = 400,
+        font_size = 400,
+        tooltip = "Unprotect Scripting Zone."
+    }
+
+    ProtectButton = {
+        click_function = "protect",
+        function_owner = self,
+        label = "Protect",
+        position = {1.5, 0.1, -0.8},
+        scale = {0.2, 0.2, 0.2},
+        width = 2000,
+        height = 400,
+        font_size = 400,
+        tooltip = "Protect Scripting Zone."
+    }
+
+    Claim1Button = {
+    click_function = "claim1",
+    function_owner = self,
+    label = "Claim",
+    position = {-1.43, 0.1, 0.7},
+    scale = {0.2, 0.2, 0.2},
+    width = 2000,
+    height = 400,
+    font_size = 400,
+    tooltip = "Claim Token"
+    }
+
+    Claim2Button = {
+    click_function = "claim2",
+    function_owner = self,
+    label = "Claim",
+    position = {-0.47, 0.1, 0.7},
+    scale = {0.2, 0.2, 0.2},
+    width = 2000,
+    height = 400,
+    font_size = 400,
+    tooltip = "Claim Token"
+    }
+
+    Claim3Button = {
+    click_function = "claim3",
+    function_owner = self,
+    label = "Claim",
+    position = {0.47, 0.1, 0.7},
+    scale = {0.2, 0.2, 0.2},
+    width = 2000,
+    height = 400,
+    font_size = 400,
+    tooltip = "Claim Token"
+    }
+
+    Claim4Button = {click_function = "claim4",
+    function_owner = self,
+    label = "Claim",
+    position = {1.42, 0.1, 0.7},
+    scale = {0.2, 0.2, 0.2},
+    width = 2000,
+    height = 400,
+    font_size = 400,
+    tooltip = "Claim Token"
+    }
+
+end
+
+function unprotect()
+
+    local ScrZoneProtect = getObjectFromGUID(Scr_Zone_prot)
+    ScrZoneProtect.call('unprotect', Mirrored_Location_Scripting_Zone)
+
+    createProtectButton()
+end
+
+function protect()
+
+    local ScrZoneProtect = getObjectFromGUID(Scr_Zone_prot)
+    ScrZoneProtect.call('protect', Mirrored_Location_Scripting_Zone)
+
+    createUnprotectButton()
+end
+
+function claim1()
+    local objGUID = searchbyIndex(originalObjectsGUID, 0)
+
+    if objGUID ~= nil then
+        claim(objGUID)
+    end
+end
+
+function claim2()
+    local objGUID = searchbyIndex(originalObjectsGUID, 1)
+
+    if objGUID ~= nil then
+        claim(objGUID)
+    end
+end
+
+function claim3()
+    local objGUID = searchbyIndex(originalObjectsGUID, 2)
+
+    if objGUID ~= nil then
+        claim(objGUID)
+    end
+end
+
+function claim4()
+    local objGUID = searchbyIndex(originalObjectsGUID, 3)
+
+    if objGUID ~= nil then
+        claim(objGUID)
+    end
+end
+
+function claim(objGUID)
+    local obj = getObjectFromGUID(objGUID)
+
+    if obj ~= nil then
+        local description = obj.getDescription()
+
+        if description == 'Figurine' then
+            broadcastToAll("You cannot claim other Player Markers.", {0.9,0.2,0.2})
+        else
+            if matGUID ~= nil and matGUID ~= '' then
+                local playerMat = getObjectFromGUID(matGUID)
+                local matPosition = playerMat.getPosition()
+                obj.setPosition({matPosition[1], matPosition[2]+ 1, matPosition[3]})
+            end
+        end
+    end
+end
+
+function createProtectButton()
+    self.clearButtons()
+    self.createButton(ProtectButton)
+    createClaim1Button()
+    createClaim2Button()
+    createClaim3Button()
+    createClaim4Button()
+end
+
+function createUnprotectButton()
+    self.clearButtons()
+    self.createButton(UnprotectButton)
+    createClaim1Button()
+    createClaim2Button()
+    createClaim3Button()
+    createClaim4Button()
+end
+
+function createClaim1Button()
+    self.createButton(Claim1Button)
+end
+
+function createClaim2Button()
+    self.createButton(Claim2Button)
+end
+
+function createClaim3Button()
+    self.createButton(Claim3Button)
+end
+
+function createClaim4Button()
+    self.createButton(Claim4Button)
+end
+
+#include Tables

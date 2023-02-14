@@ -1,7 +1,8 @@
 local protected = {}
 --List of Mirrored Object Zones
-Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323'
-}
+Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323',
+                          '52ee1b', 'feddec', '38f8b8', 'ff1dad'
+                        }
 
 function onSave()
   local state = {}
@@ -14,13 +15,14 @@ end
 --[[ The onLoad event is called after the game save finishes loading. --]]
 function onLoad(saveState)
 
-    if saveState ~= "" then
-        local data = JSON.decode(saveState)
-
-        protected = data.protected
-    else
-        protected = Mirrored_Location_Zone
-    end
+    -- if saveState ~= "" then
+    --     local data = JSON.decode(saveState)
+    --
+    --     protected = data.protected
+    -- -- else
+    --     -- protected = Mirrored_Location_Zone
+    -- end
+    protected = Mirrored_Location_Zone
 end
 
 function checkProtected(GUID)
@@ -29,6 +31,7 @@ end
 
 function unprotect(GUID)
     local removedGUID = searchAndRemove(protected, GUID)
+
 end
 
 function protect(GUID)
