@@ -1,0 +1,442 @@
+
+local SetupVariablesId = 'f9d0b7'
+
+function onSave()
+
+end
+
+--[[ The onLoad event is called after the game save finishes loading. --]]
+function onLoad()
+    self.clearButtons()
+    declareButtons()
+    createButtons()
+end
+
+function createButtons()
+
+    self.createButton(CommonItemButton)
+    self.createButton(UniqueItemButton)
+    self.createButton(SpellButton)
+    self.createButton(SkillButton)
+    self.createButton(AllyButton)
+
+    self.createButton(RetainerButton)
+    self.createButton(BlessingCurseButton)
+    self.createButton(DeputyButton)
+    self.createButton(LoanButton)
+    self.createButton(TwilightButton)
+    self.createButton(InjuryButton)
+    self.createButton(MadnessButton)
+end
+
+function declareButtons()
+
+    CommonItemButton = {click_function = "GetCommonItemCardFromTable",
+    function_owner = self,
+    label = "Get Common Item",
+    position = {-1.4, 0.1, -0.5},
+    scale = {0.2, 0.2, 0.2},
+    width = 3100,
+    height = 400,
+    font_size = 400,
+    tooltip = "Get Common Item"
+}
+
+UniqueItemButton = {click_function = "GetUniqueCardFromTable",
+function_owner = self,
+label = "Get Unique Item",
+position = {-1.4, 0.1, -0.2},
+scale = {0.2, 0.2, 0.2},
+width = 2800,
+height = 400,
+font_size = 400,
+tooltip = "Get Unique Item"
+}
+
+SpellButton = {click_function = "GetSpellsItemCardFromTable",
+function_owner = self,
+label = "Get Spells",
+position = {-1.4, 0.1, 0.1},
+scale = {0.2, 0.2, 0.2},
+width = 2000,
+height = 400,
+font_size = 400,
+tooltip = "Get Spells"
+}
+
+SkillButton = {click_function = "GetSkillsItemCardFromTable",
+function_owner = self,
+label = "Get Skill",
+position = {-1.4, 0.1, 0.4},
+scale = {0.2, 0.2, 0.2},
+width = 2000,
+height = 400,
+font_size = 400,
+tooltip = "Get Skill"
+}
+
+AllyButton = {click_function = "GetAlliesItemCardFromTable",
+function_owner = self,
+label = "Get Ally",
+position = {-1.4, 0.1, 0.7},
+scale = {0.2, 0.2, 0.2},
+width = 2000,
+height = 400,
+font_size = 400,
+tooltip = "Get Ally"
+}
+
+RetainerButton = {click_function = "GetRetainerCardFromTable",
+function_owner = self,
+label = "Get Retainer",
+position = {0, 0.1, -0.5},
+scale = {0.2, 0.2, 0.2},
+width = 2200,
+height = 400,
+font_size = 400,
+tooltip = "Get Retainer"}
+
+BlessingCurseButton = {click_function = "GetBlessCurseCardFromTable",
+function_owner = self,
+label = "Get Blessing/Curse",
+position = {0, 0.1, -0.2},
+scale = {0.2, 0.2, 0.2},
+width = 3300,
+height = 400,
+font_size = 400,
+tooltip = "Get Blessing/Curse"}
+
+DeputyButton = {click_function = "GetDeputyCardFromTable",
+function_owner = self,
+label = "Get Deputy of Arkham",
+position = {0, 0.1, 0.1},
+scale = {0.2, 0.2, 0.2},
+width = 3900,
+height = 400,
+font_size = 400,
+tooltip = "Get Deputy of Arkham"}
+
+LoanButton = {click_function = "GetLoanCardFromTable",
+function_owner = self,
+label = "Get Loan",
+position = {0, 0.1, 0.4},
+scale = {0.2, 0.2, 0.2},
+width = 2000,
+height = 400,
+font_size = 400,
+tooltip = "Get Loan"}
+
+-- Silver Twilight Lodge, not the Sparkling vampires!
+TwilightButton = {click_function = "GetTwilightCardFromTable",
+function_owner = self,
+label = "Get Silver Twilight",
+position = {0, 0.1, 0.7},
+scale = {0.2, 0.2, 0.2},
+width = 3600,
+height = 400,
+font_size = 400,
+tooltip = "Get a Silver Twilight Membership"}
+
+InjuryButton = {click_function = "GetInjuryCardFromTable",
+function_owner = self,
+label = "Get Injury",
+position = {1.4, 0.1, -0.5},
+scale = {0.2, 0.2, 0.2},
+width = 2000,
+height = 400,
+font_size = 400,
+tooltip = "Get an Injury card"}
+
+MadnessButton = {click_function = "GetMadnessCardFromTable",
+function_owner = self,
+label = "Get Madness",
+position = {1.4, 0.1, -0.2},
+scale = {0.2, 0.2, 0.2},
+width = 2300,
+height = 400,
+font_size = 400,
+tooltip = "Get Madness"}
+
+end
+
+function GetCommonItemCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local CommonItemDeckId = SetupVariables.call('getBoardCommondeckId')
+    local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local commonItemPosition = playerMat.call("getFixedCommonPosition")
+    local commonItemRotation = playerMat.call("getFixedCommonRotation")
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        CommonItem = CommonItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {commonItemPosition[1], commonItemPosition[2], commonItemPosition[3]},
+            rotation = {commonItemRotation[1], commonItemRotation[2], commonItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetUniqueCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local UniqueItemDeckId = SetupVariables.call('getBoardUniquedeckId')
+    local UniqueItemDeck = getObjectFromGUID(UniqueItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local UniqueItemPosition = playerMat.call("getFixedUniquePosition")
+    local UniqueItemRotation = playerMat.call("getFixedUniqueRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        UniqueItem = UniqueItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {UniqueItemPosition[1], UniqueItemPosition[2], UniqueItemPosition[3]},
+            rotation = {UniqueItemRotation[1], UniqueItemRotation[2], UniqueItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetSpellsItemCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local SpellsItemDeckId = SetupVariables.call('getBoardSpellsdeckId')
+    print(SpellsItemDeckId)
+    local SpellsItemDeck = getObjectFromGUID(SpellsItemDeckId)
+    print(SpellsItemDeck)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local SpellsItemPosition = playerMat.call("getFixedSpellPosition")
+    local SpellsItemRotation = playerMat.call("getFixedSpellRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        SpellsItem = SpellsItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {SpellsItemPosition[1], SpellsItemPosition[2], SpellsItemPosition[3]},
+            rotation = {SpellsItemRotation[1], SpellsItemRotation[2], SpellsItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetSkillsItemCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local SkillsItemDeckId = SetupVariables.call('getBoardSkillsdeckId')
+    local SkillsItemDeck = getObjectFromGUID(SkillsItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local SkillsItemPosition = playerMat.call("getFixedSkillPosition")
+    local SkillsItemRotation = playerMat.call("getFixedSkillRotation")
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        SkillsItem = SkillsItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {SkillsItemPosition[1], SkillsItemPosition[2], SkillsItemPosition[3]},
+            rotation = {SkillsItemRotation[1], SkillsItemRotation[2], SkillsItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetAlliesItemCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local AlliesItemDeckId = SetupVariables.call('getBoardAlliesdeckId')
+    local AlliesItemDeck = getObjectFromGUID(AlliesItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local AlliesItemPosition = playerMat.call("getFixedAllyPosition")
+    local AlliesItemRotation = playerMat.call("getFixedAllyRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        AlliesItem = AlliesItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {AlliesItemPosition[1], AlliesItemPosition[2], AlliesItemPosition[3]},
+            rotation = {AlliesItemRotation[1], AlliesItemRotation[2], AlliesItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetRetainerCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local RetainerItemDeckId = SetupVariables.call('getBoardRetainerDeckId')
+    local RetainerItemDeck = getObjectFromGUID(RetainerItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local RetainerItemPosition = playerMat.call("getFixedSpecialPosition")
+    local RetainerItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        RetainerItem = RetainerItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {RetainerItemPosition[1], RetainerItemPosition[2], RetainerItemPosition[3]},
+            rotation = {RetainerItemRotation[1], RetainerItemRotation[2], RetainerItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetBlessCurseCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local BlessCurseItemDeckId = SetupVariables.call('getBoardBlessingCurseDeckId')
+    local BlessCurseItemDeck = getObjectFromGUID(BlessCurseItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local BlessCurseItemPosition = playerMat.call("getFixedSpecialPosition")
+    local BlessCurseItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        BlessCurseItem = BlessCurseItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {BlessCurseItemPosition[1], BlessCurseItemPosition[2], BlessCurseItemPosition[3]},
+            rotation = {BlessCurseItemRotation[1], BlessCurseItemRotation[2], BlessCurseItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetDeputyCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local DeputyItemDeckId = SetupVariables.call('getDeputyOfArkhamDeckId')
+    local DeputyItemDeck = getObjectFromGUID(DeputyItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local DeputyItemPosition = playerMat.call("getFixedSpecialPosition")
+    local DeputyItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        DeputyItemDeck.setPosition({DeputyItemPosition[1], DeputyItemPosition[2], DeputyItemPosition[3]})
+        DeputyItemDeck.setRotation({DeputyItemRotation[1], DeputyItemRotation[2], DeputyItemRotation[3]})
+
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetLoanCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local LoanItemDeckId = SetupVariables.call('getBankLoanId')
+    local LoanItemDeck = getObjectFromGUID(LoanItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local LoanItemPosition = playerMat.call("getFixedSpecialPosition")
+    local LoanItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        LoanItem = LoanItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {LoanItemPosition[1], LoanItemPosition[2], LoanItemPosition[3]},
+            rotation = {LoanItemRotation[1], LoanItemRotation[2], LoanItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetTwilightCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local TwilightItemDeckId = SetupVariables.call('getSilverTwilightLodgeDeckId')
+    local TwilightItemDeck = getObjectFromGUID(TwilightItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local TwilightItemPosition = playerMat.call("getFixedSpecialPosition")
+    local TwilightItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        TwilightItem = TwilightItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {TwilightItemPosition[1], TwilightItemPosition[2], TwilightItemPosition[3]},
+            rotation = {TwilightItemRotation[1], TwilightItemRotation[2], TwilightItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetInjuryCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local InjuryItemDeckId = SetupVariables.call('getBoardInjurydeckId')
+    local InjuryItemDeck = getObjectFromGUID(InjuryItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local InjuryItemPosition = playerMat.call("getFixedSpecialPosition")
+    local InjuryItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        InjuryItem = InjuryItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {InjuryItemPosition[1], InjuryItemPosition[2], InjuryItemPosition[3]},
+            rotation = {InjuryItemRotation[1], InjuryItemRotation[2], InjuryItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+function GetMadnessCardFromTable()
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    local MadnessItemDeckId = SetupVariables.call('getBoardMadnessdeckId')
+    local MadnessItemDeck = getObjectFromGUID(MadnessItemDeckId)
+
+    local playerMat = getObjectFromGUID(playerMatId)
+    local MadnessItemPosition = playerMat.call("getFixedSpecialPosition")
+    local MadnessItemRotation = playerMat.call("getFixedSpecialRotation")
+
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        MadnessItem = MadnessItemDeck.takeObject({
+            --the position returns an error if we just reference the table le got. so we reference it by value
+            position = {MadnessItemPosition[1], MadnessItemPosition[2], MadnessItemPosition[3]},
+            rotation = {MadnessItemRotation[1], MadnessItemRotation[2], MadnessItemRotation[3]}
+        })
+        waitFrames(30)
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+end
+
+-- For Coroutines, waits X frames
+function waitFrames(frames)
+    while frames > 0 do
+        coroutine.yield(0)
+        frames = frames - 1
+    end
+end

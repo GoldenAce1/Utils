@@ -7,6 +7,7 @@ local SetupVariablesId = 'f9d0b7'
 local InnsmouthVariablesId = '5c39a4'
 local DunwichVariablesId = '5c39a4'
 local KingsportVariablesId = '5932f9'
+local PersonalStoriesDeckId = '9d84cd'
 
 local Setup = false
 local currentGuid = ''
@@ -214,6 +215,11 @@ function SetupInvestigator()
             if RandomSpecialItems ~= nil then
                 SetupRandomSpecialItems(RandomSpecialItems)
             end
+
+            local markerName = getObjectFromGUID(markerGUID)
+
+            SetupPersonalStory(markerName.getName())
+
             self.clearButtons()
             self.createButton(GetFirstPlayerMarkerButton_param)
             self.createButton(GetArkhamEncounterButton_param)
@@ -241,7 +247,7 @@ function SetupMoney(money)
                 })
             end
         else
-            print("Infinite money bag not found. Perform setup manually.")
+            broadcastToAll("Infinite money bag not found. Perform setup manually.", Table)
         end
     end
 end
@@ -258,7 +264,7 @@ function SetupClues(clues)
                 })
             end
         else
-            print("Infinite Clue bag not found. Perform setup manually.")
+            broadcastToAll("Infinite Clue bag not found. Perform setup manually.", Table)
         end
     end
 end
@@ -276,7 +282,7 @@ function SetupStamina(stamina)
                 })
             end
         else
-            print("Infinite Stamina bag not found. Perform setup manually.")
+            broadcastToAll("Infinite Stamina bag not found. Perform setup manually.", Table)
         end
     end
 end
@@ -294,7 +300,7 @@ function SetupSanity(sanity)
                 })
             end
         else
-            print("Infinite Sanity bag not found. Perform setup manually.")
+            broadcastToAll("Infinite Sanity bag not found. Perform setup manually.", Table)
         end
     end
 end
@@ -332,10 +338,10 @@ function SetupFixedCommonItems(FixedCommonItems)
     -- Yes, It's hammering a solution, but I'm happy with it!
     -- The foundFixedItem works, since both items are from the same expansion
     if guid == InvestigatorSetup.getVar('Mark_Harrigan_Sheet') and foundFixedItem == false then
-        local DunwichPlacement = getObjectFromGUID('d05de5')
+        local DunwichPlacementTable = getObjectFromGUID('27d633')
         local DunwichRemove = getObjectFromGUID('25872f')
         local DunwichVariables = getObjectFromGUID('5932f9')
-        DunwichPlacement.call('placeCommon')
+        DunwichPlacementTable.call('placeCommonInvestSetup')
 
         local DunwichCommonDeck = getObjectFromGUID(DunwichVariables.call('getDunwichCommonDeckId'))
         local DunwichCommonDeckObjects = DunwichCommonDeck.getObjects()
@@ -361,10 +367,10 @@ function SetupFixedCommonItems(FixedCommonItems)
     -- Yes, It's hammering a solution, but I'm happy with it!
     -- The foundFixedItem works, since both items are from the same expansion
     if guid == InvestigatorSetup.getVar('Tony_Morgan_Sheet') and foundFixedItem == false then
-        local 	KingsportPlacement = getObjectFromGUID('674ce4')
+        local 	KingsportPlacementTable = getObjectFromGUID('5ac3e6')
         local KingsportRemove = getObjectFromGUID('358fed')
         local KingsportVariables = getObjectFromGUID('00ac75')
-        KingsportPlacement.call('placeCommon')
+        KingsportPlacementTable.call('placeCommonInvestSetup')
 
         local KingsportCommonDeck = getObjectFromGUID(KingsportVariables.call('getKingsportCommonDeckId'))
         local KingsportCommonDeckObjects = KingsportCommonDeck.getObjects()
@@ -419,10 +425,10 @@ function SetupFixedUniqueItems(FixedUniqueItems)
 
     -- Yes, It's hammering a solution, but I'm happy with it!
     if guid == InvestigatorSetup.getVar('Jim_Culver_Sheet') and foundFixedUniqueItem == false then
-        local DunwichPlacement = getObjectFromGUID('d05de5')
+        local DunwichPlacementTable = getObjectFromGUID('27d633')
         local DunwichRemove = getObjectFromGUID('25872f')
         local DunwichVariables = getObjectFromGUID('5932f9')
-        DunwichPlacement.call('placeUnique')
+        DunwichPlacementTable.call('placeUniqueInvestSetup')
 
         local DunwichUniqueDeck = getObjectFromGUID(DunwichVariables.call('getDunwichUniqueDeckId'))
         local DunwichUniqueDeckObjects = DunwichUniqueDeck.getObjects()
@@ -450,10 +456,10 @@ function SetupFixedUniqueItems(FixedUniqueItems)
     end
     -- Yes, It's hammering a solution, but I'm happy with it!
     if guid == InvestigatorSetup.getVar('Daisy_Walker_Sheet') and foundFixedUniqueItem == false then
-        local KingsportPlacement = getObjectFromGUID('674ce4')
+        local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
         local KingsportRemove = getObjectFromGUID('358fed')
         local KingsportVariables = getObjectFromGUID('00ac75')
-        KingsportPlacement.call('placeUnique')
+        KingsportPlacementTable.call('placeUniqueInvestSetup')
 
         local KingsportUniqueDeck = getObjectFromGUID(KingsportVariables.call('getKingsportUniqueDeckId'))
         local KingsportUniqueDeckObjects = KingsportUniqueDeck.getObjects()
@@ -539,10 +545,10 @@ function SetupFixedSkillItems(FixedSkillItems)
     -- Yes, It's hammering a solution, but I'm happy with it!
     -- The foundFixedItem works, since both items are from the same expansion
     if guid == InvestigatorSetup.getVar('Lily_Chen_Sheet') and foundFixedSkill == false then
-        local KingsportPlacement = getObjectFromGUID('674ce4')
+        local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
         local KingsportRemove = getObjectFromGUID('358fed')
         local KingsportVariables = getObjectFromGUID('00ac75')
-        KingsportPlacement.call('placeSkills')
+        KingsportPlacementTable.call('placeSkillsInvestSetup')
 
         local nudgeZ = 0
 
@@ -783,7 +789,7 @@ function SetupRandomSpecialItems(RandomSpecialItems)
 
         LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
 
-        local BoardMonsterBagId = ''
+        local BoardGateBagId = ''
 
         for var=1,numberItems,1 do
 
@@ -801,6 +807,41 @@ function SetupRandomSpecialItems(RandomSpecialItems)
             })
         end
     end
+end
+
+function SetupPersonalStory(name)
+
+    local nrCards = 0
+
+    if name ~= '' and name ~= nil then
+
+            local PersonalStoriesDeck = getObjectFromGUID(PersonalStoriesDeckId)
+
+            PersonalStoriesDeckObjects = PersonalStoriesDeck.getObjects()
+
+
+            for _, obj in pairs(PersonalStoriesDeckObjects) do
+                if obj.nickname == name then
+
+                    PersonalStory = PersonalStoriesDeck.takeObject({
+                        guid = obj.guid,
+                        position = {RandomSpecialPosition[1], RandomSpecialPosition[2], RandomSpecialPosition[3]},
+                        rotation = RandomSpecialRotation
+                    })
+                    nrCards = nrCards + 1
+                end
+                if nrCards >= 2 then
+                    break
+                end
+            end
+    else
+        broadcastToAll("Personal story for " .. name .. " not found. Perform setup manually.", Table)
+    end
+
+    if nrCards < 2 then
+        broadcastToAll("Personal story for " .. name .. " not found. Perform setup manually.", Table)
+    end
+
 end
 
 function getFirstPlayerMarker()
@@ -1186,6 +1227,54 @@ function isThereDeck(TheZone)
 
     return ''
 
+end
+
+function getFixedCommonPosition()
+    return FixedCommonPosition
+end
+
+function getFixedCommonRotation()
+    return FixedCommonRotation
+end
+
+function getFixedUniquePosition()
+    return FixedUniquePosition
+end
+
+function getFixedUniqueRotation()
+    return FixedUniqueRotation
+end
+
+function getFixedSpellPosition()
+    return FixedSpellPosition
+end
+
+function getFixedSpellRotation()
+    return FixedSpellRotation
+end
+
+function getFixedSkillPosition()
+    return FixedSkillPosition
+end
+
+function getFixedSkillRotation()
+    return FixedSkillRotation
+end
+
+function getFixedAllyPosition()
+    return FixedAllyPosition
+end
+
+function getFixedAllyRotation()
+    return FixedAllyRotation
+end
+
+function getFixedSpecialPosition()
+    return FixedSpecialPosition
+end
+
+function getFixedSpecialRotation()
+    return FixedSpecialRotation
 end
 
 -- For Coroutines, waits X frames
