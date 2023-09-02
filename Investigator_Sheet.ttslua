@@ -74,7 +74,7 @@ function onLoad(saveState)
         local NewMarkerGuid = refreshMarkerStatus()
 
         if NewMarkerGuid == '' then
-            print('The Figurine is not on the table')
+            broadcastToAll('The Figurine is not on the table')
         else
             MarkerGUID = NewMarkerGuid
         end
@@ -270,14 +270,14 @@ end
 function findBag()
     found = false
     for _, obj in ipairs(getAllObjects()) do
-        print(obj.getName())
-        print(obj.tag)
         if obj.getName() == 'Skill Slider' and obj.tag == 'Infinite' then
             sliderBag = obj
             found = true
         end
     end
-    if found == false then print('No Skill Slider Bag found') end
+    if found == false then
+        broadcastToAll('No Skill Slider Bag found')
+    end
     return found
 end
 
