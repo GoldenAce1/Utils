@@ -387,4 +387,5 @@ function createClaim4Button()
     self.createButton(Claim4Button)
 end
 
-#include Tables
+--#include Tables
+requires("Tables")
