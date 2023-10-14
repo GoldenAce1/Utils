@@ -387,4 +387,3 @@ function createClaim4Button()
 end
 
 --#include Tables
-requires("Tables")

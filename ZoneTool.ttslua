@@ -1,4 +1,4 @@
-local protected = {}
+protectedzone = {}
 --List of Mirrored Object Zones
 Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323',
                           '52ee1b', 'feddec', '38f8b8', 'ff1dad'
@@ -7,7 +7,7 @@ Mirrored_Location_Zone = {'799185', 'e67e0f', 'a24198', '42e323',
 function onSave()
   local state = {}
 
-  state.protected = protected
+  state.protectedzone = protectedzone
 
   return JSON.encode_pretty(state)
 end
@@ -18,24 +18,24 @@ function onLoad(saveState)
     -- if saveState ~= "" then
     --     local data = JSON.decode(saveState)
     --
-    --     protected = data.protected
+    --     protectedzone = data.protectedzone
     -- -- else
-    --     -- protected = Mirrored_Location_Zone
+    --     -- protectedzone = Mirrored_Location_Zone
     -- end
-    protected = Mirrored_Location_Zone
+    protectedzone = Mirrored_Location_Zone
 end
 
 function checkProtected(GUID)
-    return setContains(protected, GUID)
+    return setContains(protectedzone, GUID)
 end
 
 function unprotect(GUID)
-    local removedGUID = searchAndRemove(protected, GUID)
+    local removedGUID = searchAndRemove(protectedzone, GUID)
 
 end
 
 function protect(GUID)
-    table.insert(protected, GUID)
+    table.insert(protectedzone, GUID)
 end
 
 --This will activate any time an object is picked up
@@ -52,10 +52,10 @@ function onObjectPickedUp(player_color, objectPickedUp)
         end
 end
 
---returns true if Object is in a protected zone
+--returns true if Object is in a protectedzone zone
 function objectInProtectedZone(objectPickedUp)
     -- iterates through the Mirrored Zones)
-    for _, GUIDZone in pairs(protected) do
+    for _, GUIDZone in pairs(protectedzone) do
 
         local Zone = getObjectFromGUID(GUIDZone)
 
@@ -79,4 +79,3 @@ function stopPickUp(color, obj)
 end
 
 --#include Tables
-requires("Tables")
