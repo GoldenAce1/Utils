@@ -79,3 +79,4 @@ function stopPickUp(color, obj)
 end
 
 --#include Tables
+require("Tables")
