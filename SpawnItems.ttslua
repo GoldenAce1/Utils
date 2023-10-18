@@ -1,0 +1,26 @@
+--https://api.tabletopsimulator.com/custom-game-objects/
+function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta)
+
+    local object = spawnObject({
+        type         = 'Custom_Token',
+        position     = {pos[1], pos[2], pos[3]},
+        scale        = {sca[1], sca[2], sca[3]},
+        rotation     = {rot[1], rot[2], rot[3]},
+        --true or false
+        sound        = sou,
+        --true or false
+        snap_to_grid = sna,
+
+        callback_function = function(spawned_object)
+            spawned_object.setCustomObject({
+                image          = img,
+                thickness      = 0.2,
+                merge_distance = 5,
+                --true or false
+                stackable      = sta,
+            })
+            log(spawned_object.getBounds())
+        end
+    })
+        
+end
