@@ -3,7 +3,6 @@
 -- Add Go to Player Marker
 -- Delay/activate Investigator
 
-
 function SpawnerTester()
 
     position = {61.95, 0.66, -50.88}
@@ -16,7 +15,6 @@ function SpawnerTester()
     SpawnCustomToken(pos, rot, sca, false, false, img , false)
 
 end
-
 
 
 require("SpawnItems")
