@@ -1,4 +1,6 @@
 --https://api.tabletopsimulator.com/custom-game-objects/
+
+--Spawns a Custom Token
 function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta)
 
     local object = spawnObject({
@@ -14,7 +16,7 @@ function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta)
         callback_function = function(spawned_object)
             spawned_object.setCustomObject({
                 image          = img,
-                thickness      = 0.2,
+                thickness      = 0.1,
                 merge_distance = 5,
                 --true or false
                 stackable      = sta,
@@ -23,4 +25,17 @@ function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta)
         end
     })
         
+end
+
+--Spawns a Scripting Zone
+function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
+    local zone = spawnObject({
+                    type              = 'ScriptingTrigger', -- ScriptingTrigger is a scripting zone
+                    position          = pos,
+                    scale             = {Scale[1],Scale[2],Scale[3]}, -- or whatever you want
+                    rotation          = {Rotation[1],Rotation[2],Rotation[3]},
+                    sound             = false,
+                    snap_to_grid      = false
+    })
+    return Object_Spawned_GUID = zone.getGUID()
 end

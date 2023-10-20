@@ -1,4 +1,22 @@
 -- ADD Get other world Encounter - Button Image (setCustomObject)
 -- ADD Get Arkham Encounter - Button image
 -- Add Go to Player Marker
+-- Delay/activate Investigator
 
+
+function SpawnerTester()
+
+    position = {61.95, 0.66, -50.88}
+    rotation = {0.08, 89.99, 359.98}
+    scale = {0.38, 1.00, 0.38}
+    img = 'http://cloud-3.steamusercontent.com/ugc/1749065613217809621/72608002563F144C06DB254D4D91B5A7CF64B01E/'
+
+
+
+    SpawnCustomToken(pos, rot, sca, false, false, img , false)
+
+end
+
+
+
+require("SpawnItems")
