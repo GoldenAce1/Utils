@@ -1,9 +1,6 @@
---https://api.tabletopsimulator.com/custom-game-objects/
-
 --Spawns a Custom Token
-function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta)
-
-    local object = spawnObject({
+function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta, lock)
+    object = spawnObject({
         type         = 'Custom_Token',
         position     = {pos[1], pos[2], pos[3]},
         scale        = {sca[1], sca[2], sca[3]},
@@ -12,23 +9,25 @@ function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta)
         sound        = sou,
         --true or false
         snap_to_grid = sna,
-
-        callback_function = function(spawned_object)
-            spawned_object.setCustomObject({
+        callback_function = function(spawned_object)   
+            object.setCustomObject({
                 image          = img,
                 thickness      = 0.1,
                 merge_distance = 5,
                 --true or false
                 stackable      = sta,
             })
-            log(spawned_object.getBounds())
-        end
+            log(object.getBounds())
+            object.reload()
+            object.setLock(lock)
+        end 
+
     })
-        
+   
 end
 
 --Spawns a Scripting Zone
-function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
+--[[ function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
     local zone = spawnObject({
                     type              = 'ScriptingTrigger', -- ScriptingTrigger is a scripting zone
                     position          = pos,
@@ -38,4 +37,26 @@ function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
                     snap_to_grid      = false
     })
     return Object_Spawned_GUID = zone.getGUID()
-end
+end 
+ --]]
+--https://api.tabletopsimulator.com/custom-game-objects/
+
+
+--[[ function spawn9() --pregen deck
+    pos = self.getPosition()
+    spawnparams = {
+      type = 'DeckCustom',
+      position          = {pos.x-3,pos.y+1,pos.z},
+      rotation          = {0,180,0},
+    }
+    object = spawnObject(spawnparams)
+    params = {
+      face = "https://i.imgur.com/jkjkT8I.jpg",
+      unique_back = true,
+      back = "https://i.imgur.com/tvPRshX.jpg",
+      width = 7,
+      height = 7,
+      number = 44,
+    }
+    object.setCustomObject(params)
+end --]]

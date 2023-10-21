@@ -10,11 +10,9 @@ function SpawnerTester()
     img = 'http://cloud-3.steamusercontent.com/ugc/1749065613217809621/72608002563F144C06DB254D4D91B5A7CF64B01E/'
 
 
-
-    SpawnCustomToken(pos, rot, sca, false, false, img , false)
+    --                (pos, rot, sca, sou, sna, img, sta, lock)
+    SpawnCustomToken(position, rotation, scale, false, false, img , false, true)
 
 end
 
 require("SpawnItems")
-
---require("SpawnItems")
