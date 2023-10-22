@@ -17,7 +17,6 @@ function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta, lock)
                 --true or false
                 stackable      = sta,
             })
-            log(object.getBounds())
             object.reload()
             object.setLock(lock)
         end 

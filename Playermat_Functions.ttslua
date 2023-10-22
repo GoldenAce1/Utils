@@ -9,8 +9,8 @@ local DunwichVariablesId = '5c39a4'
 local KingsportVariablesId = '5932f9'
 local PersonalStoriesDeckId = '9d84cd'
 
-local Setup = false
-local currentGuid = ''
+Setup = false
+currentGuid = ''
 
 function onSave()
   local stats = {}
@@ -37,8 +37,8 @@ function onLoad(saveState)
     else
         self.createButton(DevourRetireButton_param)
         self.createButton(GetArkhamEncounterButton_param)
-        self.createButton(GetOtherWorldEncounterButton_param)
-        self.createButton(GetToPlayerMarkerBoardButton_param)
+--[[         self.createButton(GetOtherWorldEncounterButton_param)
+        self.createButton(GetToPlayerMarkerBoardButton_param) --]]
         self.createButton(GetFirstPlayerMarkerButton_param)
     end
 end
@@ -94,7 +94,7 @@ function DeclareButtonsLoadStuff()
         tooltip = "Go to the Player Marker on Board"
     }
 
-        GetArkhamEncounterButton_param = {
+--[[         GetArkhamEncounterButton_param = {
         click_function = "getArkhamEncounter",
         function_owner = self,
         label = "Get Arkham Encounter",
@@ -118,7 +118,7 @@ function DeclareButtonsLoadStuff()
             font_size = 25,
             color = {0.7573, 0.7573, 0.7573, 1},
             tooltip = "Get Other World Encounter Card"
-        }
+        } --]]
 
 end
 
@@ -913,7 +913,7 @@ function ToFigurine(obj, clicker_color)
     end
 end
 
-function getArkhamEncounter(obj, clicker_color)
+--[[ function getArkhamEncounter(obj, clicker_color)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
     local Sheet = getObjectFromGUID(currentGuid)
@@ -1217,7 +1217,7 @@ function isThereDeck(TheZone)
 
     return ''
 
-end
+end --]]
 
 function getFixedCommonPosition()
     return FixedCommonPosition
@@ -1266,6 +1266,15 @@ end
 function getFixedSpecialRotation()
     return FixedSpecialRotation
 end
+
+function getCurrentGUID()
+    return currentGuid
+end
+
+function getSetup()
+    return Setup
+end
+
 
 -- For Coroutines, waits X frames
 function waitFrames(frames)

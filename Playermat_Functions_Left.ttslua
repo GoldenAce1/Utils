@@ -4,7 +4,7 @@ local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local PerformInvestigatorSetupId = '5f012d'
 local GlobalVariablesId = '7fc89f'
 local SetupVariablesId = 'f9d0b7'
-local InnsmouthVariablesId = '5c39a4'
+--local InnsmouthVariablesId = '5c39a4'
 local DunwichVariablesId = '5c39a4'
 local KingsportVariablesId = '5932f9'
 local PersonalStoriesDeckId = '9d84cd'
@@ -35,8 +35,8 @@ function onLoad(saveState)
         self.createButton(SetupButton_param)
     else
         self.createButton(GetToPlayerMarkerBoardButton_param)
-        self.createButton(GetArkhamEncounterButton_param)
-        self.createButton(GetOtherWorldEncounterButton_param)
+ --[[        self.createButton(GetArkhamEncounterButton_param)
+        self.createButton(GetOtherWorldEncounterButton_param) --]]
         self.createButton(DevourRetireButton_param)
         self.createButton(GetFirstPlayerMarkerButton_param)
     end
@@ -93,7 +93,7 @@ function DeclareButtonsLoadStuff()
         tooltip = "Go to the Player Marker on Board"
     }
 
-    GetArkhamEncounterButton_param = {
+--[[     GetArkhamEncounterButton_param = {
         click_function = "getArkhamEncounter",
         function_owner = self,
         label = "Get Arkham Encounter",
@@ -117,7 +117,7 @@ function DeclareButtonsLoadStuff()
         font_size = 25,
         color = {0.7573, 0.7573, 0.7573, 1},
         tooltip = "Get Other World Encounter Card"
-    }
+    } --]]
 end
 
 function SetupInvestigator()
@@ -916,7 +916,7 @@ function ToFigurine(obj, clicker_color)
     end
 end
 
-function getArkhamEncounter(obj, clicker_color)
+--[[ function getArkhamEncounter(obj, clicker_color)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
     local Sheet = getObjectFromGUID(currentGuid)
@@ -1001,8 +1001,8 @@ function getOtherWorldEncounter(obj, clicker_color)
         end
     end
 end
-
-function GetCardFromTable(table, playerFigurineName, clicker_color)
+ --]]
+--[[ function GetCardFromTable(table, playerFigurineName, clicker_color)
     local SetupVariables = getObjectFromGUID(SetupVariablesId)
 
     local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
@@ -1220,7 +1220,7 @@ function isThereDeck(TheZone)
 
     return ''
 
-end
+end --]]
 
 function getFixedCommonPosition()
     return FixedCommonPosition
@@ -1268,6 +1268,10 @@ end
 
 function getFixedSpecialRotation()
     return FixedSpecialRotation
+end
+
+function getCurrentGUID()
+    return currentGuid
 end
 
 -- For Coroutines, waits X frames
