@@ -147,6 +147,8 @@ function SetupInvestigator()
             MirroredLocations.call('setActive', {markerGUID, matGUID})
 
             local MirroredLocations = getObjectFromGUID(MirroredLocationsGuid)
+            local InvestigatorStatus = getObjectFromGUID(InvestigatorStatusId)
+            InvestigatorStatus.call('setCurrentSheet', currentGuid)
             local Sheet = getObjectFromGUID(currentGuid)
             local markerGUID = Sheet.call('getInvestigatorMarker')
             local matGUID = self.getGUID()

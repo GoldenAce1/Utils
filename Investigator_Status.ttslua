@@ -5,6 +5,7 @@
 local GlobalVariablesId = '7fc89f'
 local SetupVariablesId = 'f9d0b7'
 currentGuid = ''
+currentTile = ''
 
 
 function DeclareButtonsLoadStuff()
@@ -27,7 +28,7 @@ end
 function getEncounter(obj, clicker_color)
 
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-    log('HERE??????')
+    
         local Sheet = getObjectFromGUID(currentGuid)
     
         if Sheet ~= nil then
@@ -46,7 +47,7 @@ function getEncounter(obj, clicker_color)
         end
 end
 
-    function getArkhamEncounter(obj, clicker_color)
+function getArkhamEncounter(obj, clicker_color)
         local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
         local Sheet = getObjectFromGUID(currentGuid)
@@ -352,6 +353,10 @@ end
     
     end
 
+--Sets the current sheet on the playmat    
+function setCurrentSheet (currentSheetId)
+    currentGuid = currentSheetId
+end
 
 function SpawnerTester()
 
