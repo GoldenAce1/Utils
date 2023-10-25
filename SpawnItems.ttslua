@@ -22,7 +22,7 @@ function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta, lock)
         end 
 
     })
-   
+   return object.getGUID()
 end
 
 --Spawns a Scripting Zone
