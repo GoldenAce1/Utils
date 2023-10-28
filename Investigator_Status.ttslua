@@ -139,7 +139,7 @@ function getArkhamEncounter(obj, clicker_color)
         local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
     
         local Board_Gate_Discard_Scripting_zone_Id = SetupVariables.call('getBoardGateDiscardScriptingId')
-        local Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
+        Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
     
         local Board_Gate_Deck_Scripting_zone_Id = SetupVariables.call('getBoardGateDeckScriptingZoneId')
         local Board_Gate_Deck_Scripting_zone = getObjectFromGUID(Board_Gate_Deck_Scripting_zone_Id)
@@ -162,7 +162,7 @@ function getArkhamEncounter(obj, clicker_color)
                 --check for a discard deck on each cycle, since it can change
                 local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
                 local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
-    
+                
                 local GateDeck = getObjectFromGUID(GateDeckGuid)
                 local gateCard = ''
     
