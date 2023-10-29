@@ -27,7 +27,7 @@ end
 
 function getEncounter(obj, clicker_color)
 
-    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+--[[     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
         local Sheet = getObjectFromGUID(currentGuid)
     
@@ -38,17 +38,17 @@ function getEncounter(obj, clicker_color)
     
             local FigurineTile = playerFigurine.call('getCurrentTile')
     
-            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
-            if investigator_Other_World == true then
-                getOtherWorldEncounter(obj, clicker_color)
-            else 
+            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile) --]]
+            if playerEncounterType == 'Arkham' then
                 getArkhamEncounter(obj, clicker_color)
+            else 
+                getOtherWorldEncounter(obj, clicker_color)
             end
-        end
+--[[         end --]]
 end
 
 function getArkhamEncounter(obj, clicker_color)
-        local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+--[[         local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
         local Sheet = getObjectFromGUID(currentGuid)
     
@@ -59,22 +59,25 @@ function getArkhamEncounter(obj, clicker_color)
     
             local FigurineTile = playerFigurine.call('getCurrentTile')
     
-            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
+            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile) --]]
     
-            if investigator_Other_World == true then
+--[[             if investigator_Other_World == true then
                 broadcastToColor("Your investigator is not currently in Arkham. Wait for Other World Encounters Phase", clicker_color)
-            else
-                local EncounterCard = GlobalVariables.call('getLocationEncounter', FigurineTile)
+            else --]]
+                --local EncounterCard = GlobalVariables.call('getLocationEncounter', FigurineTile)
+                local playerFigurine = getObjectFromGUID(playerFigurineId)
                 local deckId = ''
     
                 local playerFigurineName = playerFigurine.getName()
     
-                if EncounterCard == 'None' then
+                --if EncounterCard == 'None' then
+                if playerArkhamEncounter == 'None' then
                     broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)
-                end
-    
-    
+
+                else
+                
                 local SetupVariables = getObjectFromGUID(SetupVariablesId)
+                log(SetupVariables)
                 deckId = SetupVariables.call('Switch_All_Locations', {FigurineTile})
     
                 if deckId ~= nil then
@@ -83,22 +86,23 @@ function getArkhamEncounter(obj, clicker_color)
                     local cardposition = self.getPosition()
                     locationCard = deck.takeObject({
                         position = {cardposition[1], 2, cardposition[3]},
-                        rotation = RandomDeckRotation
+                        rotation = CardRotation
                     })
     
                     if playerFigurineName == 'Darrell Simmons' then
                         locationCard = deck.takeObject({
                             position = {cardposition[1], 2, cardposition[3] + 2},
-                            rotation = RandomDeckRotation
+                            rotation = CardRotation
                         })
                     end
                 end
-            end
-        end
-    end
+--[[                 end
+            end --]]
+        --[[ end --]]
+end
     
     function getOtherWorldEncounter(obj, clicker_color)
-        local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+--[[         local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
         local Sheet = getObjectFromGUID(currentGuid)
     
@@ -112,11 +116,12 @@ function getArkhamEncounter(obj, clicker_color)
             local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
     
             if investigator_Other_World == true then
-                local EncounterTable = GlobalVariables.call('getOWLocationEncounter', FigurineTile)
-    
+                local EncounterTable = GlobalVariables.call('getOWLocationEncounter', FigurineTile) --]]
+            if playerEncounterType == 'Otherworld' then
+                local playerFigurine = getObjectFromGUID(playerFigurineId)
                 local playerFigurineName = playerFigurine.getName()
     
-                if EncounterCard == 'None' then
+                if playerOtherworldEncounterTypes == 'None' then
                     broadcastToColor(playerFigurineName .." : No Other World encounter.", clicker_color)
                 else
                     if playerFigurineName == 'Gloria Goldberg' then
@@ -124,7 +129,8 @@ function getArkhamEncounter(obj, clicker_color)
                     else
                         broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
                     end
-                    GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
+                    --GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
+                    GetCardFromTable(playerOtherworldEncounterTypes, playerFigurineName, clicker_color)
                 end
     
             else
@@ -139,7 +145,7 @@ function getArkhamEncounter(obj, clicker_color)
         local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
     
         local Board_Gate_Discard_Scripting_zone_Id = SetupVariables.call('getBoardGateDiscardScriptingId')
-        Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
+        local Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
     
         local Board_Gate_Deck_Scripting_zone_Id = SetupVariables.call('getBoardGateDeckScriptingZoneId')
         local Board_Gate_Deck_Scripting_zone = getObjectFromGUID(Board_Gate_Deck_Scripting_zone_Id)
@@ -169,21 +175,18 @@ function getArkhamEncounter(obj, clicker_color)
                 if GateDeck ~= nil then
                     if GateDeck.type == 'Deck' then
                         gateCard = GateDeck.takeObject({
-                            -- position = {BoardGateDiscardPosition[1], 3, BoardGateDiscardPosition[3]},
                             rotation = {0,90,0}
                         })
                     else
                         if GateDeck.type == 'Card' then
                             gateCard = getObjectFromGUID(GateDeckGuid)
                             gateCard.setRotation({0,90,0})
-                            -- gateCard.setPosition({BoardGateDiscardPosition[1], 3, BoardGateDiscardPosition[3]})
                         end
                     end
                 else
                     broadcastToAll("Can't find Gate deck. Please place gate deck and retry.", Table)
                     break
                 end
-    
             waitFrames(80)
             cardsDelivered = evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
     
@@ -215,7 +218,7 @@ function getArkhamEncounter(obj, clicker_color)
     
                 --Found a suitable card. It exits the cycle
                 gateCard.setPosition({cardposition[1], 2, cardposition[3] + OWCardNudgeZ})
-                gateCard.setRotation(RandomDeckRotation)
+                gateCard.setRotation(CardRotation)
                 waitFrames(30)
             else
                 --check for a discard deck on each cycle, since it can change
@@ -232,7 +235,7 @@ function getArkhamEncounter(obj, clicker_color)
                     local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
     
                     gateCard.setPosition({BoardGateDiscardPosition[1], 1, BoardGateDiscardPosition[3]})
-                    gateCard.setRotation(RandomDeckRotation)
+                    gateCard.setRotation(CardRotation)
                 end
     
             end
@@ -370,5 +373,14 @@ function SpawnerTester()
     SpawnCustomToken(position, rotation, scale, false, false, img , false, true)
 
 end
+
+-- For Coroutines, waits X frames
+function waitFrames(frames)
+    while frames > 0 do
+      coroutine.yield(0)
+      frames = frames - 1
+    end
+  end
+
 
 require("SpawnItems")
