@@ -27,7 +27,6 @@ end
 
 function getEncounter(obj, clicker_color)
     
-    log(playerEncounterType)
     if playerEncounterType == 'Arkham' then
         getArkhamEncounter(obj, clicker_color)
     else 
@@ -36,10 +35,9 @@ function getEncounter(obj, clicker_color)
 end
 
 function getArkhamEncounter(obj, clicker_color)
-    log(playerFigurineId)
     local playerFigurine = getObjectFromGUID(playerFigurineId)
     local deckId = ''
-    
+
     local playerFigurineName = playerFigurine.getName()
     
     if playerArkhamEncounter == 'None' then
@@ -48,8 +46,9 @@ function getArkhamEncounter(obj, clicker_color)
         
         local SetupVariables = getObjectFromGUID(SetupVariablesId)
         
-        deckId = SetupVariables.call('Switch_All_Locations', {FigurineTile})
+        deckId = SetupVariables.call('Switch_All_Locations', {recoveredTile})
         
+
         if deckId ~= nil then
             local deck = getObjectFromGUID(deckId)
             
@@ -63,7 +62,7 @@ function getArkhamEncounter(obj, clicker_color)
                 locationCard = deck.takeObject({
                     position = {cardposition[1], 2, cardposition[3] + 2},
                     rotation = CardRotation
-                })
+                }) 
             end
         end
         
@@ -72,7 +71,6 @@ end
 
 function getOtherWorldEncounter(obj, clicker_color)
     
-    log(playerEncounterType)
     if playerEncounterType == 'Otherworld' then
         local playerFigurine = getObjectFromGUID(playerFigurineId)
         local playerFigurineName = playerFigurine.getName()
