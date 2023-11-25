@@ -9,7 +9,7 @@ currentTile = ''
 
 
 function DeclareButtonsLoadStuff()
-
+    
     GetEncounterButton_param = {
         click_function = "getEncounter",
         function_owner = self,
@@ -22,339 +22,294 @@ function DeclareButtonsLoadStuff()
         color = {0.7573, 0.7573, 0.7573, 1},
         tooltip = "Get Encounter Card"
     }
-
+    
 end    
 
 function getEncounter(obj, clicker_color)
-
---[[     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
-        local Sheet = getObjectFromGUID(currentGuid)
-    
-        if Sheet ~= nil then
-            local MarkerGUID = Sheet.call('getInvestigatorMarker')
-    
-            local playerFigurine = getObjectFromGUID(MarkerGUID)
-    
-            local FigurineTile = playerFigurine.call('getCurrentTile')
-    
-            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile) --]]
-            if playerEncounterType == 'Arkham' then
-                getArkhamEncounter(obj, clicker_color)
-            else 
-                getOtherWorldEncounter(obj, clicker_color)
-            end
---[[         end --]]
+    log(playerEncounterType)
+    if playerEncounterType == 'Arkham' then
+        getArkhamEncounter(obj, clicker_color)
+    else 
+        getOtherWorldEncounter(obj, clicker_color)
+    end
 end
 
 function getArkhamEncounter(obj, clicker_color)
---[[         local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    log(playerFigurineId)
+    local playerFigurine = getObjectFromGUID(playerFigurineId)
+    local deckId = ''
     
-        local Sheet = getObjectFromGUID(currentGuid)
+    local playerFigurineName = playerFigurine.getName()
     
-        if Sheet ~= nil then
-            local MarkerGUID = Sheet.call('getInvestigatorMarker')
-    
-            local playerFigurine = getObjectFromGUID(MarkerGUID)
-    
-            local FigurineTile = playerFigurine.call('getCurrentTile')
-    
-            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile) --]]
-    
---[[             if investigator_Other_World == true then
-                broadcastToColor("Your investigator is not currently in Arkham. Wait for Other World Encounters Phase", clicker_color)
-            else --]]
-                --local EncounterCard = GlobalVariables.call('getLocationEncounter', FigurineTile)
-                local playerFigurine = getObjectFromGUID(playerFigurineId)
-                local deckId = ''
-    
-                local playerFigurineName = playerFigurine.getName()
-    
-                --if EncounterCard == 'None' then
-                if playerArkhamEncounter == 'None' then
-                    broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)
-
-                else
-                
-                local SetupVariables = getObjectFromGUID(SetupVariablesId)
-                log(SetupVariables)
-                deckId = SetupVariables.call('Switch_All_Locations', {FigurineTile})
-    
-                if deckId ~= nil then
-                    local deck = getObjectFromGUID(deckId)
-    
-                    local cardposition = self.getPosition()
-                    locationCard = deck.takeObject({
-                        position = {cardposition[1], 2, cardposition[3]},
-                        rotation = CardRotation
-                    })
-    
-                    if playerFigurineName == 'Darrell Simmons' then
-                        locationCard = deck.takeObject({
-                            position = {cardposition[1], 2, cardposition[3] + 2},
-                            rotation = CardRotation
-                        })
-                    end
-                end
---[[                 end
-            end --]]
-        --[[ end --]]
-end
-    
-    function getOtherWorldEncounter(obj, clicker_color)
---[[         local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-    
-        local Sheet = getObjectFromGUID(currentGuid)
-    
-        if Sheet ~= nil then
-            local MarkerGUID = Sheet.call('getInvestigatorMarker')
-    
-            local playerFigurine = getObjectFromGUID(MarkerGUID)
-    
-            local FigurineTile = playerFigurine.call('getCurrentTile')
-    
-            local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
-    
-            if investigator_Other_World == true then
-                local EncounterTable = GlobalVariables.call('getOWLocationEncounter', FigurineTile) --]]
-            if playerEncounterType == 'Otherworld' then
-                local playerFigurine = getObjectFromGUID(playerFigurineId)
-                local playerFigurineName = playerFigurine.getName()
-    
-                if playerOtherworldEncounterTypes == 'None' then
-                    broadcastToColor(playerFigurineName .." : No Other World encounter.", clicker_color)
-                else
-                    if playerFigurineName == 'Gloria Goldberg' then
-                        broadcastToColor(playerFigurineName .." receives 2 gate cards. Searching... please wait.", clicker_color)
-                    else
-                        broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
-                    end
-                    --GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
-                    GetCardFromTable(playerOtherworldEncounterTypes, playerFigurineName, clicker_color)
-                end
-    
-            else
-                broadcastToColor("Your investigator is not in Other Worlds. You must encounter on Arkham Encounters Phase.", clicker_color)
+    if playerArkhamEncounter == 'None' then
+        broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)     
+    else
+        
+        local SetupVariables = getObjectFromGUID(SetupVariablesId)
+        
+        deckId = SetupVariables.call('Switch_All_Locations', {FigurineTile})
+        
+        if deckId ~= nil then
+            local deck = getObjectFromGUID(deckId)
+            
+            local cardposition = self.getPosition()
+            locationCard = deck.takeObject({
+                position = {cardposition[1], 2, cardposition[3]},
+                rotation = CardRotation
+            })
+            
+            if playerFigurineName == 'Darrell Simmons' then
+                locationCard = deck.takeObject({
+                    position = {cardposition[1], 2, cardposition[3] + 2},
+                    rotation = CardRotation
+                })
             end
         end
+        
+    end 
+end
+
+function getOtherWorldEncounter(obj, clicker_color)
+    
+    log(playerEncounterType)
+    if playerEncounterType == 'Otherworld' then
+        local playerFigurine = getObjectFromGUID(playerFigurineId)
+        local playerFigurineName = playerFigurine.getName()
+        
+        if playerOtherworldEncounterTypes == 'None' then
+            broadcastToColor(playerFigurineName .." : No Other World encounter.", clicker_color)
+        else
+            if playerFigurineName == 'Gloria Goldberg' then
+                broadcastToColor(playerFigurineName .." receives 2 gate cards. Searching... please wait.", clicker_color)
+            else
+                broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
+            end
+            --GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
+            GetCardFromTable(playerOtherworldEncounterTypes, playerFigurineName, clicker_color)
+        end
+        
+    else
+        broadcastToColor("Your investigator is not in Other Worlds. You must encounter on Arkham Encounters Phase.", clicker_color)
+    end
+end
+
+function GetCardFromTable(table, playerFigurineName, clicker_color)
+    local SetupVariables = getObjectFromGUID(SetupVariablesId)
+    
+    local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
+    
+    local Board_Gate_Discard_Scripting_zone_Id = SetupVariables.call('getBoardGateDiscardScriptingId')
+    local Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
+    
+    local Board_Gate_Deck_Scripting_zone_Id = SetupVariables.call('getBoardGateDeckScriptingZoneId')
+    local Board_Gate_Deck_Scripting_zone = getObjectFromGUID(Board_Gate_Deck_Scripting_zone_Id)
+    
+    local cardposition = self.getPosition()
+    
+    local OWCardsReceived = 1
+    local cardsDelivered = 0
+    
+    -- Gloria gets 2 cards and chooses one
+    if playerFigurineName == 'Gloria Goldberg' then
+        OWCardsReceived = 2
     end
     
-    function GetCardFromTable(table, playerFigurineName, clicker_color)
-        local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    
-        local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
-    
-        local Board_Gate_Discard_Scripting_zone_Id = SetupVariables.call('getBoardGateDiscardScriptingId')
-        local Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
-    
-        local Board_Gate_Deck_Scripting_zone_Id = SetupVariables.call('getBoardGateDeckScriptingZoneId')
-        local Board_Gate_Deck_Scripting_zone = getObjectFromGUID(Board_Gate_Deck_Scripting_zone_Id)
-    
-        local cardposition = self.getPosition()
-    
-        local OWCardsReceived = 1
-        local cardsDelivered = 0
-    
-        -- Gloria gets 2 cards and chooses one
-        if playerFigurineName == 'Gloria Goldberg' then
-            OWCardsReceived = 2
-        end
-    
-        -- Thank you jorgen99 from Github
-        -- Calling a coroutine with parameters
-        function coinside()
-    
-            repeat
-                --check for a discard deck on each cycle, since it can change
-                local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-                local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
-                
-                local GateDeck = getObjectFromGUID(GateDeckGuid)
-                local gateCard = ''
-    
-                if GateDeck ~= nil then
-                    if GateDeck.type == 'Deck' then
-                        gateCard = GateDeck.takeObject({
-                            rotation = {0,90,0}
-                        })
-                    else
-                        if GateDeck.type == 'Card' then
-                            gateCard = getObjectFromGUID(GateDeckGuid)
-                            gateCard.setRotation({0,90,0})
-                        end
-                    end
+    -- Thank you jorgen99 from Github
+    -- Calling a coroutine with parameters
+    function coinside()
+        
+        repeat
+            --check for a discard deck on each cycle, since it can change
+            local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+            local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
+            
+            local GateDeck = getObjectFromGUID(GateDeckGuid)
+            local gateCard = ''
+            
+            if GateDeck ~= nil then
+                if GateDeck.type == 'Deck' then
+                    gateCard = GateDeck.takeObject({
+                        rotation = {0,90,0}
+                    })
                 else
-                    broadcastToAll("Can't find Gate deck. Please place gate deck and retry.", Table)
-                    break
+                    if GateDeck.type == 'Card' then
+                        gateCard = getObjectFromGUID(GateDeckGuid)
+                        gateCard.setRotation({0,90,0})
+                    end
                 end
+            else
+                broadcastToAll("Can't find Gate deck. Please place gate deck and retry.", Table)
+                break
+            end
             waitFrames(80)
             cardsDelivered = evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
-    
+            
         until (OWCardsReceived <= cardsDelivered)
         broadcastToColor("Cards found. Please read the appropriate section.", clicker_color)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
     end
     startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
-    end
+end
+
+function evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
     
-    function evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
+    local OWCardNudgeZ = 0
     
-        local OWCardNudgeZ = 0
+    cardColor = gateCard.getDescription()
     
-        cardColor = gateCard.getDescription()
-    
-        if cardColor == 'White' then
-    
-            ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
-    
+    if cardColor == 'White' then
+        
+        ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
+        
+    else
+        gateCardFound = CompareColorTable(table, cardColor)
+        
+        if gateCardFound == true then
+            if cardsDelivered > 0 then
+                OWCardNudgeZ = OWCardNudgeZ + 2
+            end
+            cardsDelivered = cardsDelivered + 1
+            
+            --Found a suitable card. It exits the cycle
+            gateCard.setPosition({cardposition[1], 2, cardposition[3] + OWCardNudgeZ})
+            gateCard.setRotation(CardRotation)
+            waitFrames(30)
         else
-            gateCardFound = CompareColorTable(table, cardColor)
-    
-            if gateCardFound == true then
-                if cardsDelivered > 0 then
-                    OWCardNudgeZ = OWCardNudgeZ + 2
-                end
-                cardsDelivered = cardsDelivered + 1
-    
-                --Found a suitable card. It exits the cycle
-                gateCard.setPosition({cardposition[1], 2, cardposition[3] + OWCardNudgeZ})
-                gateCard.setRotation(CardRotation)
-                waitFrames(30)
+            --check for a discard deck on each cycle, since it can change
+            local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+            
+            if discardGuid ~= '' then
+                -- There is a discard Pile
+                local discardDeck = getObjectFromGUID(discardGuid)
+                discardDeck.putObject(gateCard)
             else
-                --check for a discard deck on each cycle, since it can change
-                local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-    
-                if discardGuid ~= '' then
-                    -- There is a discard Pile
-                    local discardDeck = getObjectFromGUID(discardGuid)
-                    discardDeck.putObject(gateCard)
-                else
-                    --1st card
-                    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    
-                    local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
-    
-                    gateCard.setPosition({BoardGateDiscardPosition[1], 1, BoardGateDiscardPosition[3]})
-                    gateCard.setRotation(CardRotation)
-                end
-    
+                --1st card
+                local SetupVariables = getObjectFromGUID(SetupVariablesId)
+                
+                local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
+                
+                gateCard.setPosition({BoardGateDiscardPosition[1], 1, BoardGateDiscardPosition[3]})
+                gateCard.setRotation(CardRotation)
             end
+            
         end
-        return cardsDelivered
     end
+    return cardsDelivered
+end
+
+
+function CompareColorTable(table, cardColor)
     
-    
-    function CompareColorTable(table, cardColor)
-    
-        for _, tableColor in pairs(table) do
-    
-            if cardColor == RedGreen then
-                if tableColor == 'Red' or tableColor == 'Green' then
-                    return true
-                end
-            end
-    
-            if cardColor == RedYellow then
-                if tableColor == 'Red' or tableColor == 'Yellow' then
-                    return true
-                end
-            end
-            if cardColor == BlueYellow then
-                if tableColor == 'Blue' or tableColor == 'Yellow' then
-                    return true
-                end
-            end
-    
-            if tableColor == cardColor then
+    for _, tableColor in pairs(table) do
+        
+        if cardColor == RedGreen then
+            if tableColor == 'Red' or tableColor == 'Green' then
                 return true
             end
         end
-        return false
+        
+        if cardColor == RedYellow then
+            if tableColor == 'Red' or tableColor == 'Yellow' then
+                return true
+            end
+        end
+        if cardColor == BlueYellow then
+            if tableColor == 'Blue' or tableColor == 'Yellow' then
+                return true
+            end
+        end
+        
+        if tableColor == cardColor then
+            return true
+        end
+    end
+    return false
+end
+
+function ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
+    
+    local gateDeck = ''
+    
+    local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+    local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
+    
+    local discardDeck = getObjectFromGUID(discardGuid)
+    local gateDeck = getObjectFromGUID(GateDeckGuid)
+    
+    if discardDeck ~= nil then
+        discardDeck.setRotation({0,90,180})
     end
     
-    function ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
+    if discardDeck ~= nil then
+        discardDeck.putObject(gateCard)
+    else
+        gateDeck.putObject(gateCard)
+    end
     
-        local gateDeck = ''
+    waitFrames(30)
+    -- We've just changed the pieces. Check deck status!
+    local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
+    local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
     
-        local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-        local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
+    local discardDeck = getObjectFromGUID(discardGuid)
+    local gateDeck = getObjectFromGUID(GateDeckGuid)
     
-        local discardDeck = getObjectFromGUID(discardGuid)
-        local gateDeck = getObjectFromGUID(GateDeckGuid)
     
-        if discardDeck ~= nil then
-            discardDeck.setRotation({0,90,180})
-        end
-    
-        if discardDeck ~= nil then
-            discardDeck.putObject(gateCard)
+    -- Is there a Discard Pile?
+    if discardGuid ~= '' then
+        
+        --Is there a gate deck?
+        if GateDeckGuid ~= '' then
+            -- Yes, there is a gate deck
+            gateDeck.putObject(discardDeck)
         else
+            -- Dr. Jones, Dr. Jones, no more Gate Cards!
+            local SetupVariables = getObjectFromGUID(SetupVariablesId)
+            local gateDeckPosition =  SetupVariables.call('getBoardGatedeckPosition')
+            discardDeck.setPosition({gateDeckPosition[1], 1, gateDeckPosition[3]})
+            --The Discard deck is now the Gate Deck
+            gateDeck = getObjectFromGUID(discardGuid)
+            gateDeck.setName("Other Worlds Deck")
+            gateDeck.setDescription("Discard until you draw a card with a border color matching your Other World location")
+            waitFrames(30)
+        end
+    else
+        --No Discard Pile
+        if GateDeckGuid ~= '' then
+            gateDeck = getObjectFromGUID(GateDeckGuid)
             gateDeck.putObject(gateCard)
-        end
-    
-        waitFrames(30)
-        -- We've just changed the pieces. Check deck status!
-        local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-        local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
-    
-        local discardDeck = getObjectFromGUID(discardGuid)
-        local gateDeck = getObjectFromGUID(GateDeckGuid)
-    
-    
-        -- Is there a Discard Pile?
-        if discardGuid ~= '' then
-    
-            --Is there a gate deck?
-            if GateDeckGuid ~= '' then
-                -- Yes, there is a gate deck
-                gateDeck.putObject(discardDeck)
-            else
-                -- Dr. Jones, Dr. Jones, no more Gate Cards!
-                local SetupVariables = getObjectFromGUID(SetupVariablesId)
-                local gateDeckPosition =  SetupVariables.call('getBoardGatedeckPosition')
-                discardDeck.setPosition({gateDeckPosition[1], 1, gateDeckPosition[3]})
-                --The Discard deck is now the Gate Deck
-                gateDeck = getObjectFromGUID(discardGuid)
-                gateDeck.setName("Other Worlds Deck")
-                gateDeck.setDescription("Discard until you draw a card with a border color matching your Other World location")
-                waitFrames(30)
-            end
         else
-            --No Discard Pile
-            if GateDeckGuid ~= '' then
-                gateDeck = getObjectFromGUID(GateDeckGuid)
-                gateDeck.putObject(gateCard)
-            else
-                broadcastToAll("Gate Deck not found. Please put Gate deck in place.")
-            end
+            broadcastToAll("Gate Deck not found. Please put Gate deck in place.")
         end
-    
-        waitFrames(30)
-        gateDeck.randomize()
-    
     end
     
-    function isThereDeck(TheZone)
-        -- local objGUID = ''
-        local found = false
-        local objectsInZone = TheZone.getObjects()
+    waitFrames(30)
+    gateDeck.randomize()
     
-        --search for the deck
-        for _, obj in pairs(objectsInZone) do
-            if obj.type == 'Deck' then
-                    return obj.guid
-            end
+end
+
+function isThereDeck(TheZone)
+    -- local objGUID = ''
+    local found = false
+    local objectsInZone = TheZone.getObjects()
+    
+    --search for the deck
+    for _, obj in pairs(objectsInZone) do
+        if obj.type == 'Deck' then
+            return obj.guid
+        end
         -- It might not be a deck, but a single card...
-            if obj.type == 'Card' then
-                return obj.guid
-            end
+        if obj.type == 'Card' then
+            return obj.guid
         end
-    
-    
-    
-        return ''
-    
     end
+    
+    
+    
+    return ''
+    
+end
 
 --Sets the current sheet on the playmat    
 function setCurrentSheet (currentSheetId)
@@ -362,25 +317,25 @@ function setCurrentSheet (currentSheetId)
 end
 
 function SpawnerTester()
-
+    
     position = {61.95, 0.66, -50.88}
     rotation = {0.08, 89.99, 359.98}
     scale = {0.38, 1.00, 0.38}
     img = 'http://cloud-3.steamusercontent.com/ugc/1749065613217809621/72608002563F144C06DB254D4D91B5A7CF64B01E/'
-
-
+    
+    
     --                (pos, rot, sca, sou, sna, img, sta, lock)
     SpawnCustomToken(position, rotation, scale, false, false, img , false, true)
-
+    
 end
 
 -- For Coroutines, waits X frames
 function waitFrames(frames)
     while frames > 0 do
-      coroutine.yield(0)
-      frames = frames - 1
+        coroutine.yield(0)
+        frames = frames - 1
     end
-  end
+end
 
 
 require("SpawnItems")
