@@ -3,6 +3,7 @@
 -- Add Go to Player Marker
 -- Delay/activate Investigator
 local GlobalVariablesId = '7fc89f'
+local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local SetupVariablesId = 'f9d0b7'
 currentGuid = ''
 currentTile = ''
@@ -37,18 +38,58 @@ end
 function getArkhamEncounter(obj, clicker_color)
     local playerFigurine = getObjectFromGUID(playerFigurineId)
     local deckId = ''
-
+    
     local playerFigurineName = playerFigurine.getName()
     
     if playerArkhamEncounter == 'None' then
-        broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)     
+        --Check if Player is at the same tile as Ancient Whispers
+        if PharaohSet == true then
+            local Pharaoh_Ancient_Whispers_Token_Id = SetupVariables.call('getPharaoh_Ancient_Whispers_Token_Id')
+            local PharaohAncientWhispers = getObjectFromGUID(Pharaoh_Ancient_Whispers_Token_Id)
+            
+            if PharaohAncientWhispers ~= nil then
+                local currentPharaohAncientWhispersTile = PharaohAncientWhispers.call('getCurrentTile')
+                if recoveredTile == currentPharaohAncientWhispersTile then
+                    deckId =  SetupVariables.call('Pharaoh_Exhibit_Encounter_Deck_Id') 
+                end
+            end
+            if deckId ~= nil then
+                local deck = getObjectFromGUID(deckId)
+                
+                local cardposition = self.getPosition()
+                locationCard = deck.takeObject({
+                    position = {cardposition[1], 2, cardposition[3]},
+                    rotation = CardRotation
+                })
+            end
+        else
+            broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)
+        end
     else
         
         local SetupVariables = getObjectFromGUID(SetupVariablesId)
+        local GoatOverride = false
         
         deckId = SetupVariables.call('Switch_All_Locations', {recoveredTile})
         
-
+        GoatSet = ControlPanelVariables.call('isGoatSet')
+        PharaohSet = ControlPanelVariables.call('isPharaohSet')
+        
+        -- Cult Member override for the Woods, unvisited Isle and Black Cave
+        if GoatSet == true and (recoveredTile == 'Black Cave' or recoveredTile == 'Unvisited Isle' or recoveredTile == 'Woods') then
+            Playermat = getObjectFromGUID(playermatId)
+            scriptingZone = Playermat.call('getMat_Scripting_Zone')
+            for _, obj in pairs(scriptingZone.getObjects()) do
+                
+                log(obj.name)
+                if obj.name == '\"One of the Thousand\" Cult Membership' then
+                    deckId = SetupVariables.call('getGoat_Encounters_Deck_id')
+                    GoatOverride = true
+                    break
+                end
+            end
+        end
+        
         if deckId ~= nil then
             local deck = getObjectFromGUID(deckId)
             
@@ -58,15 +99,16 @@ function getArkhamEncounter(obj, clicker_color)
                 rotation = CardRotation
             })
             
-            if playerFigurineName == 'Darrell Simmons' then
-                locationCard = deck.takeObject({
-                    position = {cardposition[1], 2, cardposition[3] + 2},
-                    rotation = CardRotation
-                }) 
+            if GoatOverride == false then
+                if playerFigurineName == 'Darrell Simmons' then
+                    locationCard = deck.takeObject({
+                        position = {cardposition[1], 2, cardposition[3] + 2},
+                        rotation = CardRotation
+                    }) 
+                end
             end
         end
-        
-    end 
+    end
 end
 
 function getOtherWorldEncounter(obj, clicker_color)
