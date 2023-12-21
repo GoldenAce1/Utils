@@ -3,6 +3,7 @@ local currentTileGuid = ""
 local FigurineActive = false
 SpeedDisplayButton = 0
 local sheetGUID = ''
+local delayed = false
 
 function onSave()
   local state = {}
@@ -49,6 +50,17 @@ function isFigurineActive()
     return FigurineActive
 end
 
+function delayUndelay()
+    if delayed == false then
+        delayed = true
+    else
+        delayed = false
+    end
+end
+
+function getDelayedStatus()
+    return delayed
+end
 
 function onCollisionStay(collision_Object)
     currentTile = collision_Object.collision_object.getName()

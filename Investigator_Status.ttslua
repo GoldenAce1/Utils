@@ -1,5 +1,5 @@
--- ADD Get other world Encounter - Button Image (setCustomObject)
--- ADD Get Arkham Encounter - Button image
+-- ADD Get other world Encounter - Button Image (setCustomObject) - DONE
+-- ADD Get Arkham Encounter - Button image - DONE
 -- Add Go to Player Marker
 -- Delay/activate Investigator
 local GlobalVariablesId = '7fc89f'
@@ -23,7 +23,19 @@ function DeclareButtonsLoadStuff()
         color = {0.7573, 0.7573, 0.7573, 1},
         tooltip = "Get Encounter Card"
     }
-    
+
+    DelayInvestigatorButton_param = {
+        click_function = "delayInvestigator",
+        function_owner = self,
+        label = "Delay/Undelay",
+        position = {-1.5, 0.1, 0.3},
+        scale = {0.3, 0.3, 0.3},
+        width = 1400,
+        height = 300,
+        font_size = 200,
+        tooltip = "Delay/Undelay"
+    }
+
 end    
 
 function getEncounter(obj, clicker_color)
@@ -353,6 +365,12 @@ function isThereDeck(TheZone)
     
     return ''
     
+end
+
+function delayInvestigator()
+    local playerFigurine = getObjectFromGUID(playerFigurineId)
+    playerFigurine.call('delayUndelay')
+
 end
 
 --Sets the current sheet on the playmat    
