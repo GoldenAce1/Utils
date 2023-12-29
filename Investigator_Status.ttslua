@@ -35,7 +35,19 @@ function DeclareButtonsLoadStuff()
         font_size = 200,
         tooltip = "Delay/Undelay"
     }
-
+    
+    GetToPlayerMarkerBoardButton_param = {
+        click_function = 'ToFigurine',
+        function_owner = self,
+        label = "Go to Player Marker",
+        position = {0.75, 0.15, -0.89},
+        scale = {0.6, 0.60, 0.40},
+        width = 320,
+        height = 10,
+        font_size = 25,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Go to the Player Marker on Board"
+    } 
 end    
 
 function getEncounter(obj, clicker_color)
