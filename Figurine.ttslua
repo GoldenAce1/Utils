@@ -56,6 +56,7 @@ function delayUndelay()
     else
         delayed = false
     end
+    return delayed
 end
 
 function getDelayedStatus()

@@ -34,7 +34,7 @@ function onLoad(saveState)
     if Setup == false then
         self.createButton(SetupButton_param)
     else
-        self.createButton(GetToPlayerMarkerBoardButton_param)
+        --self.createButton(GetToPlayerMarkerBoardButton_param)
  --[[        self.createButton(GetArkhamEncounterButton_param)
         self.createButton(GetOtherWorldEncounterButton_param) --]]
         self.createButton(DevourRetireButton_param)
@@ -80,7 +80,7 @@ function DeclareButtonsLoadStuff()
     tooltip = "Devours/Retires Current Investigator (Removes items)"
     }
 
-    GetToPlayerMarkerBoardButton_param = {
+--[[     GetToPlayerMarkerBoardButton_param = {
         click_function = 'ToFigurine',
         function_owner = self,
         label = "Go to Player Marker",
@@ -92,7 +92,7 @@ function DeclareButtonsLoadStuff()
         color = {0.7573, 0.7573, 0.7573, 1},
         tooltip = "Go to the Player Marker on Board"
     }
-
+ --]]
 --[[     GetArkhamEncounterButton_param = {
         click_function = "getArkhamEncounter",
         function_owner = self,
@@ -220,9 +220,9 @@ function SetupInvestigator()
 
             self.clearButtons()
             self.createButton(GetFirstPlayerMarkerButton_param)
-            self.createButton(GetToPlayerMarkerBoardButton_param)
+--[[             self.createButton(GetToPlayerMarkerBoardButton_param)
             self.createButton(GetArkhamEncounterButton_param)
-            self.createButton(GetOtherWorldEncounterButton_param)
+            self.createButton(GetOtherWorldEncounterButton_param) --]]
             self.createButton(DevourRetireButton_param)
             break
         end
@@ -898,7 +898,7 @@ function RetireDevourInvestigator()
     self.createButton(SetupButton_param)
 end
 
-function ToFigurine(obj, clicker_color)
+--[[ function ToFigurine(obj, clicker_color)
 
     local Sheet = getObjectFromGUID(currentGuid)
 
@@ -916,7 +916,7 @@ function ToFigurine(obj, clicker_color)
             distance = 14,
         })
     end
-end
+end --]]
 
 --[[ function getArkhamEncounter(obj, clicker_color)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
