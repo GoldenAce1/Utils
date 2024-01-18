@@ -27,6 +27,16 @@ function onLoad(saveState)
         currentGuid = data.currentGuid
         currentTile = data.currentTile
         buttonGUID = data.buttonGUID
+
+        -- When we load we get the current Tile. but that doesn't mean that the
+        -- player is going to change the position. So we load the attributes
+        boardVariables = getObjectFromGUID(boardVariablesId)
+        local locationVariables = boardVariables.call('getLocationDetails', {currentTile})
+                
+        playerArkhamEncounter = locationVariables[1]
+        playerOtherworldEncounterTypes = locationVariables[2]
+        playerLocationImageURL = locationVariables[3]
+        playerEncounterType = locationVariables[4]
     end
     
     playerMat = getObjectFromGUID(playermatId)
@@ -180,7 +190,7 @@ function getEncounter(obj, clicker_color)
 end
 
 function getOneEncounter(obj, clicker_color)
-    
+    log(playerEncounterType)
     if playerEncounterType == 'Arkham' then
         getArkhamEncounter(obj, clicker_color, true)
     else 

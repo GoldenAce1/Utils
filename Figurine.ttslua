@@ -13,6 +13,7 @@ function onSave()
   state.FigurineActive = FigurineActive
   state.SpeedDisplayButton = SpeedDisplayButton
   state.sheetGUID = sheetGUID
+  state.delayed = delayed
 
   return JSON.encode_pretty(state)
 end
@@ -28,10 +29,12 @@ function onLoad(saveState)
         FigurineActive = data.FigurineActive
         SpeedDisplayButton = data.SpeedDisplayButton
         sheetGUID = data.sheetGUID
+        delayed = data.delayed
     else
         FigurineActive = false
         SpeedDisplayButton = '0'
         sheetGUID = ''
+        delayed = false
     end
 
 end
