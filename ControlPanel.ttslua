@@ -1,4 +1,3 @@
-
 local SetupVariablesId = 'f9d0b7'
 
 function onSave()
@@ -160,6 +159,7 @@ tooltip = "Get Madness"}
 end
 
 function GetCommonItemCardFromTable()
+    
     local SetupVariables = getObjectFromGUID(SetupVariablesId)
     local CommonItemDeckId = SetupVariables.call('getBoardCommondeckId')
     local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
@@ -167,6 +167,7 @@ function GetCommonItemCardFromTable()
     local playerMat = getObjectFromGUID(playerMatId)
     local commonItemPosition = playerMat.call("getFixedCommonPosition")
     local commonItemRotation = playerMat.call("getFixedCommonRotation")
+
     -- Thank you jorgen99 from Github
     -- Calling a coroutine with parameters
     function coinside()

@@ -1280,6 +1280,10 @@ function getMat_Scripting_Zone()
     return Mat_Scripting_Zone
 end
 
+function getSetup()
+    return Setup
+end
+
 -- For Coroutines, waits X frames
 function waitFrames(frames)
   while frames > 0 do
