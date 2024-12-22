@@ -1,9 +1,7 @@
 local InvestigatorSetupId = '581acb'
-local setupVariablesId = 'f9d0b7'
 local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local PerformInvestigatorSetupId = '5f012d'
 local GlobalVariablesId = '7fc89f'
-local SetupVariablesId = 'f9d0b7'
 local InnsmouthVariablesId = '5c39a4'
 local DunwichVariablesId = '5c39a4'
 local KingsportVariablesId = '5932f9'
@@ -36,9 +34,6 @@ function onLoad(saveState)
         self.createButton(SetupButton_param)
     else
         self.createButton(DevourRetireButton_param)
-    --    self.createButton(GetArkhamEncounterButton_param)
---[[         self.createButton(GetOtherWorldEncounterButton_param)
-        self.createButton(GetToPlayerMarkerBoardButton_param) --]]
         self.createButton(GetFirstPlayerMarkerButton_param)
     end
 end
@@ -81,45 +76,6 @@ function DeclareButtonsLoadStuff()
     tooltip = "Devours/Retires Current Investigator (Removes items)"
     }
 
---[[     GetToPlayerMarkerBoardButton_param = {
-        click_function = 'ToFigurine',
-        function_owner = self,
-        label = "Go to Player Marker",
-        position = {0.75, 0.15, -0.89},
-        scale = {0.6, 0.60, 0.40},
-        width = 320,
-        height = 10,
-        font_size = 25,
-        color = {0.7573, 0.7573, 0.7573, 1},
-        tooltip = "Go to the Player Marker on Board"
-    } --]]
-
---[[         GetArkhamEncounterButton_param = {
-        click_function = "getArkhamEncounter",
-        function_owner = self,
-        label = "Get Arkham Encounter",
-        position = {0.35, 0.15, -0.89},
-        scale = {0.6, 0.6, 0.4},
-        width = 320,
-        height = 10,
-        font_size = 25,
-        color = {0.7573, 0.7573, 0.7573, 1},
-        tooltip = "Get Arkham Location Encounter Card"
-    }
-
-        GetOtherWorldEncounterButton_param = {
-            click_function = "getOtherWorldEncounter",
-            function_owner = self,
-            label = "Get Other World Encounter",
-            position = {-0.05, 0.150000005960464, -0.89},
-            scale = {0.60, 0.60, 0.4},
-            width = 320,
-            height = 10,
-            font_size = 25,
-            color = {0.7573, 0.7573, 0.7573, 1},
-            tooltip = "Get Other World Encounter Card"
-        } --]]
-
 end
 
 function SetupInvestigator()
@@ -159,7 +115,7 @@ function SetupInvestigator()
             SetupMoney(investigatorSetupTable[3])
             SetupClues(investigatorSetupTable[4])
 
-            setupVariables = getObjectFromGUID(setupVariablesId)
+            GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
             local FixedCommonItems = InvestigatorSetup.call('getInvestigatorStartCommonById', guid)
 
@@ -216,9 +172,6 @@ function SetupInvestigator()
 
             self.clearButtons()
             self.createButton(GetFirstPlayerMarkerButton_param)
-            --[[ self.createButton(GetArkhamEncounterButton_param)
-            self.createButton(GetOtherWorldEncounterButton_param)
-            self.createButton(GetToPlayerMarkerBoardButton_param) --]]
             self.createButton(DevourRetireButton_param)
             break
         end
@@ -301,7 +254,7 @@ end
 
 function SetupFixedCommonItems(FixedCommonItems)
 
-    local CommonItemDeckId = setupVariables.call('getBoardCommondeckId')
+    local CommonItemDeckId = GlobalVariables.call('getBoardCommondeckId')
     local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
 
     local CommonItemDeckObjects = CommonItemDeck.getObjects()
@@ -390,7 +343,7 @@ end
 
 function SetupFixedUniqueItems(FixedUniqueItems)
 
-    local UniqueItemDeckId = setupVariables.call('getBoardUniquedeckId')
+    local UniqueItemDeckId = GlobalVariables.call('getBoardUniquedeckId')
     local UniqueItemDeck = getObjectFromGUID(UniqueItemDeckId)
 
     local UniqueItemDeckObjects = UniqueItemDeck.getObjects()
@@ -483,7 +436,7 @@ end
 
 function SetupFixedSpellItems(FixedSpellItems)
 
-    local SpellItemDeckId = setupVariables.call('getBoardSpellsdeckId')
+    local SpellItemDeckId = GlobalVariables.call('getBoardSpellsdeckId')
     local SpellItemDeck = getObjectFromGUID(SpellItemDeckId)
 
     local SpellItemDeckObjects = SpellItemDeck.getObjects()
@@ -510,7 +463,7 @@ end
 
 function SetupFixedSkillItems(FixedSkillItems)
 
-    local SkillItemDeckId = setupVariables.call('getBoardSkillsdeckId')
+    local SkillItemDeckId = GlobalVariables.call('getBoardSkillsdeckId')
     local SkillItemDeck = getObjectFromGUID(SkillItemDeckId)
 
     local SkillItemDeckObjects = SkillItemDeck.getObjects()
@@ -573,7 +526,7 @@ end
 
 function SetupFixedAllyItems(FixedAllyItems)
 
-    local AllyItemDeckId = setupVariables.call('getBoardAlliesdeckId')
+    local AllyItemDeckId = GlobalVariables.call('getBoardAlliesdeckId')
     local AllyItemDeck = getObjectFromGUID(AllyItemDeckId)
 
     local AllyItemDeckObjects = AllyItemDeck.getObjects()
@@ -608,9 +561,9 @@ function SetupFixedSpecialItems(FixedSpecialItems)
         local ItemName = FixedSpecialItems[k]
 
         if ItemName == 'Blessing' or ItemName =='Curse' then
-            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
-            local BlessdeckId = SetupVariables.call('getBoardBlessingCurseDeckId')
+            local BlessdeckId = GlobalVariables.call('getBoardBlessingCurseDeckId')
             local Blessdeck = getObjectFromGUID(BlessdeckId)
 
             if ItemName == 'Blessing' then
@@ -627,9 +580,9 @@ function SetupFixedSpecialItems(FixedSpecialItems)
         end
 
         if ItemName == 'Retainer' then
-            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
-            local RetainerdeckId = SetupVariables.call('getBoardRetainerDeckId')
+            local RetainerdeckId = GlobalVariables.call('getBoardRetainerDeckId')
             local Retainerdeck = getObjectFromGUID(RetainerdeckId)
 
             SpecialItem = Retainerdeck.takeObject({
@@ -639,8 +592,8 @@ function SetupFixedSpecialItems(FixedSpecialItems)
         end
 
         if ItemName == 'Bank Loan' then
-            local SetupVariables = getObjectFromGUID('f9d0b7')
-            local BankLoandeckId = SetupVariables.call('getBankLoanId')
+            local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+            local BankLoandeckId = GlobalVariables.call('getBankLoanId')
             local BankLoandeck = getObjectFromGUID(BankLoandeckId)
             SpecialItem = BankLoandeck.takeObject({
                 position = {FixedSpecialPosition[1] + nudgeX, FixedSpecialPosition[2], FixedSpecialPosition[3]},
@@ -649,8 +602,8 @@ function SetupFixedSpecialItems(FixedSpecialItems)
         end
         if ItemName == 'Silver Twilight Lodge Membership' then
 
-            local SetupVariables = getObjectFromGUID('f9d0b7')
-            local SilverTwilightLodgedeckId = SetupVariables.call('getSilverTwilightLodgeDeckId')
+            local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+            local SilverTwilightLodgedeckId = GlobalVariables.call('getSilverTwilightLodgeDeckId')
             local SilverTwilightLodgedeck = getObjectFromGUID(SilverTwilightLodgedeckId)
 
             SpecialItem = SilverTwilightLodgedeck.takeObject({
@@ -671,7 +624,7 @@ function SetupRandomDeckItems(FixedSpecialItems)
     local nudgeZ = 0
 
     if numberCommonItems > 0 then
-        local CommonItemDeckId = setupVariables.call('getBoardCommondeckId')
+        local CommonItemDeckId = GlobalVariables.call('getBoardCommondeckId')
         local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
 
         for var=1,numberCommonItems,1 do
@@ -691,7 +644,7 @@ function SetupRandomDeckItems(FixedSpecialItems)
     local numberUniqueItems = FixedSpecialItems[2]
 
     if numberUniqueItems > 0 then
-        local UniqueItemDeckId = setupVariables.call('getBoardUniquedeckId')
+        local UniqueItemDeckId = GlobalVariables.call('getBoardUniquedeckId')
         local UniqueItemDeck = getObjectFromGUID(UniqueItemDeckId)
 
         for var=1,numberUniqueItems,1 do
@@ -711,7 +664,7 @@ function SetupRandomDeckItems(FixedSpecialItems)
     local numberSpellItems = FixedSpecialItems[3]
 
     if numberSpellItems > 0 then
-        local SpellItemDeckId = setupVariables.call('getBoardSpellsdeckId')
+        local SpellItemDeckId = GlobalVariables.call('getBoardSpellsdeckId')
         local SpellItemDeck = getObjectFromGUID(SpellItemDeckId)
 
         for var=1,numberSpellItems,1 do
@@ -730,7 +683,7 @@ function SetupRandomDeckItems(FixedSpecialItems)
     local numberSkillItems = FixedSpecialItems[4]
 
     if numberSkillItems > 0 then
-        local SkillItemDeckId = setupVariables.call('getBoardSkillsdeckId')
+        local SkillItemDeckId = GlobalVariables.call('getBoardSkillsdeckId')
         local SkillItemDeck = getObjectFromGUID(SkillItemDeckId)
 
         for var=1,numberSkillItems,1 do
@@ -749,7 +702,7 @@ function SetupRandomDeckItems(FixedSpecialItems)
     local numberAllyItems = FixedSpecialItems[5]
 
     if numberAllyItems > 0 then
-        local AllyItemDeckId = setupVariables.call('getBoardAlliesdeckId')
+        local AllyItemDeckId = GlobalVariables.call('getBoardAlliesdeckId')
         local AllyItemDeck = getObjectFromGUID(AllyItemDeckId)
 
         for var=1,numberAllyItems,1 do
@@ -770,7 +723,7 @@ function SetupRandomSpecialItems(RandomSpecialItems)
     if ItemName == 'Monster' then
         for var=1,numberItems,1 do
 
-            local BoardMonsterBagId = setupVariables.call('getBoardMonsterBagId')
+            local BoardMonsterBagId = GlobalVariables.call('getBoardMonsterBagId')
             local BoardMonsterBag = getObjectFromGUID(BoardMonsterBagId)
 
             Monster = BoardMonsterBag.takeObject({
@@ -791,7 +744,7 @@ function SetupRandomSpecialItems(RandomSpecialItems)
                 LurkerVariables = getObjectFromGUID('edd1ef')
                 BoardGateBagId = LurkerVariables.call('getLurkerGateMarkerBagId')
             else
-                BoardGateBagId = setupVariables.call('getBoardGateBagId')
+                BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
             end
             local BoardGateBag = getObjectFromGUID(BoardGateBagId)
 
@@ -838,12 +791,12 @@ end
 
 function getFirstPlayerMarker()
 
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local FirstPlayerMarkerId = setupVariables.call('getFirstPlayerMarker')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local FirstPlayerMarkerId = GlobalVariables.call('getFirstPlayerMarker')
     local FirstPlayerMarker = getObjectFromGUID(FirstPlayerMarkerId)
 
 
-    local PhaseControllerId = setupVariables.call('getPhaseController')
+    local PhaseControllerId = GlobalVariables.call('getPhaseController')
     local PhaseController = getObjectFromGUID(PhaseControllerId)
 
     FirstPlayerMarker.setPosition(FirstplayerPosition)
@@ -894,332 +847,6 @@ function RetireDevourInvestigator()
     self.clearButtons()
     self.createButton(SetupButton_param)
 end
-
---[[ function ToFigurine(obj, clicker_color)
-
-    local Sheet = getObjectFromGUID(currentGuid)
-
-    if Sheet ~= nil then
-        local MarkerGUID = Sheet.call('getInvestigatorMarker')
-
-        local playerFigurine = getObjectFromGUID(MarkerGUID)
-
-        local Figurineposition = playerFigurine.getPosition()
-
-        Player[clicker_color].lookAt({
-            position = {Figurineposition[1], Figurineposition[2], Figurineposition[3]},
-            pitch    = 65,
-            yaw      = 270,
-            distance = 14,
-        })
-    end
-end --]]
-
---[[ function getArkhamEncounter(obj, clicker_color)
-    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-
-    local Sheet = getObjectFromGUID(currentGuid)
-
-    if Sheet ~= nil then
-        local MarkerGUID = Sheet.call('getInvestigatorMarker')
-
-        local playerFigurine = getObjectFromGUID(MarkerGUID)
-
-        local FigurineTile = playerFigurine.call('getCurrentTile')
-
-        local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
-
-        if investigator_Other_World == true then
-            broadcastToColor("Your investigator is not currently in Arkham. Wait for Other World Encounters Phase", clicker_color)
-        else
-            local EncounterCard = GlobalVariables.call('getLocationEncounter', FigurineTile)
-            local deckId = ''
-
-            local playerFigurineName = playerFigurine.getName()
-
-            if EncounterCard == 'None' then
-                broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)
-            end
-
-
-            local SetupVariables = getObjectFromGUID(SetupVariablesId)
-            deckId = SetupVariables.call('Switch_All_Locations', {FigurineTile})
-
-            if deckId ~= nil then
-                local deck = getObjectFromGUID(deckId)
-
-                local cardposition = self.getPosition()
-                locationCard = deck.takeObject({
-                    position = {cardposition[1], 2, cardposition[3]},
-                    rotation = RandomDeckRotation
-                })
-
-                if playerFigurineName == 'Darrell Simmons' then
-                    locationCard = deck.takeObject({
-                        position = {cardposition[1], 2, cardposition[3] + 2},
-                        rotation = RandomDeckRotation
-                    })
-                end
-            end
-        end
-    end
-end
-
-function getOtherWorldEncounter(obj, clicker_color)
-    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-
-    local Sheet = getObjectFromGUID(currentGuid)
-
-    if Sheet ~= nil then
-        local MarkerGUID = Sheet.call('getInvestigatorMarker')
-
-        local playerFigurine = getObjectFromGUID(MarkerGUID)
-
-        local FigurineTile = playerFigurine.call('getCurrentTile')
-
-        local investigator_Other_World = GlobalVariables.call('isInvestigatorInOtherWorld', FigurineTile)
-
-        if investigator_Other_World == true then
-            local EncounterTable = GlobalVariables.call('getOWLocationEncounter', FigurineTile)
-
-            local playerFigurineName = playerFigurine.getName()
-
-            if EncounterCard == 'None' then
-                broadcastToColor(playerFigurineName .." : No Other World encounter.", clicker_color)
-            else
-                if playerFigurineName == 'Gloria Goldberg' then
-                    broadcastToColor(playerFigurineName .." receives 2 gate cards. Searching... please wait.", clicker_color)
-                else
-                    broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
-                end
-                GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
-            end
-
-        else
-            broadcastToColor("Your investigator is not in Other Worlds. You must encounter on Arkham Encounters Phase.", clicker_color)
-        end
-    end
-end
-
-function GetCardFromTable(table, playerFigurineName, clicker_color)
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-
-    local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
-
-    local Board_Gate_Discard_Scripting_zone_Id = SetupVariables.call('getBoardGateDiscardScriptingId')
-    local Board_Gate_Discard_Scripting_zone = getObjectFromGUID(Board_Gate_Discard_Scripting_zone_Id)
-
-    local Board_Gate_Deck_Scripting_zone_Id = SetupVariables.call('getBoardGateDeckScriptingZoneId')
-    local Board_Gate_Deck_Scripting_zone = getObjectFromGUID(Board_Gate_Deck_Scripting_zone_Id)
-
-    local cardposition = self.getPosition()
-
-    local OWCardsReceived = 1
-    local cardsDelivered = 0
-
-    -- Gloria gets 2 cards and chooses one
-    if playerFigurineName == 'Gloria Goldberg' then
-        OWCardsReceived = 2
-    end
-
-    -- Thank you jorgen99 from Github
-    -- Calling a coroutine with parameters
-    function coinside()
-
-        repeat
-            --check for a discard deck on each cycle, since it can change
-            local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-            local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
-
-            local GateDeck = getObjectFromGUID(GateDeckGuid)
-            local gateCard = ''
-
-            if GateDeck ~= nil then
-                if GateDeck.type == 'Deck' then
-                    gateCard = GateDeck.takeObject({
-                        -- position = {BoardGateDiscardPosition[1], 3, BoardGateDiscardPosition[3]},
-                        rotation = {0,90,0}
-                    })
-                else
-                    if GateDeck.type == 'Card' then
-                        gateCard = getObjectFromGUID(GateDeckGuid)
-                        gateCard.setRotation({0,90,0})
-                        -- gateCard.setPosition({BoardGateDiscardPosition[1], 3, BoardGateDiscardPosition[3]})
-                    end
-                end
-            else
-                broadcastToAll("Can't find Gate deck. Please place gate deck and retry.", Table)
-                break
-            end
-
-        waitFrames(80)
-        cardsDelivered = evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
-
-    until (OWCardsReceived <= cardsDelivered)
-    broadcastToColor("Cards found. Please read the appropriate section.", clicker_color)
-    return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-end
-startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
-end
-
-function evaluateCard(cardposition,table, gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone, cardsDelivered)
-
-    local OWCardNudgeZ = 0
-
-    cardColor = gateCard.getDescription()
-
-    if cardColor == 'White' then
-
-        ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
-
-    else
-        gateCardFound = CompareColorTable(table, cardColor)
-
-        if gateCardFound == true then
-            if cardsDelivered > 0 then
-                OWCardNudgeZ = OWCardNudgeZ + 2
-            end
-            cardsDelivered = cardsDelivered + 1
-
-            --Found a suitable card. It exits the cycle
-            gateCard.setPosition({cardposition[1], 2, cardposition[3] + OWCardNudgeZ})
-            gateCard.setRotation(RandomDeckRotation)
-            waitFrames(30)
-        else
-            --check for a discard deck on each cycle, since it can change
-            local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-
-            if discardGuid ~= '' then
-                -- There is a discard Pile
-                local discardDeck = getObjectFromGUID(discardGuid)
-                discardDeck.putObject(gateCard)
-            else
-                --1st card
-                local SetupVariables = getObjectFromGUID(SetupVariablesId)
-
-                local BoardGateDiscardPosition = SetupVariables.call('getBoardGateDiscardPosition')
-
-                gateCard.setPosition({BoardGateDiscardPosition[1], 1, BoardGateDiscardPosition[3]})
-                gateCard.setRotation(RandomDeckRotation)
-            end
-
-        end
-    end
-    return cardsDelivered
-end
-
-
-function CompareColorTable(table, cardColor)
-
-    for _, tableColor in pairs(table) do
-
-        if cardColor == RedGreen then
-            if tableColor == 'Red' or tableColor == 'Green' then
-                return true
-            end
-        end
-
-        if cardColor == RedYellow then
-            if tableColor == 'Red' or tableColor == 'Yellow' then
-                return true
-            end
-        end
-        if cardColor == BlueYellow then
-            if tableColor == 'Blue' or tableColor == 'Yellow' then
-                return true
-            end
-        end
-
-        if tableColor == cardColor then
-            return true
-        end
-    end
-    return false
-end
-
-function ShuffleGateDiscard(gateCard, Board_Gate_Discard_Scripting_zone, Board_Gate_Deck_Scripting_zone)
-
-    local gateDeck = ''
-
-    local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-    local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
-
-    local discardDeck = getObjectFromGUID(discardGuid)
-    local gateDeck = getObjectFromGUID(GateDeckGuid)
-
-    if discardDeck ~= nil then
-        discardDeck.setRotation({0,90,180})
-    end
-
-    if discardDeck ~= nil then
-        discardDeck.putObject(gateCard)
-    else
-        gateDeck.putObject(gateCard)
-    end
-
-    waitFrames(30)
-    -- We've just changed the pieces. Check deck status!
-    local discardGuid = isThereDeck(Board_Gate_Discard_Scripting_zone)
-    local GateDeckGuid = isThereDeck(Board_Gate_Deck_Scripting_zone)
-
-    local discardDeck = getObjectFromGUID(discardGuid)
-    local gateDeck = getObjectFromGUID(GateDeckGuid)
-
-
-    -- Is there a Discard Pile?
-    if discardGuid ~= '' then
-
-        --Is there a gate deck?
-        if GateDeckGuid ~= '' then
-            -- Yes, there is a gate deck
-            gateDeck.putObject(discardDeck)
-        else
-            -- Dr. Jones, Dr. Jones, no more Gate Cards!
-            local SetupVariables = getObjectFromGUID(SetupVariablesId)
-            local gateDeckPosition =  SetupVariables.call('getBoardGatedeckPosition')
-            discardDeck.setPosition({gateDeckPosition[1], 1, gateDeckPosition[3]})
-            --The Discard deck is now the Gate Deck
-            gateDeck = getObjectFromGUID(discardGuid)
-            gateDeck.setName("Other Worlds Deck")
-            gateDeck.setDescription("Discard until you draw a card with a border color matching your Other World location")
-            waitFrames(30)
-        end
-    else
-        --No Discard Pile
-        if GateDeckGuid ~= '' then
-            gateDeck = getObjectFromGUID(GateDeckGuid)
-            gateDeck.putObject(gateCard)
-        else
-            broadcastToAll("Gate Deck not found. Please put Gate deck in place.")
-        end
-    end
-
-    waitFrames(30)
-    gateDeck.randomize()
-
-end
-
-function isThereDeck(TheZone)
-    -- local objGUID = ''
-    local found = false
-    local objectsInZone = TheZone.getObjects()
-
-    --search for the deck
-    for _, obj in pairs(objectsInZone) do
-        if obj.type == 'Deck' then
-                return obj.guid
-        end
-    -- It might not be a deck, but a single card...
-        if obj.type == 'Card' then
-            return obj.guid
-        end
-    end
-
-
-
-    return ''
-
-end --]]
 
 function getFixedCommonPosition()
     return FixedCommonPosition
