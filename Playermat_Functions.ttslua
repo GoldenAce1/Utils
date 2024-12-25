@@ -289,7 +289,6 @@ function SetupFixedCommonItems(FixedCommonItems)
         local DunwichRemove = getObjectFromGUID('25872f')
         --local DunwichVariables = getObjectFromGUID('5932f9')
         local SetupVariablesNew = getObjectFromGUID('2a8dee')
-        DunwichPlacementTable.call('placeCommonInvestSetup')
 
         local DunwichCommonDeck = getObjectFromGUID(DunwichPlacementTable.call('getDunwichCommonDeckId'))
         local DunwichCommonDeckObjects = DunwichCommonDeck.getObjects()
@@ -315,7 +314,7 @@ function SetupFixedCommonItems(FixedCommonItems)
     -- Yes, It's hammering a solution, but I'm happy with it!
     -- The foundFixedItem works, since both items are from the same expansion
     if guid == InvestigatorSetup.getVar('Tony_Morgan_Sheet') and foundFixedItem == false then
-        local 	KingsportPlacementTable = getObjectFromGUID('5ac3e6')
+        local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
         local KingsportRemove = getObjectFromGUID('358fed')
         --local KingsportVariables = getObjectFromGUID('00ac75')
         local SetupVariablesNew = getObjectFromGUID('2a8dee')
@@ -493,7 +492,6 @@ function SetupFixedSkillItems(FixedSkillItems)
         local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
         local KingsportRemove = getObjectFromGUID('358fed')
         --local KingsportVariables = getObjectFromGUID('00ac75')
-        KingsportPlacementTable.call('placeSkillsInvestSetup')
 
         local nudgeX = 0
 
