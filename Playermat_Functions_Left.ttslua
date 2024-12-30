@@ -3,7 +3,6 @@ local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local PerformInvestigatorSetupId = '5f012d'
 local GlobalVariablesId = '7fc89f'
 local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-local SetupVariablesNewId = '2a8dee'
 local PersonalStoriesDeckId = '9d84cd'
 
 local Setup = false
@@ -121,8 +120,6 @@ function SetupInvestigator()
             SetupStamina(investigatorSetupTable[2])
             SetupMoney(investigatorSetupTable[3])
             SetupClues(investigatorSetupTable[4])
-
-            SetupVariablesNew = getObjectFromGUID(SetupVariablesNewId)
 
             local FixedCommonItems = InvestigatorSetup.call('getInvestigatorStartCommonById', guid)
 
@@ -294,8 +291,6 @@ function SetupFixedCommonItems(FixedCommonItems)
         local DunwichPlacementTable = getObjectFromGUID('27d633')
         local DunwichRemove = getObjectFromGUID('25872f')
 
-        local SetupVariablesNew = getObjectFromGUID('2a8dee')
-
         local DunwichCommonDeck = getObjectFromGUID(DunwichPlacementTable.call('getDunwichCommonDeckId'))
         local DunwichCommonDeckObjects = DunwichCommonDeck.getObjects()
         for var=1,numberItems,1 do
@@ -322,9 +317,6 @@ function SetupFixedCommonItems(FixedCommonItems)
     if guid == InvestigatorSetup.getVar('Tony_Morgan_Sheet') and foundFixedItem == false then
         local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
         local KingsportRemove = getObjectFromGUID('358fed')
-        --local KingsportVariables = getObjectFromGUID('00ac75')
-        local SetupVariablesNew = getObjectFromGUID('2a8dee')
-        --KingsportPlacementTable.call('placeCommonInvestSetup')
 
         local KingsportCommonDeck = getObjectFromGUID(KingsportPlacementTable.call('placeCommonInvestSetup'))
         local KingsportCommonDeckObjects = KingsportCommonDeck.getObjects()
