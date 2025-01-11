@@ -1,0 +1,40 @@
+<Defaults>
+    <Button class="LocationButton" scale="0.3 0.3 0.3" width="270" height="270" text=""
+        value="false" position="-145 25 -15"
+        rotation="0 0 0"
+        image="https://steamusercontent-a.akamaihd.net/ugc/2146587676646619869/41C19307732895779D776BAA0CF32B1106A47EED/"
+        iconColor="rgb(1,1,0)" iconHoverColor="rgb(1,1,0)" tooltip="Get Encounter"
+        tooltipBorderColor="rgba(1,1,1,0.62)"
+        tooltipPosition="Above" tooltipOffset="-25.8" onClick="getEncounter" active="false" />
+    <Button class="DelayButton" scale="0.2 0.2 0.2" position="-60 45 -15"
+        text="Delay/Undelay" fontSize="24" iconColor="rgb(1,1,0)" iconHoverColor="rgb(1,1,0)"
+        tooltip="Delay/Undelay Investigator" width="270"
+        height="75" tooltipBorderColor="rgba(1,1,1,0.62)" tooltipPosition="Above" tooltipOffset="25"
+        onClick="delayInvestigator" active="false" />
+    <Button class="ToPlayerMarkerButton" scale="0.2 0.2 0.2" position="-60 15 -15"
+        text="To Player Marker" fontSize="24" iconColor="rgb(1,1,0)" iconHoverColor="rgb(1,1,0)"
+        tooltip="Moves Camera to player Marker" width="270"
+        height="75" tooltipBorderColor="rgba(1,1,1,0.62)" tooltipPosition="Above" tooltipOffset="75"
+        onClick="ToFigurine" active="false" />
+    <Button class="GetMonsterButton" scale="0.2 0.2 0.2" position="-145 -45 -15"
+        text="Get Monster" fontSize="24" iconColor="rgb(1,1,0)" iconHoverColor="rgb(1,1,0)"
+        tooltip="Retrieves a Monster from the Player Bag." width="270"
+        height="75" tooltipBorderColor="rgba(1,1,1,0.62)" tooltipPosition="Above"
+        tooltipOffset="125" onClick="GetMonster" active="false" />
+    <Button class="GetNewEncounterButton" scale="0.2 0.2 0.2" position="-145 -70 -15"
+        text="Get New Encounter" fontSize="24" iconColor="rgb(1,1,0)" iconHoverColor="rgb(1,1,0)"
+        tooltip="Get a New Encounter" width="270"
+        height="75" tooltipBorderColor="rgba(1,1,1,0.62)" tooltipPosition="Above"
+        tooltipOffset="145" onClick="getOneEncounter" active="false" />
+</Defaults>
+
+
+<Button class="LocationButton" id="LocationButtonShow"></Button>
+
+<Button class="DelayButton" id="DelayButtonShow"></Button>
+
+<Button class="ToPlayerMarkerButton" id="ToPlayerMarkerButtonShow"></Button>
+
+<Button class="GetMonsterButton" id="GetMonsterButtonShow"></Button>
+
+<Button class="GetNewEncounterButton" id="GetNewEncounterButtonShow"></Button> 

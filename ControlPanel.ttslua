@@ -1,4 +1,5 @@
-local SetupVariablesId = 'f9d0b7'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function onSave()
 
@@ -160,8 +161,8 @@ end
 
 function GetCommonItemCardFromTable()
     
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local CommonItemDeckId = SetupVariables.call('getBoardCommondeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local CommonItemDeckId = GlobalVariables.call('getBoardCommondeckId')
     local CommonItemDeck = getObjectFromGUID(CommonItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -183,8 +184,8 @@ function GetCommonItemCardFromTable()
 end
 
 function GetUniqueCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local UniqueItemDeckId = SetupVariables.call('getBoardUniquedeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local UniqueItemDeckId = GlobalVariables.call('getBoardUniquedeckId')
     local UniqueItemDeck = getObjectFromGUID(UniqueItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -206,8 +207,8 @@ function GetUniqueCardFromTable()
 end
 
 function GetSpellsItemCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local SpellsItemDeckId = SetupVariables.call('getBoardSpellsdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local SpellsItemDeckId = GlobalVariables.call('getBoardSpellsdeckId')
     print(SpellsItemDeckId)
     local SpellsItemDeck = getObjectFromGUID(SpellsItemDeckId)
     print(SpellsItemDeck)
@@ -231,8 +232,8 @@ function GetSpellsItemCardFromTable()
 end
 
 function GetSkillsItemCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local SkillsItemDeckId = SetupVariables.call('getBoardSkillsdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local SkillsItemDeckId = GlobalVariables.call('getBoardSkillsdeckId')
     local SkillsItemDeck = getObjectFromGUID(SkillsItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -253,8 +254,8 @@ function GetSkillsItemCardFromTable()
 end
 
 function GetAlliesItemCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local AlliesItemDeckId = SetupVariables.call('getBoardAlliesdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local AlliesItemDeckId = GlobalVariables.call('getBoardAlliesdeckId')
     local AlliesItemDeck = getObjectFromGUID(AlliesItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -276,8 +277,8 @@ function GetAlliesItemCardFromTable()
 end
 
 function GetRetainerCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local RetainerItemDeckId = SetupVariables.call('getBoardRetainerDeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local RetainerItemDeckId = GlobalVariables.call('getBoardRetainerDeckId')
     local RetainerItemDeck = getObjectFromGUID(RetainerItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -299,8 +300,8 @@ function GetRetainerCardFromTable()
 end
 
 function GetBlessCurseCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local BlessCurseItemDeckId = SetupVariables.call('getBoardBlessingCurseDeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local BlessCurseItemDeckId = GlobalVariables.call('getBoardBlessingCurseDeckId')
     local BlessCurseItemDeck = getObjectFromGUID(BlessCurseItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -322,29 +323,22 @@ function GetBlessCurseCardFromTable()
 end
 
 function GetDeputyCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local DeputyItemDeckId = SetupVariables.call('getDeputyOfArkhamDeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local DeputyItemDeckId = GlobalVariables.call('getDeputyOfArkhamDeckId')
     local DeputyItemDeck = getObjectFromGUID(DeputyItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
+ 
     local DeputyItemPosition = playerMat.call("getFixedSpecialPosition")
     local DeputyItemRotation = playerMat.call("getFixedSpecialRotation")
 
-    -- Thank you jorgen99 from Github
-    -- Calling a coroutine with parameters
-    function coinside()
-        DeputyItemDeck.setPosition({DeputyItemPosition[1], DeputyItemPosition[2], DeputyItemPosition[3]})
-        DeputyItemDeck.setRotation({DeputyItemRotation[1], DeputyItemRotation[2], DeputyItemRotation[3]})
-
-        waitFrames(30)
-        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-    end
-    startLuaCoroutine(self, "coinside") --must use this way to make coroutine in order to wait frames
+    DeputyItemDeck.setPosition({DeputyItemPosition[1], DeputyItemPosition[2], DeputyItemPosition[3]})
+    DeputyItemDeck.setRotation({DeputyItemRotation[1], DeputyItemRotation[2], DeputyItemRotation[3]})
 end
 
 function GetLoanCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local LoanItemDeckId = SetupVariables.call('getBankLoanId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local LoanItemDeckId = GlobalVariables.call('getBankLoanId')
     local LoanItemDeck = getObjectFromGUID(LoanItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -366,8 +360,8 @@ function GetLoanCardFromTable()
 end
 
 function GetTwilightCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local TwilightItemDeckId = SetupVariables.call('getSilverTwilightLodgeDeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local TwilightItemDeckId = GlobalVariables.call('getSilverTwilightLodgeDeckId')
     local TwilightItemDeck = getObjectFromGUID(TwilightItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -389,8 +383,8 @@ function GetTwilightCardFromTable()
 end
 
 function GetInjuryCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local InjuryItemDeckId = SetupVariables.call('getBoardInjurydeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local InjuryItemDeckId = GlobalVariables.call('getBoardInjurydeckId')
     local InjuryItemDeck = getObjectFromGUID(InjuryItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)
@@ -412,8 +406,8 @@ function GetInjuryCardFromTable()
 end
 
 function GetMadnessCardFromTable()
-    local SetupVariables = getObjectFromGUID(SetupVariablesId)
-    local MadnessItemDeckId = SetupVariables.call('getBoardMadnessdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local MadnessItemDeckId = GlobalVariables.call('getBoardMadnessdeckId')
     local MadnessItemDeck = getObjectFromGUID(MadnessItemDeckId)
 
     local playerMat = getObjectFromGUID(playerMatId)

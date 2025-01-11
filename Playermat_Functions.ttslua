@@ -472,7 +472,7 @@ function SetupFixedSkillItems(FixedSkillItems)
             if obj.name == ItemName  then
                 SkillItem = SkillItemDeck.takeObject({
                     guid = obj.guid,
-                    position = {FixedSkillPosition[1] + nudgeX, FixedSkillPosition[1], FixedSkillPosition[1]},
+                    position = {FixedSkillPosition[1] + nudgeX, FixedSkillPosition[2], FixedSkillPosition[3]},
                     rotation = FixedSkillRotation,
                 })
                 foundFixedSkill = true

@@ -54,6 +54,10 @@ function isFigurineActive()
 end
 
 function delayUndelay()
+    if delayed == nil then
+        delayed = false
+    end
+    
     if delayed == false then
         delayed = true
     else
