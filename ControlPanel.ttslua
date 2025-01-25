@@ -327,6 +327,7 @@ function GetDeputyCardFromTable()
     local DeputyItemDeckId = GlobalVariables.call('getDeputyOfArkhamDeckId')
     local DeputyItemDeck = getObjectFromGUID(DeputyItemDeckId)
 
+    if DeputyItemDeck ~= nil then
     local playerMat = getObjectFromGUID(playerMatId)
  
     local DeputyItemPosition = playerMat.call("getFixedSpecialPosition")
@@ -334,6 +335,10 @@ function GetDeputyCardFromTable()
 
     DeputyItemDeck.setPosition({DeputyItemPosition[1], DeputyItemPosition[2], DeputyItemPosition[3]})
     DeputyItemDeck.setRotation({DeputyItemRotation[1], DeputyItemRotation[2], DeputyItemRotation[3]})
+    else
+        broadcastToAll("Deputy of Arkham Cards are Unavailable. Check if it's in a player's Mat.")
+    end
+
 end
 
 function GetLoanCardFromTable()

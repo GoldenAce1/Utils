@@ -20,42 +20,50 @@ function SpawnCustomToken(pos, rot, sca, sou, sna, img, sta, lock)
             object.reload()
             object.setLock(lock)
         end 
-
+        
     })
-   return object.getGUID()
+    return object.getGUID()
 end
 
 --Spawns a Scripting Zone
---[[ function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
+function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
+
+    log(pos)
+    log(Scale)
+    log(Rotation)
+    log(sound)
+    log(snap_to_grid)
+
     local zone = spawnObject({
-                    type              = 'ScriptingTrigger', -- ScriptingTrigger is a scripting zone
-                    position          = pos,
-                    scale             = {Scale[1],Scale[2],Scale[3]}, -- or whatever you want
-                    rotation          = {Rotation[1],Rotation[2],Rotation[3]},
-                    sound             = false,
-                    snap_to_grid      = false
+        type              = 'ScriptingTrigger', -- ScriptingTrigger is a scripting zone
+        position          = pos,
+        scale             = {Scale[1],Scale[2],Scale[3]}, -- or whatever you want
+        rotation          = {Rotation[1],Rotation[2],Rotation[3]},
+        sound             = sound,
+        snap_to_grid      = snap_to_grid
     })
-    return Object_Spawned_GUID = zone.getGUID()
+  
+    return zone.getGUID()
 end 
- --]]
+
 --https://api.tabletopsimulator.com/custom-game-objects/
 
 
 --[[ function spawn9() --pregen deck
     pos = self.getPosition()
     spawnparams = {
-      type = 'DeckCustom',
-      position          = {pos.x-3,pos.y+1,pos.z},
-      rotation          = {0,180,0},
+    type = 'DeckCustom',
+    position          = {pos.x-3,pos.y+1,pos.z},
+    rotation          = {0,180,0},
     }
     object = spawnObject(spawnparams)
     params = {
-      face = "https://i.imgur.com/jkjkT8I.jpg",
-      unique_back = true,
-      back = "https://i.imgur.com/tvPRshX.jpg",
-      width = 7,
-      height = 7,
-      number = 44,
+    face = "https://i.imgur.com/jkjkT8I.jpg",
+    unique_back = true,
+    back = "https://i.imgur.com/tvPRshX.jpg",
+    width = 7,
+    height = 7,
+    number = 44,
     }
     object.setCustomObject(params)
 end --]]

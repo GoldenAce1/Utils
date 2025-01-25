@@ -17,8 +17,6 @@ currentTile = ''
 local VisibleToAll = "White|Brown|Red|Orange|Yellow|Green|Teal|Blue|Purple|Pink|Grey|Black"
 local VisibleToNone = "Grey|Black"
 
-
-
 function onSave()
     local stats = {}
     
@@ -218,16 +216,20 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
     local playerFigurineName = playerFigurine.getName()
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
+    log(playerArkhamEncounter)
     if playerArkhamEncounter == 'None' then
         
-        PharaohSet = ControlPanelVariables.call('isPharaohSet')
+        local PharaohSet = GlobalVariables.call('isPharaohSet')
+        log(PharaohSet)
         --Check if Player is at the same tile as Ancient Whispers
         if PharaohSet == true then
             local Pharaoh_Ancient_Whispers_Token_Id = GlobalVariables.call('getPharaohAncientWhispersTokenId')
             local PharaohAncientWhispers = getObjectFromGUID(Pharaoh_Ancient_Whispers_Token_Id)
+            log(Pharaoh_Ancient_Whispers_Token_Id)
             
             if PharaohAncientWhispers ~= nil then
                 local currentPharaohAncientWhispersTile = PharaohAncientWhispers.call('getCurrentTile')
+                log("Ancient Whispers Tile: "..currentPharaohAncientWhispersTile)
                 if recoveredTile == currentPharaohAncientWhispersTile then
                     deckId =  SetupVariables.call('getPharaoh_Exhibit_Encounter_Deck_Id') 
                 end
