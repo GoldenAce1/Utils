@@ -28,15 +28,9 @@ end
 --Spawns a Scripting Zone
 function SpawnScriptingZone(pos, Scale,Rotation, sound, snap_to_grid )
 
-    log(pos)
-    log(Scale)
-    log(Rotation)
-    log(sound)
-    log(snap_to_grid)
-
     local zone = spawnObject({
         type              = 'ScriptingTrigger', -- ScriptingTrigger is a scripting zone
-        position          = pos,
+        position          = {pos[1],pos[2],pos[3]},
         scale             = {Scale[1],Scale[2],Scale[3]}, -- or whatever you want
         rotation          = {Rotation[1],Rotation[2],Rotation[3]},
         sound             = sound,
