@@ -89,10 +89,7 @@ function onUpdate ()
             
             if(recoveredTile ~= currentTile) then
                 currentTile = recoveredTile
---[[                 buttonToken = getObjectFromGUID(buttonGUID)
-                if buttonToken ~= nil then
-                    buttonToken.destruct()  
-                end --]]
+
                 
                 boardVariables = getObjectFromGUID(boardVariablesId)
                 local locationVariables = boardVariables.call('getLocationDetails', {recoveredTile})
@@ -102,7 +99,7 @@ function onUpdate ()
                 playerLocationImageURL = locationVariables[3]
                 playerEncounterType = locationVariables[4]
                 
-                --                (pos, rot, sca, sou, sna, img, sta, lock)
+         --       (pos, rot, sca, sou, sna, img, sta, lock)
          --       buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
                  self.UI.setAttribute("LocationButtonShow", "image", playerLocationImageURL)
                 
@@ -124,73 +121,6 @@ function onUpdate ()
     
 end
 
---[[ function DeclareButtonsLoadStuff()
-    
-    GetEncounterButton_param = {
-        click_function = "getEncounter",
-        function_owner = self,
-        label = "Get Arkham Encounter",
-        position = {-1.5, 0.50, -0.4},
-        scale = {0.2, 0.1, 0.7},
-        width = 2000,
-        height = 400,
-        font_size = 400,
-        color = {0.7573, 0.7573, 0.7573, 0},
-        font_color = {0.7573, 0.7573, 0.7573, 0},
-        tooltip = "Get Encounter Card"
-    }
-    
-    DelayInvestigatorButton_param = {
-        click_function = "delayInvestigator",
-        function_owner = self,
-        label = "Delay/Undelay",
-        position = {-1.5, 0.1, 0.3},
-        scale = {0.3, 0.3, 0.3},
-        width = 1400,
-        height = 300,
-        font_size = 200,
-        color = {0.7573, 0.7573, 0.7573, 1},
-        tooltip = "Delay/Undelay"
-    }
-    
-    GetToPlayerMarkerBoardButton_param = {
-        click_function = 'ToFigurine',
-        function_owner = self,
-        label = "To Player Marker",
-        position = {-1.45, 0.100000005960464, 0.61},
-        scale = {0.3, 0.3, 0.3},
-        width = 1600,
-        height = 300,
-        font_size = 200,
-        color = {0.7573, 0.7573, 0.7573, 1},
-        tooltip = "Go to the Player Marker on Board"
-    } 
-    
-    GetMonsterButton_param = {
-        click_function = "GetMonster",
-        function_owner = self,
-        label = "Get Monster",
-        position = {-0.3, 0.1, -0.6},
-        scale = {0.3, 0.3, 0.3},
-        width = 1200,
-        height = 300,
-        font_size = 200,
-        tooltip = "Use when you get \"A monster appears\" on an encounter"
-    }
-    
-    GetOneEncounterButton_param = {
-        click_function ="getOneEncounter",
-        function_owner = self,
-        label = "Get New Encounter",
-        position = {-0.3, 0.1, -0.3},
-        scale = {0.3, 0.3, 0.3},
-        width = 1700,
-        height = 300,
-        font_size = 200,
-        tooltip = "Use when you you need to get a new encounter card"
-    }
-end     --]]
-
 function getEncounter(player, value, id)
     
     if playerEncounterType == 'Arkham' then
@@ -201,7 +131,7 @@ function getEncounter(player, value, id)
 end
 
 function getOneEncounter(player, value, id)
-    log(playerEncounterType)
+    
     if playerEncounterType == 'Arkham' then
         getArkhamEncounter(obj, player.color, true)
     else 
@@ -216,22 +146,19 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
     local playerFigurineName = playerFigurine.getName()
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
-    log(playerArkhamEncounter)
     if playerArkhamEncounter == 'None' then
         
         local PharaohSet = GlobalVariables.call('isPharaohSet')
-        log(PharaohSet)
+        
         --Check if Player is at the same tile as Ancient Whispers
         if PharaohSet == true then
             local Pharaoh_Ancient_Whispers_Token_Id = GlobalVariables.call('getPharaohAncientWhispersTokenId')
             local PharaohAncientWhispers = getObjectFromGUID(Pharaoh_Ancient_Whispers_Token_Id)
-            log(Pharaoh_Ancient_Whispers_Token_Id)
-            
+              
             if PharaohAncientWhispers ~= nil then
                 local currentPharaohAncientWhispersTile = PharaohAncientWhispers.call('getCurrentTile')
-                log("Ancient Whispers Tile: "..currentPharaohAncientWhispersTile)
                 if recoveredTile == currentPharaohAncientWhispersTile then
-                    deckId =  SetupVariables.call('getPharaoh_Exhibit_Encounter_Deck_Id') 
+                    deckId =  GlobalVariables.call('getPharaohExhibitEncounterDeckId') 
                 end
             end
             if deckId ~= nil then
@@ -251,7 +178,7 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
     else
         local GoatOverride = false
         
-        deckId = GlobalVariables.call('Switch_All_Locations', {recoveredTile})
+        deckId = GlobalVariables.call('Switch_All_Locations', recoveredTile)
         
         GoatSet = GlobalVariables.call('isGoatSet')
 
