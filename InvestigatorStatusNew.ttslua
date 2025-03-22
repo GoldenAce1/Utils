@@ -22,7 +22,7 @@ function onSave()
     
     stats.Setup = Setup
     stats.currentGuid = currentGuid
-    stats.currentTile = currentTile
+    --stats.currentTile = currentTile
     stats.buttonGUID = buttonGUID
     
     return JSON.encode_pretty(stats)
@@ -36,7 +36,7 @@ function onLoad(saveState)
         
         Setup = data.Setup
         currentGuid = data.currentGuid
-        currentTile = data.currentTile
+      --  currentTile = data.currentTile
         buttonGUID = data.buttonGUID
 
         -- When we load we get the current Tile. but that doesn't mean that the
@@ -54,20 +54,12 @@ function onLoad(saveState)
 
     Setup = playerMat.call('getSetup')
     
-    if Setup == true then
---[[         self.createButton(GetEncounterButton_param)
-        self.createButton(DelayInvestigatorButton_param)
-        self.createButton(GetToPlayerMarkerBoardButton_param)
-        self.createButton(GetMonsterButton_param)
-        self.createButton(GetOneEncounterButton_param) --]]
-    end
-    
 end
 
 --[[ The onUpdate event is called once per frame. --]]
 function onUpdate ()
     numberFrames = numberFrames + 1
-    if  numberFrames > 360 then
+    if  numberFrames > 90 then
 
         numberFrames = 0
 
@@ -93,6 +85,7 @@ function onUpdate ()
                 
                 boardVariables = getObjectFromGUID(boardVariablesId)
                 local locationVariables = boardVariables.call('getLocationDetails', {recoveredTile})
+                
                 
                 playerArkhamEncounter = locationVariables[1]
                 playerOtherworldEncounterTypes = locationVariables[2]
@@ -161,7 +154,8 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
                     deckId =  GlobalVariables.call('getPharaohExhibitEncounterDeckId') 
                 end
             end
-            if deckId ~= nil then
+            
+            if deckId ~= '' then
                 local deck = getObjectFromGUID(deckId)
                 
                 local cardposition = self.getPosition()
@@ -170,7 +164,7 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
                     rotation = CardRotation
                 })
             else
-                broadcastToColor("No exhibit encounter deck found.", clicker_color)    
+                broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)    
             end
         else
             broadcastToColor(playerFigurineName .." : No Arkham encounter.", clicker_color)
