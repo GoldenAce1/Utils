@@ -13,6 +13,11 @@ function onSave()
   state.Active = Active
   state.markerGUID = markerGUID
   state.matGUID = matGUID
+  state.objectsMirrored1 = objectsMirrored[1]
+  state.objectsMirrored2 = objectsMirrored[2]
+  state.objectsMirrored3 = objectsMirrored[3]
+  state.objectsMirrored4 = objectsMirrored[4]
+
 
   return JSON.encode_pretty(state)
 end
@@ -25,7 +30,11 @@ function onLoad(saveState)
 
         Active = data.Active
         markerGUID = data.markerGUID
-        matGUID = data.matGUID
+        matGUID = data.matGUID 
+        objectsMirrored[1] = data.objectsMirrored1
+        objectsMirrored[2] = data.objectsMirrored2
+        objectsMirrored[3] = data.objectsMirrored3 
+        objectsMirrored[4] = data.objectsMirrored4
 
         local ScrZoneProtect = getObjectFromGUID(Scr_Zone_prot)
         local isZoneProtected = ScrZoneProtect.call('checkProtected', Mirrored_Location_Scripting_Zone)
