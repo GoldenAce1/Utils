@@ -32,10 +32,6 @@ function onLoad(saveState)
         self.createButton(SetupButton_param)
     else
         self.createButton(GetFirstPlayerMarkerButton_param)
-
-     --   self.createButton(GetArkhamEncounterButton_param)
---[[         self.createButton(GetOtherWorldEncounterButton_param)
-        self.createButton(GetToPlayerMarkerBoardButton_param) --]]
         self.createButton(DevourRetireButton_param)
 
     end
@@ -728,18 +724,10 @@ function SetupRandomSpecialItems(RandomSpecialItems)
     end
     if ItemName == 'Gate' then
 
-        LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
-
         local BoardGateBagId = ''
 
         for var=1,numberItems,1 do
 
---[[             if LurkerGateSet == true then
-                LurkerVariables = getObjectFromGUID('edd1ef')
-                BoardGateBagId = LurkerVariables.call('getLurkerGateMarkerBagId')
-            else
-                BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
-            end --]]
             BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
             local BoardGateBag = getObjectFromGUID(BoardGateBagId)
 

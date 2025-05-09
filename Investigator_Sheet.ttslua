@@ -506,6 +506,7 @@ function SetInvestigatorMarker()
     if Marker ~= nil then
         if StartLocation == 'Player\'s Choice' then
             broadcastToAll("Choose ".. Marker.getName() .. "'s starting place.")
+            Marker.setPosition(self.getPosition())
         else
             if Marker.getName() == 'Kate Winthrop' then
                 broadcastToAll("Remember to remove 1 Clue from " ..StartLocation ..".")

@@ -95,6 +95,7 @@ function onUpdate ()
          --       (pos, rot, sca, sou, sna, img, sta, lock)
          --       buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
                  self.UI.setAttribute("LocationButtonShow", "image", playerLocationImageURL)
+                 self.UI.setAttribute("LocationButtonShow", "rotation", "0 0 0")
                 
                 -- The Otherworld tokens are sideways...
                 if playerEncounterType == 'Otherworld' then

@@ -1,5 +1,4 @@
 local InvestigatorSetupId = '581acb'
-local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local PerformInvestigatorSetupId = '5f012d'
 local GlobalVariablesId = '7fc89f'
 local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
@@ -725,17 +724,10 @@ function SetupRandomSpecialItems(RandomSpecialItems)
     end
     if ItemName == 'Gate' then
 
-        LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
-
         local BoardGateBagId = ''
 
         for var=1,numberItems,1 do
 
---[[             if LurkerGateSet == true then
-                BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
-            else
-                BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
-            end --]]
             BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
             local BoardGateBag = getObjectFromGUID(BoardGateBagId)
 

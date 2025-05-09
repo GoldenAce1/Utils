@@ -2,9 +2,6 @@ local InvestigatorSetupId = '581acb'
 local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local PerformInvestigatorSetupId = '5f012d'
 local GlobalVariablesId = '7fc89f'
-local InnsmouthVariablesId = '5c39a4'
-local DunwichVariablesId = '5c39a4'
-local KingsportVariablesId = '5932f9'
 local PersonalStoriesDeckId = '9d84cd'
 
 Setup = false
@@ -723,20 +720,14 @@ function SetupRandomSpecialItems(RandomSpecialItems)
             })
         end
     end
-    if ItemName == 'Gate' then
 
-        LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
+    if ItemName == 'Gate' then
 
         local BoardGateBagId = ''
 
         for var=1,numberItems,1 do
 
-            if LurkerGateSet == true then
-                LurkerVariables = getObjectFromGUID('edd1ef')
-                BoardGateBagId = LurkerVariables.call('getLurkerGateMarkerBagId')
-            else
-                BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
-            end
+            BoardGateBagId = GlobalVariables.call('getBoardGateBagId')
             local BoardGateBag = getObjectFromGUID(BoardGateBagId)
 
             Gate = BoardGateBag.takeObject({
