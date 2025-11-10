@@ -1,0 +1,202 @@
+<Defaults>
+    <Panel class="SetupWindow" height="896" width="1020" rectAlignment="Center"
+        returnToOriginalPositionWhenReleased="false" color="#69696940" outline="#404040" />
+    <Panel class="TopBarSetup" height="30" width="1020" rectAlignment="UpperCenter" color="Black"
+        outline="#00008B" />
+    <Text class="SetupTitle" text="Setup" fontSize="18" height="20" fontStyle="Bold"
+        rectAlignment="UpperCenter" color="#FFFFFF" />
+    <Button class="topButtonsSetup" height="20" width="20" rectAlignment="UpperRight"
+        color="#eeeeee" />
+    <Row class="textRow" preferredHeight="30" rectAlignment="Center"
+        cellBackgroundColor="rgba(0, 0, 0, 0)" />
+    <Text class="SetupMessage" text="Click on the images to setup those Expansions" fontSize="18"
+        height="20" fontStyle="Bold"
+        rectAlignment="UpperCenter" color="#FFFFFF" alignment="Center" />
+    <TableLayout class="TableLayoutOptions" cellSpacing="1" offsetXY="0 -15"
+        cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.62)"
+        height="866" />
+    <TableLayout class="TableLayoutExpansion" cellSpacing="1"
+        cellBackgroundColor="rgba(69, 69, 69, 1)" columnWidths="340" autoCalculateHeight="false"
+        rectAlignment="UpperCenter" />
+    <Row class="ImageRow" preferredHeight="100" rectAlignment="MiddleCenter"
+        cellBackgroundColor="rgba(0, 0, 0, 0)" preserveAspect="true" />
+    <Panel class="SetupPanel" />
+    <ToggleButton class="iconButton" textAlignment="MiddleLeft" textColor="#000000" isOn="false"
+        selectedBackgroundColor="rgba(255, 255, 255, 1)"
+        deselectedBackgroundColor="rgba(255, 255, 255, 0.5)" />
+    <Row class="ButtonRow" preferredHeight="36" rectAlignment="Center"
+        cellBackgroundColor="rgba(0, 0, 0, 0)" />
+    <Button class="SetupButton" textColor="rgba(0, 0, 0, 1)" rectAlignment="MiddleCenter"
+        padding="2 2 2 2" width="160" height="32" onClick="19615d/setupButtonClicked" />
+</Defaults>
+
+<Panel class="SetupWindow" id="SetupWindow" active="false">
+    <Panel class="TopBarSetup" id="TopBarSetupWindow">
+        <Text id="SetupTitle" class="SetupTitle" text="Setup" />
+        <Button id="minimizeSetupButton" class="topButtonsSetup" textColor="#000000" text="_"
+            offsetXY="0 -5" onClick="minimizeSetup" />
+    </Panel>
+    <Panel class="SetupPanel" id="SetupPanel">
+        <TableLayout class="TableLayoutOptions" id="TableLayout1">
+            <Row class="textRow">
+                <Cell>
+                    <text class="SetupMessage"></text>
+                </Cell>
+            </Row>
+            <Row>
+                <Cell>
+                    <TableLayout class="TableLayoutExpansion" id="TableLayout1">
+                        <Row class="ImageRow">
+                            <Cell id="LurkerImageCell">
+                                <ToggleButton id="LurkerImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502714/DBBA5FF3A014FB3642AD90A7461D0158DD6E2B4B/"
+                                    onValueChanged="19615d/LurkerToggleClicked"
+                                    tooltip="Adds/Removes The Lurker at the Threshold Expansion (OVERRIDES Lurker Small Cards!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="LurkerSmallCardsImageCell">
+                                <ToggleButton id="LurkerSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502638/7A01D3DDFE87AF4B73509DBCC0762FF7AF6CC918/"
+                                    onValueChanged="19615d/LurkerToggleSmallCardsClicked"
+                                    tooltip="Adds/Removes The Lurker at the Threshold Small Cards only."></ToggleButton>
+                            </Cell>
+                            <Cell id="LurkerGatesImageCell">
+                                <ToggleButton id="LurkerGatesImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502600/C0DFF69D3734FE681ED555E8353BF960F9DEE8D1/"
+                                    onValueChanged="19615d/LurkerToggleVariantClicked"
+                                    tooltip="Adds/Removes The Lurker at the Threshold Gates Variant (Does NOT add Expansion)."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="PharaohImageCell">
+                                <ToggleButton id="PharaohImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502903/BB662BD7FA6E4A6E28317C671A4120516B2A74B9/"
+                                    onValueChanged="19615d/PharaohToggleClicked"
+                                    tooltip="Adds/Removes The Curse of the Dark Pharaoh Revised Expansion (OVERRIDES Pharaoh Small Cards!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="PharaohSmallCardsImageCell">
+                                <ToggleButton id="PharaohSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698503005/2F1F2FC0C72AD887E1B146BC4E27991C6DBFD0CD/"
+                                    onValueChanged="19615d/PharaohToggleSmallCardsClicked"
+                                    tooltip="Adds/Removes The Curse of the Dark Pharaoh Revised Small Cards only."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="GoatImageCell">
+                                <ToggleButton id="GoatImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501689/3D1C817D7C526E38786AA84672D96630394AC5F2/"
+                                    onValueChanged="19615d/GoatToggleClicked"
+                                    tooltip="Adds/Removes The Black Goat of the Woods Expansion (OVERRIDES Black Goat Small Cards!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="GoatSmallCardsImageCell">
+                                <ToggleButton id="GoatSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501520/15D1EDC7D587D01867C68B758DDD05D485023764/"
+                                    onValueChanged="19615d/GoatToggleSmallCardsClicked"
+                                    tooltip="Adds/Removes The Black Goat of the Woods Small Cards only."></ToggleButton>
+                            </Cell>
+                            <Cell id="GoatMonstersImageCell">
+                                <ToggleButton id="GoatMonsterImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501595/D724753C81E9E3B046A5ED386001814B6E19BEAF/"
+                                    onValueChanged="19615d/GoatToggleMonsterClicked"
+                                    tooltip="Adds/Removes The Black Goat of the Woods Monsters only."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="KiYImageCell">
+                                <ToggleButton id="KiYImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502337/1EEDEFDA31B594E13FD5DE3D88EEF84332FC78A0/"
+                                    onValueChanged="19615d/YellowToggleClicked"
+                                    tooltip="Adds/Removes The King in Yellow Expansion (OVERRIDES The King in Yellow Small Cards option!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="KiYOriginalActsImageCell">
+                                <ToggleButton id="KiYOriginalActsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502401/F948810E05BB74D6CEB53FE43B4A64C7E2F1EE85/"
+                                    onValueChanged="19615d/YellowActstoggleClicked"
+                                    tooltip="Adds/Removes The King in Yellow Expansion (OVERRIDES The King in Yellow Small Cards option and Miskatonic Acts!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="KiYSmallCardsImageCell">
+                                <ToggleButton id="KiYSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502481/90C7A0C06054EFF9BB1AD101D580E38711382574/"
+                                    onValueChanged="19615d/YellowButtonAddSmallCardsClicked"
+                                    tooltip="Adds/Removes The King in Yellow Small Cards only."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="InnsmouthImageCell">
+                                <ToggleButton id="InnsmouthImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502060/804F0A4A86550664F45CD79C0A0BC1874C283404/"
+                                    onValueChanged="19615d/InnsmouthToggleClicked"
+                                    tooltip="Adds/Removes Innsmouth Horror Expansion (OVERRIDES Innsmouth Horror Small Cards option!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="InnsmouthSmallCardsImageCell">
+                                <ToggleButton id="InnsmouthSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501921/084CC2C432F7C9CD9D8E9D60283204E1644C5504/"
+                                    onValueChanged="19615d/InnsmouthToggleSmallCardsClicked"
+                                    tooltip="Adds/Removes Innsmouth Horror Small Cards only."></ToggleButton>
+                            </Cell>
+                            <Cell id="InnsmouthMonstersImageCell">
+                                <ToggleButton id="InnsmouthMonsterImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501851/F2E3DA35985A7BDBA5B51EBFFB92CD77E3DD31BA/"
+                                    onValueChanged="19615d/InnsmouthToggleMonsterClicked"
+                                    tooltip="Adds/Removes Innsmouth Horror Monsters only."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="KingsportImageCell">
+                                <ToggleButton id="KingsportImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502294/E15329B19FCA47F02273626745825B5AF901D329/"
+                                    onValueChanged="19615d/KingsportToggleClicked"
+                                    tooltip="Adds/Removes Kingsport Horror Expansion (OVERRIDES Kingsport Horror Small Cards option!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="KingsportSmallCardsImageCell">
+                                <ToggleButton id="KingsportSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502246/740D32BE00E137D9C0BC4CBE50DE19711376C929/"
+                                    onValueChanged="19615d/KingsportToggleSmallCardsClicked"
+                                    tooltip="Adds/Removes Kingsport Horror Small Cards only."></ToggleButton>
+                            </Cell>
+                            <Cell id="KingsportMonstersImageCell">
+                                <ToggleButton id="KingsportMonsterImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502190/1C9F0A26CC6EC02FAD28276A8C5AC364332BE2E0/"
+                                    onValueChanged="19615d/KingsportToggleMonsterClicked"
+                                    tooltip="Adds/Removes Kingsport Horror Monsters only."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="DunwichImageCell">
+                                <ToggleButton id="DunwichImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501432/EC13423688B766EF8016663892B567555F13F566/"
+                                    onValueChanged="19615d/DunwichToggleClicked"
+                                    tooltip="Adds/Removes Dunwich Horror Expansion (OVERRIDES Dunwich Horror Small Cards option!)"></ToggleButton>
+                            </Cell>
+                            <Cell id="DunwichSmallCardsImageCell">
+                                <ToggleButton id="DunwichSmallCardsImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501355/71EFA73DAFD28B54434B2C67B965443903CDF07C/"
+                                    onValueChanged="19615d/DunwichToggleSmallCardsClicked"
+                                    tooltip="Adds/Removes Dunwich Horror Small Cards only."></ToggleButton>
+                            </Cell>
+                            <Cell id="DunwichMonstersImageCell">
+                                <ToggleButton id="DunwichMonsterImageToggle" class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698501241/4EDD0558F814BCEAB0184AA755CEA493186C9CB2/"
+                                    onValueChanged="19615d/DunwichToggleMonsterClicked"
+                                    tooltip="Adds/Removes Dunwich Horror Monsters only."></ToggleButton>
+                            </Cell>
+                        </Row>
+                        <Row class="ImageRow">
+                            <Cell id="MiskatonicImageCell">
+                                <ToggleButton class="iconButton"
+                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502795/0F725B94EBA8D4A948578DD03CF91BD0EB13046D/"
+                                    onValueChanged="19615d/MiskatonicToggleClicked"
+                                    tooltip="Adds/Removes Miskatonic Horror Double expansion Locations, Mythos and Gate cards."></ToggleButton>
+                            </Cell>
+                        </Row>
+                    </TableLayout>
+                </Cell>
+            </Row>
+            <Row class="ButtonRow">
+                <Cell>
+                    <Button class="SetupButton">Setup</Button>
+                </Cell>
+            </Row>
+        </TableLayout>
+    </Panel>
+
+</Panel>
