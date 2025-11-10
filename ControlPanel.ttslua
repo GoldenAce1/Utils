@@ -209,9 +209,7 @@ end
 function GetSpellsItemCardFromTable()
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local SpellsItemDeckId = GlobalVariables.call('getBoardSpellsdeckId')
-    print(SpellsItemDeckId)
     local SpellsItemDeck = getObjectFromGUID(SpellsItemDeckId)
-    print(SpellsItemDeck)
 
     local playerMat = getObjectFromGUID(playerMatId)
     local SpellsItemPosition = playerMat.call("getFixedSpellPosition")

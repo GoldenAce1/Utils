@@ -29,21 +29,21 @@ function onSave()
 end
 
 function onLoad(saveState)
-   -- DeclareButtonsLoadStuff()
+    -- DeclareButtonsLoadStuff()
     Setup = false
     if saveState ~= "" then
         local data = JSON.decode(saveState)
         
         Setup = data.Setup
         currentGuid = data.currentGuid
-      --  currentTile = data.currentTile
+        --  currentTile = data.currentTile
         buttonGUID = data.buttonGUID
-
+        
         -- When we load we get the current Tile. but that doesn't mean that the
         -- player is going to change the position. So we load the attributes
         boardVariables = getObjectFromGUID(boardVariablesId)
         local locationVariables = boardVariables.call('getLocationDetails', {currentTile})
-                
+        
         playerArkhamEncounter = locationVariables[1]
         playerOtherworldEncounterTypes = locationVariables[2]
         playerLocationImageURL = locationVariables[3]
@@ -51,7 +51,7 @@ function onLoad(saveState)
     end
     
     playerMat = getObjectFromGUID(playermatId)
-
+    
     Setup = playerMat.call('getSetup')
     
 end
@@ -60,9 +60,9 @@ end
 function onUpdate ()
     numberFrames = numberFrames + 1
     if  numberFrames > 90 then
-
+        
         numberFrames = 0
-
+        
         playerMat = getObjectFromGUID(playermatId)
         
         Setup = playerMat.call('getSetup')
@@ -73,7 +73,7 @@ function onUpdate ()
             self.UI.setAttribute("ToPlayerMarkerButtonShow", "active", true)
             self.UI.setAttribute("GetMonsterButtonShow", "active", true)
             self.UI.setAttribute("GetNewEncounterButtonShow", "active", true) 
-
+            
             Sheet = getObjectFromGUID(currentGuid)
             playerFigurineId = Sheet.call('getInvestigatorMarker')
             playerFigurine = getObjectFromGUID(playerFigurineId)
@@ -81,7 +81,7 @@ function onUpdate ()
             
             if(recoveredTile ~= currentTile) then
                 currentTile = recoveredTile
-
+                
                 
                 boardVariables = getObjectFromGUID(boardVariablesId)
                 local locationVariables = boardVariables.call('getLocationDetails', {recoveredTile})
@@ -92,10 +92,10 @@ function onUpdate ()
                 playerLocationImageURL = locationVariables[3]
                 playerEncounterType = locationVariables[4]
                 
-         --       (pos, rot, sca, sou, sna, img, sta, lock)
-         --       buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
-                 self.UI.setAttribute("LocationButtonShow", "image", playerLocationImageURL)
-                 self.UI.setAttribute("LocationButtonShow", "rotation", "0 0 0")
+                --       (pos, rot, sca, sou, sna, img, sta, lock)
+                --       buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
+                self.UI.setAttribute("LocationButtonShow", "image", playerLocationImageURL)
+                self.UI.setAttribute("LocationButtonShow", "rotation", "0 0 0")
                 
                 -- The Otherworld tokens are sideways...
                 if playerEncounterType == 'Otherworld' then
@@ -148,7 +148,7 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
         if PharaohSet == true then
             local Pharaoh_Ancient_Whispers_Token_Id = GlobalVariables.call('getPharaohAncientWhispersTokenId')
             local PharaohAncientWhispers = getObjectFromGUID(Pharaoh_Ancient_Whispers_Token_Id)
-              
+            
             if PharaohAncientWhispers ~= nil then
                 local currentPharaohAncientWhispersTile = PharaohAncientWhispers.call('getCurrentTile')
                 if recoveredTile == currentPharaohAncientWhispersTile then
@@ -176,7 +176,7 @@ function getArkhamEncounter(obj, clicker_color, singleOverride)
         deckId = GlobalVariables.call('Switch_All_Locations', recoveredTile)
         
         GoatSet = GlobalVariables.call('isGoatSet')
-
+        
         -- Cult Member override for the Woods, unvisited Isle and Black Cave
         if GoatSet == true and (recoveredTile == 'Black Cave' or recoveredTile == 'Unvisited Isle' or recoveredTile == 'Woods') then
             Playermat = getObjectFromGUID(playermatId)
@@ -227,10 +227,28 @@ function getOtherWorldEncounter(obj, clicker_color, singleOverride)
             if playerFigurineName == 'Gloria Goldberg' and singleOverride == false then
                 broadcastToColor(playerFigurineName .." receives 2 gate cards. Searching... please wait.", clicker_color)
             else
-                broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
+                if playerFigurineName == 'Jim Culver' and singleOverride == false then
+                    broadcastToColor(playerFigurineName .." also receives Green gate cards. Searching... please wait.", clicker_color)
+                    
+                    --Verify if the playerOtherworldEncounterTypes has Green, if so, don't add it twice
+                    local foundColor = false
+                    local tableColor = ''
+                    for _, tableColor in pairs(playerOtherworldEncounterTypes) do
+                        
+                        if tableColor == "Green" then
+                            foundColor = true
+                            break
+                        end
+                    end
+                    if foundColor == false then
+                        table.insert(playerOtherworldEncounterTypes, "Green")
+                    end 
+                else
+                    broadcastToColor(playerFigurineName .." receives 1 gate card. Searching... please wait.", clicker_color)
+                end
+                --GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
+                GetCardFromTable(playerOtherworldEncounterTypes, playerFigurineName, clicker_color, singleOverride)
             end
-            --GetCardFromTable(EncounterTable, playerFigurineName, clicker_color)
-            GetCardFromTable(playerOtherworldEncounterTypes, playerFigurineName, clicker_color, singleOverride)
         end
         
     else
@@ -454,7 +472,7 @@ end
 function delayInvestigator()
     local playerFigurine = getObjectFromGUID(playerFigurineId)
     local delayed = playerFigurine.call('delayUndelay')
-
+    
     if delayed == true then
         playerFigurine.setRotation({270, 90, 0})
     else
@@ -478,7 +496,7 @@ function ToFigurine(player, value, id)
 end
 
 function GetMonster()
-
+    
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local TokenPosition = self.getPosition()
     local Board_Monster_Bag_Id = GlobalVariables.call('getBoardMonsterBagId')

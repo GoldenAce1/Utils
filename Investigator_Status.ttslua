@@ -1,3 +1,6 @@
+--OBSOLETE: This file is no longer used. The functionality has been moved to InvestigatorStatusNew.ttslua
+
+
 local GlobalVariablesId = '7fc89f'
 local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 local SetupVariablesId = 'f9d0b7'
