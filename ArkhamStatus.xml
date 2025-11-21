@@ -30,7 +30,7 @@
 </Defaults>
 
 <TableLayout height="100" width="400" rectAlignment="UpperLeft" offsetXY="60 0"
-    padding="5 3 5 5" spacing="5" color="clear" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
+    padding="5 3 5 5" spacing="5" color="clear" cellBackgroundColor="rgba(69, 69, 69, 0.6)">
     <Row height="30">
     <Cell>
         <Button id="ArkhamStatusShow" class="global" onClick="maximize"

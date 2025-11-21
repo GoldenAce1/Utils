@@ -1,29 +1,29 @@
 <Defaults>
-    <Panel class="InnsmouthWindow" height="512" width="425" rectAlignment="MiddleRight"
-        returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696940"
+    <Panel class="InnsmouthWindow" height="100" width="425" rectAlignment="MiddleRight"
+        returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696980"
         outline="#404040" />
     <Panel class="TopBar" height="30" width="425" rectAlignment="UpperCenter" color="Black"
         outline="#00008B" />
     <Button class="topButtons" height="20" width="20" rectAlignment="UpperRight" color="#eeeeee" />
-    <Text class="WindowTitle" text="Innsmouth Status" fontSize="18" height="20" fontStyle="Bold"
+    <Text class="WindowTitleInnsmouth" text="Innsmouth Status" fontSize="18" height="20"
+        fontStyle="Bold"
         rectAlignment="UpperCenter" color="#FFFFFF" />
     <Text class="Counter" text="0" active="true" fontSize="14" fontStyle="Bold"
         alignment="MiddleCenter" color="#346520" />
     <Text class="InnsCurrStat" text="Normal" active="true" fontSize="14" fontStyle="Bold"
         alignment="Center" color="#346520" />
-    <Button class="global" color="rgba(255, 255, 255, 0.95)" textColor="rgba(0, 0, 0, 0.95)"
-            fontSize="16" />
+
 </Defaults>
 
 <Panel class="InnsmouthWindow" id="InnsmouthWindow" active="false">
     <Panel class="TopBar" id="TopBar" />
-    <Text id="WindowTitle" class="WindowTitle" />
+    <Text id="WindowTitleInnsmouth" class="WindowTitleInnsmouth" />
     <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5"
         onClick="minimizeInnsmouth" />
 
-    <TableLayout width="425" height="482" rectAlignment="LowerLeft"
-        cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
-        <Row width="425" height="482">
+    <TableLayout width="425" height="70" rectAlignment="LowerLeft"
+        cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.6)">
+        <Row width="425" height="70">
             <Cell>
                     <TableLayout cellSpacing="5"
                         cellBackgroundImage="Sprites/Outline_Sharp"
