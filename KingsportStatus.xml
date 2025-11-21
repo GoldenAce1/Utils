@@ -1,0 +1,84 @@
+<Defaults>
+    <Panel class="KingsportWindow" height="100" width="425" rectAlignment="MiddleRight"
+        returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696980"
+        outline="#404040" />
+    <Panel class="TopBar" height="30" width="425" rectAlignment="UpperCenter" color="Black"
+        outline="#00008B" />
+    <Button class="topButtons" height="20" width="20" rectAlignment="UpperRight" color="#eeeeee" />
+    <Text class="WindowTitleKingsport" text="Kingsport Status" fontSize="18" height="20"
+        fontStyle="Bold"
+        rectAlignment="UpperCenter" color="#FFFFFF" />
+    <Text class="Counter" text="0" active="true" fontSize="14" fontStyle="Bold"
+        alignment="MiddleCenter" color="#346520" />
+    <Text class="InnsCurrStat" text="Normal" active="true" fontSize="14" fontStyle="Bold"
+        alignment="Center" color="#346520" />
+
+</Defaults>
+
+<Panel class="KingsportWindow" id="KingsportWindow" active="false">
+<Panel class="TopBar" id="TopBar" />
+<Text id="WindowTitleKingsport" class="WindowTitleKingsport" />
+<Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5"
+    onClick="minimizeKingsport" />
+
+<TableLayout width="425" height="70" rectAlignment="LowerLeft"
+    cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.8)">
+    <Row width="425" height="70">
+    <Cell>
+<!-- Kingsport Rifts -->
+<Row preferredHeight="20" id="KingsportRifts" visibility="Black">
+    <Cell dontUseTableCellBackground="1">
+        <Text alignment="MiddleCenter">
+            <b>Rifts</b>
+        </Text>
+    </Cell>
+</Row>
+<Row preferredHeight="70" id="KingsportRiftStatus" visibility="Black">
+    <Cell>
+        <TableLayout cellSpacing="1"
+            cellBackgroundImage="Sprites/Outline_Sharp"
+            cellBackgroundColor="rgba(69, 69, 69, 0.4)"
+            columnWidths="auto auto">
+            <Row preferredHeight="20">
+                <Cell>
+                    <Text id="Rift1">
+                        <b>Rift 1</b>
+                    </Text>
+                </Cell>
+                <Cell>
+                    <Text class="Counter" id="RiftNr1">
+                        0
+                    </Text>
+                </Cell>
+            </Row>
+            <Row preferredHeight="20">
+                <Cell>
+                    <Text id="Rift2">
+                        <b>Rift 2</b>
+                    </Text>
+                </Cell>
+                <Cell>
+                    <Text class="Counter" id="RiftNr2">
+                        0
+                    </Text>
+                </Cell>
+            </Row>
+            <Row preferredHeight="20">
+                <Cell>
+                    <Text id="Rift3">
+                        <b>Rift 3</b>
+                    </Text>
+                </Cell>
+                <Cell>
+                    <Text class="Counter" id="RiftNr3">
+                        0
+                    </Text>
+                </Cell>
+            </Row>
+        </TableLayout>
+    </Cell>
+</Row>
+    </Cell>
+</Row> 
+</TableLayout>
+</Panel>
