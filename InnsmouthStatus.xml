@@ -22,7 +22,7 @@
         onClick="minimizeInnsmouth" />
 
     <TableLayout width="425" height="70" rectAlignment="LowerLeft"
-        cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.6)">
+        cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.8)">
         <Row width="425" height="70">
             <Cell>
                     <TableLayout cellSpacing="5"
