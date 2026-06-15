@@ -268,7 +268,7 @@
                             </Cell>
                         </Row>
 
-                        <!-- Doom Tokens -->
+<!--                         Doom Tokens
                         <Row preferredHeight="38" rectAlignment="MiddleCenter">
                             <Cell rectAlignment="MiddleCenter">
                                 <TableLayout cellSpacing="1"
@@ -289,6 +289,7 @@
                                 </TableLayout>
                             </Cell>
                         </Row>
+                    -->
                         <!-- Elder Signs -->
                         <Row preferredHeight="38" rectAlignment="MiddleCenter">
                             <Cell rectAlignment="MiddleCenter">
@@ -416,7 +417,7 @@
                                 </TableLayout>
                             </Cell>
                         </Row>
-                        <!-- Dunwich Horror Tokens -->
+                        <!-- Dunwich Horror Tokens 
                         <Row preferredHeight="20" id="DunwichHorrorTokens" visibility="Black">
                             <Cell>
                                 <TableLayout cellSpacing="1"
@@ -438,8 +439,8 @@
                                     </Row>
                                 </TableLayout>
                             </Cell>
-                        </Row>
-                        <!-- Kingsport Rifts -->
+                        </Row>-->
+                        <!-- Kingsport Rifts 
                         <Row preferredHeight="20" id="KingsportRifts" visibility="Black">
                             <Cell dontUseTableCellBackground="1">
                                 <Text alignment="MiddleCenter">
@@ -491,7 +492,7 @@
                                     </Row>
                                 </TableLayout>
                             </Cell>
-                        </Row>
+                        </Row>-->
                     </TableLayout>
                 </VerticalScrollView>
             </Cell>
