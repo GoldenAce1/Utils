@@ -1,6 +1,6 @@
 <Defaults>
     <Panel class="Window" height="512" width="425" rectAlignment="LowerRight"
-        returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696940"
+        returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696980"
         outline="#404040" />
     <Panel class="TopBar" height="30" width="425" rectAlignment="UpperCenter" color="Black"
         outline="#00008B" />
@@ -10,9 +10,9 @@
     <Text class="WindowText" text="Perform Setup to Refresh" fontSize="16" fontStyle="Bold"
         rectAlignment="UpperLeft" color="#FFFFFF" resizeTextForBestFit="true" />
     <Text class="OtherWorld" text="O" active="true" fontSize="14" fontStyle="Normal"
-        alignment="MiddleRight" color="#69696940" />
+        alignment="MiddleRight" color="#69696980" />
     <Text class="Place" text="None" active="true" fontSize="14" alignment="MiddleLeft"
-        color="#69696940" />
+        color="#69696980" />
     <Text class="Mythos" text="Mythos" active="true" fontSize="14" alignment="MiddleCenter"
         color="Black" />
     <Text class="Investigator" text="None" active="true" fontSize="14" alignment="MiddleCenter"
@@ -21,7 +21,7 @@
         alignment="MiddleCenter" color="#346520" />
     <Text class="AWPlace" text="None" active="true" fontSize="14" fontStyle="Bold"
         alignment="Center"
-        color="#69696940" />
+        color="#69696980" />
     <Text class="InnsCurrStat" text="Normal" active="true" fontSize="14" fontStyle="Bold"
         alignment="Center" color="#346520" />
     <Button class="global" color="rgba(255, 255, 255, 0.95)" textColor="rgba(0, 0, 0, 0.95)"

@@ -49,9 +49,10 @@
                         <Row class="ImageRow">
                             <Cell id="LurkerImageCell">
                                 <ToggleButton id="LurkerImageToggle" class="iconButton"
-                                    image="https://steamusercontent-a.akamaihd.net/ugc/43448510698502714/DBBA5FF3A014FB3642AD90A7461D0158DD6E2B4B/"
                                     onValueChanged="19615d/LurkerToggleClicked"
-                                    tooltip="Adds/Removes The Lurker at the Threshold Expansion (OVERRIDES Lurker Small Cards!)"></ToggleButton>
+                                    tooltip="Adds/Removes The Lurker at the Threshold Expansion (OVERRIDES Lurker Small Cards!)">
+                                    <Image image="LurkerLogo" preserveAspect="true" />
+                                </ToggleButton>
                             </Cell>
                             <Cell id="LurkerSmallCardsImageCell">
                                 <ToggleButton id="LurkerSmallCardsImageToggle" class="iconButton"
