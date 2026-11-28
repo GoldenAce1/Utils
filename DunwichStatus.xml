@@ -21,8 +21,12 @@
     <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5"
         onClick="minimizeDunwich" />
 
-    <TableLayout width="425" height="70" rectAlignment="LowerLeft"
-        cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.8)">
+    <TableLayout width="425"
+        cellSpacing="1"
+        cellBackgroundImage="Sprites/Outline_Sharp"
+        cellBackgroundColor="rgba(69, 69, 69, 0.4)"
+        columnWidths="auto auto"
+        autoCalculateHeight="true">
         <!-- Dunwich Horror Tokens -->
         <Row preferredHeight="20" id="DunwichHorrorTokens" visibility="Black">
             <Cell>
