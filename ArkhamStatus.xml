@@ -32,13 +32,13 @@
 <TableLayout height="100" width="400" rectAlignment="UpperLeft" offsetXY="60 0"
     padding="5 3 5 5" spacing="5" color="clear" cellBackgroundColor="rgba(69, 69, 69, 0.6)">
     <Row height="30">
-    <Cell>
+        <Cell dontUseTableCellBackground="1">
         <Button id="ArkhamStatusShow" class="global" onClick="maximize"
             text="Arkham Status &#x25BC;"
             active="false">
         </Button>
     </Cell>
-    <Cell>
+    <Cell dontUseTableCellBackground="1">
 
         <Button id="SetupShow"
             class="global"
@@ -48,30 +48,30 @@
     </Cell>
     </Row>
     <Row height="30">
-        <Cell>
+        <Cell dontUseTableCellBackground="1">
             <Button id="InnsmouthStatusShow" class="global" onClick="maximizeInnsmouth"
                 text="Innsmouth Status &#x25BC;"
-                active="true">
+                active="false">
             </Button>
         </Cell>
-        <Cell>
+        <Cell dontUseTableCellBackground="1">
             <Button id="DunwichStatusShow" class="global" onClick="maximizeDunwich"
                 text="Dunwich Status &#x25BC;"
-                active="true">
+                active="false">
             </Button>
         </Cell>
     </Row>
     <Row height="30">
-        <Cell>
+        <Cell dontUseTableCellBackground="1">
             <Button id="KingsportStatusShow" class="global" onClick="maximizeKingsport"
                 text="Kingsport Status &#x25BC;"
-                active="true">
+                active="false">
             </Button>
         </Cell>
-        <Cell>
+        <Cell dontUseTableCellBackground="1">
             <Button id="GOOStatsShow" class="global" onClick="maximizeGOOStats"
                 text="Great Old One Stats &#x25BC;"
-                active="true">
+                active="false">
             </Button>
         </Cell>
     </Row>
