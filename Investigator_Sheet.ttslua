@@ -11,7 +11,7 @@ traitTracker['Sanity'] = 0
 traitTracker['Stamina'] = 0
 traitTracker['speedV'] = 1
 traitTracker['fightV'] = 1
-traitTracker['loreV'] = 1
+traitTracker['loreV'] = 1 
 
 owner = 'white'
 SanityIndex = 1
@@ -32,12 +32,18 @@ function onSave()
 
   if speed ~= nil then
     stats.speedTracker = speed.getGUID()
+  else
+    stats.speedTracker = 1
   end
   if fight ~= nil then
     stats.fightTracker = fight.getGUID()
+    else
+    stats.fightTracker = 1
   end
   if lore ~= nil then
     stats.loreTracker = lore.getGUID()
+    else
+    stats.loreTracker = 1
   end
 
 
