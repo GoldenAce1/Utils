@@ -10,15 +10,15 @@
     <Row class="textRow" preferredHeight="30" rectAlignment="Center"
         cellBackgroundColor="rgba(0, 0, 0, 0)" />
     <Text class="SetupMessage" text="Click on the images to setup those Expansions" fontSize="18"
-        height="20" fontStyle="Bold"
-        rectAlignment="UpperCenter" color="#FFFFFF" alignment="Center" />
+        height="20" fontStyle="Bold Italic" rectAlignment="UpperCenter" color="#000000"
+        alignment="Center" />
     <TableLayout class="TableLayoutOptions" cellSpacing="1" offsetXY="0 -15"
         cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.62)"
         height="866" />
     <TableLayout class="TableLayoutExpansion" cellSpacing="1"
-        cellBackgroundColor="rgba(69, 69, 69, 1)" columnWidths="340" autoCalculateHeight="false"
+        cellBackgroundColor="rgba(69, 69, 69, 1)" columnWidths="340 340 340" autoCalculateHeight="true"
         rectAlignment="UpperCenter" />
-    <Row class="ImageRow" preferredHeight="100" rectAlignment="MiddleCenter"
+    <Row class="ImageRow" preferredHeight="98"
         cellBackgroundColor="rgba(0, 0, 0, 0)" />
     <Panel class="SetupPanel" />
     <ToggleButton class="iconButton" textAlignment="MiddleLeft" textColor="#000000" isOn="false"
@@ -43,7 +43,7 @@
                     <Text class="SetupMessage"></Text>
                 </Cell>
             </Row>
-            <Row>
+            <Row preferredHeight="791">
                 <Cell>
                     <TableLayout class="TableLayoutExpansion" id="TableLayoutExpansionInner">
                         <Row class="ImageRow">
@@ -51,27 +51,21 @@
                                 <ToggleButton id="LurkerImageToggle" class="iconButton"
                                     onValueChanged="19615d/LurkerToggleClicked"
                                     tooltip="Adds/Removes The Lurker at the Threshold Expansion (OVERRIDES Lurker Small Cards!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518316184/480D9D2A581C402991ACA46E0D6F5D4C7929768E/"
-                                     />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518316184/480D9D2A581C402991ACA46E0D6F5D4C7929768E/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="LurkerSmallCardsImageCell">
                                 <ToggleButton id="LurkerSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/LurkerToggleSmallCardsClicked"
                                     tooltip="Adds/Removes The Lurker at the Threshold Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518316439/3422CB03E0881310F0ED90B1BBDCB0A8C517F831/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518316439/3422CB03E0881310F0ED90B1BBDCB0A8C517F831/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="LurkerGatesImageCell">
                                 <ToggleButton id="LurkerGatesImageToggle" class="iconButton"
                                     onValueChanged="19615d/LurkerToggleVariantClicked"
                                     tooltip="Adds/Removes The Lurker at the Threshold Gates Variant (Does NOT add Expansion).">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518316329/F336A5A284AD313AAAD953B749FB2FE641B078CA/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518316329/F336A5A284AD313AAAD953B749FB2FE641B078CA/" />
                                 </ToggleButton>
                             </Cell>
                         </Row>
@@ -80,47 +74,38 @@
                                 <ToggleButton id="PharaohImageToggle" class="iconButton"
                                     onValueChanged="19615d/PharaohToggleClicked"
                                     tooltip="Adds/Removes The Curse of the Dark Pharaoh Revised Expansion (OVERRIDES Pharaoh Small Cards!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516586920/7D64016893B90C4899D88AFEE512813C08A37E7F/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516586920/7D64016893B90C4899D88AFEE512813C08A37E7F/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="PharaohSmallCardsImageCell">
                                 <ToggleButton id="PharaohSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/PharaohToggleSmallCardsClicked"
                                     tooltip="Adds/Removes The Curse of the Dark Pharaoh Revised Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587050/418C15D48D87539725F3DAF52315B9731F5103CD/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587050/418C15D48D87539725F3DAF52315B9731F5103CD/" />
                                 </ToggleButton>
                             </Cell>
+                            <Cell />
                         </Row>
                         <Row class="ImageRow">
                             <Cell id="GoatImageCell">
                                 <ToggleButton id="GoatImageToggle" class="iconButton"
                                     onValueChanged="19615d/GoatToggleClicked"
                                     tooltip="Adds/Removes The Black Goat of the Woods Expansion (OVERRIDES Black Goat Small Cards!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585673/E6C9A753F65E3175D5D31D43256358307C5011D1/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585673/E6C9A753F65E3175D5D31D43256358307C5011D1/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="GoatSmallCardsImageCell">
                                 <ToggleButton id="GoatSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/GoatToggleSmallCardsClicked"
                                     tooltip="Adds/Removes The Black Goat of the Woods Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585831/D28E57BFE7E3D06ECFB6C8D7FEDEFA5AEE0EC8CF/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585831/D28E57BFE7E3D06ECFB6C8D7FEDEFA5AEE0EC8CF/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="GoatMonstersImageCell">
                                 <ToggleButton id="GoatMonsterImageToggle" class="iconButton"
                                     onValueChanged="19615d/GoatToggleMonsterClicked"
                                     tooltip="Adds/Removes The Black Goat of the Woods Monsters only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441590/1D112944A085013854A6EB10B04C0D52234A4A25/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441590/1D112944A085013854A6EB10B04C0D52234A4A25/" />
                                 </ToggleButton>
                             </Cell>
                         </Row>
@@ -129,27 +114,21 @@
                                 <ToggleButton id="KiYImageToggle" class="iconButton"
                                     onValueChanged="19615d/YellowToggleClicked"
                                     tooltip="Adds/Removes The King in Yellow Expansion (OVERRIDES The King in Yellow Small Cards option!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587259/D152438F74EDFAC9B9C6F2D1C3B9176BA52FA07D/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587259/D152438F74EDFAC9B9C6F2D1C3B9176BA52FA07D/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="KiYOriginalActsImageCell">
                                 <ToggleButton id="KiYOriginalActsImageToggle" class="iconButton"
                                     onValueChanged="19615d/YellowActstoggleClicked"
                                     tooltip="Adds/Removes The King in Yellow Expansion (OVERRIDES The King in Yellow Small Cards option and Miskatonic Acts!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587345/C5215FCD18E200C0AA7F24782A6ABA1F8CFBA2B1/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587345/C5215FCD18E200C0AA7F24782A6ABA1F8CFBA2B1/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="KiYSmallCardsImageCell">
                                 <ToggleButton id="KiYSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/YellowButtonAddSmallCardsClicked"
                                     tooltip="Adds/Removes The King in Yellow Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587561/EAD8AF719805FB2714CB67FEF37417245910F532/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516587561/EAD8AF719805FB2714CB67FEF37417245910F532/" />
                                 </ToggleButton>
                             </Cell>
                         </Row>
@@ -158,27 +137,21 @@
                                 <ToggleButton id="InnsmouthImageToggle" class="iconButton"
                                     onValueChanged="19615d/InnsmouthToggleClicked"
                                     tooltip="Adds/Removes Innsmouth Horror Expansion (OVERRIDES Innsmouth Horror Small Cards option!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518545440/C69F43870DFFEE59C85E791EB95F74B818A5A954/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518545440/C69F43870DFFEE59C85E791EB95F74B818A5A954/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="InnsmouthSmallCardsImageCell">
                                 <ToggleButton id="InnsmouthSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/InnsmouthToggleSmallCardsClicked"
                                     tooltip="Adds/Removes Innsmouth Horror Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518545533/53B3ECCFDB1B86917CC9ADA50574F8EB47F3F13D/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518545533/53B3ECCFDB1B86917CC9ADA50574F8EB47F3F13D/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="InnsmouthMonstersImageCell">
                                 <ToggleButton id="InnsmouthMonsterImageToggle" class="iconButton"
                                     onValueChanged="19615d/InnsmouthToggleMonsterClicked"
                                     tooltip="Adds/Removes Innsmouth Horror Monsters only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441689/D3C58C6647B08CDB26BDED1131B5FCD19A983779/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441689/D3C58C6647B08CDB26BDED1131B5FCD19A983779/" />
                                 </ToggleButton>
                             </Cell>
                         </Row>
@@ -187,27 +160,21 @@
                                 <ToggleButton id="KingsportImageToggle" class="iconButton"
                                     onValueChanged="19615d/KingsportToggleClicked"
                                     tooltip="Adds/Removes Kingsport Horror Expansion (OVERRIDES Kingsport Horror Small Cards option!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518562009/D3948C65054E27DBCDE25B617D4597FA79D1A248/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518562009/D3948C65054E27DBCDE25B617D4597FA79D1A248/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="KingsportSmallCardsImageCell">
                                 <ToggleButton id="KingsportSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/KingsportToggleSmallCardsClicked"
                                     tooltip="Adds/Removes Kingsport Horror Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870518561153/8FAAB8EC3CC4596D50D94DB0BABF8D3010BE56CA/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870518561153/8FAAB8EC3CC4596D50D94DB0BABF8D3010BE56CA/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="KingsportMonstersImageCell">
                                 <ToggleButton id="KingsportMonsterImageToggle" class="iconButton"
                                     onValueChanged="19615d/KingsportToggleMonsterClicked"
                                     tooltip="Adds/Removes Kingsport Horror Monsters only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441774/48C92B0BDEBEAA6DE29AB6F1DBBD2D30C0E6D882/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441774/48C92B0BDEBEAA6DE29AB6F1DBBD2D30C0E6D882/" />
                                 </ToggleButton>
                             </Cell>
                         </Row>
@@ -216,27 +183,21 @@
                                 <ToggleButton id="DunwichImageToggle" class="iconButton"
                                     onValueChanged="19615d/DunwichToggleClicked"
                                     tooltip="Adds/Removes Dunwich Horror Expansion (OVERRIDES Dunwich Horror Small Cards option!)">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585325/6E3C1AFCBC7DCEEC5166C5C2A723BEB217D00E06/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585325/6E3C1AFCBC7DCEEC5166C5C2A723BEB217D00E06/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="DunwichSmallCardsImageCell">
                                 <ToggleButton id="DunwichSmallCardsImageToggle" class="iconButton"
                                     onValueChanged="19615d/DunwichToggleSmallCardsClicked"
                                     tooltip="Adds/Removes Dunwich Horror Small Cards only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585458/0DF7214094F6D2364AD40D7DE36E9FC2646F3A6F/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516585458/0DF7214094F6D2364AD40D7DE36E9FC2646F3A6F/" />
                                 </ToggleButton>
                             </Cell>
                             <Cell id="DunwichMonstersImageCell">
                                 <ToggleButton id="DunwichMonsterImageToggle" class="iconButton"
                                     onValueChanged="19615d/DunwichToggleMonsterClicked"
                                     tooltip="Adds/Removes Dunwich Horror Monsters only.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441497/48C4B9518DBBD1543BB34831E1DDCB466E6EDAD3/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870521441497/48C4B9518DBBD1543BB34831E1DDCB466E6EDAD3/" />
                                 </ToggleButton>
                             </Cell>
                         </Row>
@@ -245,11 +206,11 @@
                                 <ToggleButton class="iconButton"
                                     onValueChanged="19615d/MiskatonicToggleClicked"
                                     tooltip="Adds/Removes Miskatonic Horror Double expansion Locations, Mythos and Gate cards.">
-                                    <Image
-                                        image="https://steamusercontent-a.akamaihd.net/ugc/43444870516586744/451856466147D381DEAF36278E645C4E13B942AA/"
-                                    />
+                                    <Image image="https://steamusercontent-a.akamaihd.net/ugc/43444870516586744/451856466147D381DEAF36278E645C4E13B942AA/" />
                                 </ToggleButton>
                             </Cell>
+                            <Cell />
+                            <Cell />
                         </Row>
                     </TableLayout>
                 </Cell>
