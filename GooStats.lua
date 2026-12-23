@@ -19,8 +19,8 @@ local GooStats = {
         "The Investigators must, as a group, choose one Ally in play or one investigator. If an Ally is chosen, it is returned to the box. If an investigator is chosen, that investigator is devoured.",
         "13",
     },
-    ["Azathoth (Base)"] ={
-        "Azathoth (Base)",
+    ["Azathoth (Arkham Horror Base)"] ={
+        "Azathoth (Arkham Horror Base)",
         "Since Azathoth promises nothing except destruction, only the insane worship him. However, their fanaticism gives them strength. Maniacs have their toughness increased by 1.",
         "Absolute Destruction - If Azathoth awakens, the game is over and the investigators lose.",
         "No start of Battle effects",
@@ -59,8 +59,8 @@ local GooStats = {
         "Roll a die. Each investigator must lose a total of that many Clue tokens, Stamina, and/or Sanity or be devoured. Any weapon used in an attack against Cthugha is discarded after the attack is made.",
         "13",
     },
-    ["Cthulhu (Base)"] ={
-        "Cthulhu (Base)",
+    ["Cthulhu (Arkham Horror Base)"] ={
+        "Cthulhu (Arkham Horror Base)",
         "Cthulhu's worshippers often have the Innsmouth Look, a sign of monstrous ancestors. Cultists have a horror rating of -2 and a horror damage of 2 Sanity.",
         "Dreams of Madness - While Cthulhu stirs in his slumber, investigators have their maximum Sanity and maximum Stamina reduced by 1.",
         "No start of Battle effects",
@@ -69,8 +69,8 @@ local GooStats = {
         "Each investigator lowers either his maximum Sanity or Maximum Stamina by 1 (his choice). After Cthulhu attacks 1 doom token is placed back on Cthulhu's doom track if it isn't already full.",
         "13",
     },
-    ["Cthulhu (Arkham Nights)"] ={
-        "Cthulhu (Arkham Nights)",
+    ["Cthulhu (Arkham Knights)"] ={
+        "Cthulhu (Arkham Knights)",
         "Cthulhu's worshippers often have the Innsmouth Look, a sign of monstrous ancestors. Cultists are Aquatic, have a horror rating of -2 and a horror damage of 2 Sanity.",
         "Madness Without End - While Cthulhu stirs in his slumber, investigators have their maximum Sanity and maximum Stamina reduced by 1. Each time an investigator is knocked unconscious, his maximum Stamina is reduced by 1. Each time an investigator is driven insane, his maximum Santiy is reduced by 1.",
         "No start of Battle effects",
@@ -79,8 +79,8 @@ local GooStats = {
         "Each investigator lowers either his maximum Sanity or Maximum Stamina by 1 (his choice). After Cthulhu attacks 1 doom token is placed back on Cthulhu's doom track if it isn't already full.",
         "13",
     },
-    ["Daoloth (Arkham Nights)"] ={
-        "Daoloth (Arkham Nights)",
+    ["Daoloth (Arkham Knights)"] ={
+        "Daoloth (Arkham Knights)",
         "The followers of Daoloth are astronomers that can see into both the past and the future. When Cultists move, they do not follow normal movement rules. Instead, they move to the nearest investigator in a street area or unstable location.",
         "The Render of Veils - While Daoloth stirs in his slumber, immediately after each monster surge, replace all open gates, one at a time. Do this by reshuffling the gate into the pile of gate markers and drawing a new one to take its place. Then, discard all explored markers. This is not treated as a new gate opening (no doom tokens are added to the doom track and no monsters are drawn). Investigators are not drawn through these gates until the Arkham Encounter phase.",
         "No start of Battle effects",
@@ -119,8 +119,8 @@ local GooStats = {
         "Raise the terror level by 1. If it is 10 or higher, all investigators are devoured.",
         "12",
     },
-    ["Hastur (Base)"] ={
-        "Hastur (Base)",
+    ["Hastur (Arkham Horror Base)"] ={
+        "Hastur (Arkham Horror Base)",
         "Hastur's worshippers ride byakhee mounts that they call with enchanted whistles. Cultists are flying monsters and their combat rating is -2.",
         "The King in Yellow - While Hastur stirs in his slumber, the cost to seal a gate is 8 Clue tokens instead of 5.",
         "X is set to the current terror level.",
@@ -129,8 +129,8 @@ local GooStats = {
         "Each investigator must pass a Luck (+1) check or lose 2 Sanity. This check's modifier decreases by 1 each turn (+0 the 2nd turn, -1 the 3rd turn, etc.)",
         "13",
     },
-    ["Hastur (Arkham Nights)"] ={
-        "Hastur (Arkham Nights)",
+    ["Hastur (Arkham Knights)"] ={
+        "Hastur (Arkham Knights)",
         "Hastur's worshippers ride byakhee mounts that they call with enchanted whistles. Cultists are flying monsters and their combat rating is –2.",
         "The Unspeakable One - While Hastur stirs in his slumber, immediately after an investigator seals a gate, he or she must reduce his or her maximum Sanity by 1. (An investigator may seal a gate even if doing so would reduce his or her maximum Sanity to 0.)\n\nEach time an investigator in Arkham is driven insane or devoured, raise the Terror Level by 1.",
         "No start of Battle effects",
@@ -139,8 +139,8 @@ local GooStats = {
         "Each investigator must pass a Luck (+1) check or lose 2 Sanity. This check's modifier decreases by 1 each turn (+0 the 2nd turn, -1 the 3rd turn, etc.)",
         "13",
     },
-    ["Ithaqua (Base)"] ={
-        "Ithaqua (Base)",
+    ["Ithaqua (Arkham Horror Base)"] ={
+        "Ithaqua (Arkham Horror Base)",
         "Ithaqua's worshippers eat the flesh of their fellow men, gaining supernatural power through their dark practice. Cultists have their toughness increased by 2.",
         "Icy Winds - While Ithaqua stirs in his slumber, any investigator in a street area at the end of the Mythos phase loses 1 Stamina. In addition, all Weather cards are discarded without their special effects taking place.\nIf a non-weather environment card is in play and a new Mythos card is drawn with a weather environmental effect, all functions of the card are followed except for the environmental effect. The card is then discarded.",
         "Investigators must roll a die for every item they have, discarding the item on a failure.\nAt the start of battle, each investigator must roll one die separately for each item the investigator has.",
@@ -149,8 +149,8 @@ local GooStats = {
         "Each investigator must pass a Fight (+1) check or lose 2 Stamina. This check's modifier decreases by 1 each turn (+0 the 2nd turn, -1 the 3rd turn, etc.)",
         "11",
     },
-    ["Nyarlathotep (Base)"] ={
-        "Nyarlathotep (Base)",
+    ["Nyarlathotep (Arkham Horror Base)"] ={
+        "Nyarlathotep (Arkham Horror Base)",
         "Nyarlathotep has innumerable cults all over the world. Cultists have the Endless ability.",
         "A Thousand Masks - At the start of the game add the 5 Mask monsters to the cup. Multiple Mask monsters can be in play at once.\nAdd ALL Mask monsters to the cup at the beginning of the game.",
         "Any investigator with no Clue tokens is devoured.",
@@ -189,8 +189,8 @@ local GooStats = {
         "Rhan-Tegoth drains the blood from a victim. The investigator with the highest current Stamina (first player breaks ties) rolls dice equal to his Stamina and loses 1 Stamina for each failed die. For each Stamina Rhan-Tegoth drains, the investigators must inflict one extra success on him in order to defeat him.\nStamina loss inflicted by Rhan-Tegoth's attack cannot be prevented or reduced by any means.",
         "11",
     },
-    ["Shub-Niggurath (Base)"] ={
-        "Shub-Niggurath (Base)",
+    ["Shub-Niggurath (Arkham Horror Base)"] ={
+        "Shub-Niggurath (Arkham Horror Base)",
         "Shub-Niggurath's young are numberless. Dark Young have the Endless ability.",
         "Black Goat of the Woods - While Shub-Niggurath stirs in her slumber, all monsters have their toughness increased by 1.",
         "Any investigator with no monster trophies is devoured.",
@@ -239,8 +239,8 @@ local GooStats = {
         "The first player rolls dice equal to his focus. If he does not roll at least one success, he is devoured. If he rolls two or more successes he is Blessed. It takes twice as many successes as usual to remove each doom token from Yibb-Tstll's doom track.",
         "11",
     },
-    ["Yig (Base)"] ={
-        "Yig (Base)",
+    ["Yig (Arkham Horror Base)"] ={
+        "Yig (Arkham Horror Base)",
         "Yig's worshippers are actually disguised serpent people. Their bite is highly poisonous. Cultists have a combat rating of +0 and a combat damage of 4 Stamina.",
         "Yig's Anger - While Yig stirs in his slumber, he gains a doom token whenever a Cultist is defeated or an investigator is Lost in Time and Space.",
         "Every investigator is Cursed. Any investigator that already has a Curse is devoured.",
@@ -249,8 +249,8 @@ local GooStats = {
         "Each investigator must pass a Speed (+1) check or lose 1 Sanity and 1 Stamina. This check's modifier decreases by 1 each turn (+0 the 2nd turn, -1 the 3rd turn, etc.)",
         "10",
     },
-    ["Yig (Arkham Nights)"] ={
-        "Yig (Arkham Nights)",
+    ["Yig (Arkham Knights)"] ={
+        "Yig (Arkham Knights)",
         "Yig's worshippers are actually disguised serpent people. Their bite is highly poisonous. Cultists have a combat rating of +0 and a combat damage of 4 Stamina.",
         "The Father of Serpents - While Yig stirs in his slumber, he gains a doom token whenever a Cultist is defeated or an investigator is Lost in Time and Space. When a gate opens (including during setup), each investigator must pass a Sneak (+2) check or be Cursed. Reduce the modifier by 1 for each open gate.",
         "All Cursed investigators are devoured. Then all remaining investigators are Cursed.",
@@ -259,8 +259,8 @@ local GooStats = {
         "Each investigator must pass a Speed (+1) check or lose 1 Sanity and 1 Stamina. This check's modifier decreases by 1 each turn (+0 the 2nd turn, -1 the 3rd turn, etc.) If the results of an investigator's skill check include two or more 1s, he loses 1 Sanity and 1 Stamina. If the investigator is devoured as a result, no successes are scored and he fails the check.",
         "10",
     },
-    ["Yog-Sothoth (Base)"] ={
-        "Yog-Sothoth (Base)",
+    ["Yog-Sothoth (Arkham Horror Base)"] ={
+        "Yog-Sothoth (Arkham Horror Base)",
         "Yog-Sothoth's worshippers have powerful magical abilities. Cultists have Magical Immunity and a combat rating of -1.",
         "The Key and the Gate - While Yog-Sothoth stirs in his slumber, the difficulty to close or seal a gate increases by 1. In addition, any investigator Lost in Time and Space is devoured.\nThe difficulty increase caused by Yog-Sothoth's power The Key And The Gate does not affect the number of clue tokens required to seal a gate. The power only requires an extra success when attempting to close a gate.",
         "Any investigator with no gate trophies is devoured.",

@@ -1,5 +1,5 @@
 <Defaults>
-    <Panel class="GOOWindow" height="900" width="850" rectAlignment="MiddleRight"
+    <Panel class="GOOWindow" height="730" width="850" rectAlignment="MiddleRight"
     returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696980"
     outline="#404040" />
     <Panel class="TopBar" height="30" width="850" rectAlignment="UpperCenter" color="Black"
@@ -7,10 +7,13 @@
     <Button class="topButtons" height="20" width="20" rectAlignment="UpperRight" color="#eeeeee" />
     <Text class="WindowTitleGOO" text="GOO Status" fontSize="18" height="20"
     fontStyle="Bold" rectAlignment="UpperCenter" color="#FFFFFF" />
+    <Text class="GOOTEXT" fontSize="18" height="20"
+        fontStyle="Bold" rectAlignment="UpperCenter" color="#000000" />
     <Text class="Counter" text="0" active="true" fontSize="14" fontStyle="Bold"
     alignment="MiddleCenter" color="#346520" />
-    <Text class="GOOCurrStat" text="Normal" active="true" fontSize="14" fontStyle="Bold"
-    alignment="Center" color="#346520" />
+    <Text class="GOOCurrStat" active="true" fontSize="14" fontStyle="Bold"
+    alignment="MiddleLeft" color="Black" />
+    <Cell class="Label" width="140"/>
 </Defaults>
 
 <Panel class="GOOWindow" id="GOOWindow" active="false">
@@ -19,76 +22,92 @@
     <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5"
     onClick="minimizeGOOStats" />
     
-    <TableLayout width="830" height="850" rectAlignment="LowerLeft"
+    <TableLayout width="830" height="690" rectAlignment="LowerLeft" offsetXY="10 0"
     cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.8)"
-    autoCalculateHeight="true">
-    
-    <Row preferredHeight="30">
-        <Cell>
-            <Text id="GOOName" fontSize="18" fontStyle="Bold"
-            alignment="MiddleCenter">Ancient One</Text>
-        </Cell>
-    </Row>
-    
-    
-    <Row preferredHeight="24">
-        <Cell>
-            <Text id="GOOSlumberHeader" fontStyle="Bold"
-            alignment="MiddleCenter">Ancient One stirs in his slumber Effect</Text>
-        </Cell>
-    </Row>
-    
-    <Row>
-        <Cell><Text fontStyle="Bold">Worshippers</Text></Cell>
-        <Cell><Text id="GOOWorshippers" alignment="MiddleLeft">N/A</Text></Cell>
-    </Row>
-    
-    <Row>
-        <Cell><Text fontStyle="Bold">Power</Text></Cell>
-        <Cell><Text id="GOOPower" alignment="MiddleLeft">N/A</Text></Cell>
-    </Row>
-    
-    <Row preferredHeight="24">
-        <Cell>
-            <Text id="GOOFinalBattleHeader" fontStyle="Bold"
-            alignment="MiddleCenter">Ancient One Final Battle</Text>
-        </Cell>
-    </Row>
-    
-    <Row>
-        <Cell><Text fontStyle="Bold">Start of Battle</Text></Cell>
-        <Cell><Text id="GOOStartOfBattle" alignment="MiddleLeft">N/A</Text></Cell>
-    </Row>
-    
-    <Row>
-        <Cell><Text fontStyle="Bold">Combat Rating</Text></Cell>
-        <Cell><Text id="GOOCombatRating" alignment="MiddleLeft">N/A</Text></Cell>
-    </Row>
-    
-    <Row>
-        <Cell><Text fontStyle="Bold">Defences</Text></Cell>
-        <Cell><Text id="GOODefences" alignment="MiddleLeft">N/A</Text></Cell>
-    </Row>
-    
-    <Row>
-        <Cell><Text fontStyle="Bold">Attack</Text></Cell>
-        <Cell><Text id="GOOAttack" alignment="MiddleLeft">N/A</Text></Cell>
-    </Row>
-    
-    <Row preferredHeight="24">
-        <Cell><Text fontStyle="Bold">Total Doom Tokens</Text></Cell>
-        <Cell><Text id="GOOTotalDoomTokens" alignment="MiddleCenter">N/A</Text></Cell>
-    </Row>
-    
-    <Row preferredHeight="32">
-        <Cell>
-            <Text id="DoomTokensCounter">
-                <b># Doom Tokens</b>
-            </Text>
-        </Cell>
-        <Cell>
-            <Text class="Counter" id="DoomTokens">0</Text>
-        </Cell>
-    </Row>
-</TableLayout>
+    columnWidths="140 0" autoCalculateHeight="true">
+        <Row preferredHeight="30">
+            <Cell columnSpan="2">
+                <Text id="GOOName" fontSize="18" fontStyle="Bold"
+                alignment="MiddleCenter">Ancient One</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="30">
+            <Cell columnSpan="2">
+                <Text class="GOOTEXT" id="GOOSlumberHeader" fontStyle="Bold"
+                alignment="MiddleCenter">Ancient One stirs in his slumber Effect</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="80">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Worshippers</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOOWorshippers" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="190">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Power</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOOPower" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="30">
+            <Cell columnSpan="2">
+                <Text class="GOOTEXT" id="GOOFinalBattleHeader" fontStyle="Bold"
+                alignment="MiddleCenter">Ancient One Final Battle</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="80">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Start of Battle</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOOStartOfBattle" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="32">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Combat Rating</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOOCombatRating" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="32">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Defences</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOODefences" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="120">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Attack</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOOAttack" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="30">
+            <Cell class="Label">
+                <Text class="GOOCurrStat">Total Doom Tokens</Text>
+            </Cell>
+            <Cell>
+                <Text id="GOOTotalDoomTokens" fontSize="14" alignment="MiddleLeft">N/A</Text>
+            </Cell>
+        </Row>
+        <Row preferredHeight="32">
+            <Cell class="Label">
+                <Text id="DoomTokensCounter" alignment="MiddleLeft">
+                    <b># Doom Tokens</b>
+                </Text>
+            </Cell>
+            <Cell>
+                <Text class="Counter" id="DoomTokens" alignment="MiddleLeft">0</Text>
+            </Cell>
+        </Row>
+    </TableLayout>
 </Panel>
