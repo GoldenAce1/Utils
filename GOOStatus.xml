@@ -1,8 +1,8 @@
 <Defaults>
-    <Panel class="GOOWindow" height="730" width="850" rectAlignment="MiddleRight"
+    <Panel class="GOOWindow" height="710" width="830" rectAlignment="MiddleRight"
     returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696980"
     outline="#404040" />
-    <Panel class="TopBar" height="30" width="850" rectAlignment="UpperCenter" color="Black"
+    <Panel class="TopBar" height="30" width="830" rectAlignment="UpperCenter" color="Black"
     outline="#00008B" />
     <Button class="topButtons" height="20" width="20" rectAlignment="UpperRight" color="#eeeeee" />
     <Text class="WindowTitleGOO" text="GOO Status" fontSize="18" height="20"
@@ -22,7 +22,7 @@
     <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5"
     onClick="minimizeGOOStats" />
     
-    <TableLayout width="830" height="690" rectAlignment="LowerLeft" offsetXY="10 0"
+    <TableLayout width="830" height="690" rectAlignment="LowerLeft" offsetXY="0 0"
     cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.8)"
     columnWidths="140 0" autoCalculateHeight="true">
         <Row preferredHeight="30">
