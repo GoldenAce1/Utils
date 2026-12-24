@@ -19,10 +19,10 @@
 <Panel class="GOOWindow" id="GOOWindow" active="false">
     <Panel class="TopBar" id="TopBar" />
     <Text id="WindowTitleGOO" class="WindowTitleGOO" />
-    <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5"
+    <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 0"
     onClick="minimizeGOOStats" />
     
-    <TableLayout width="830" height="690" rectAlignment="LowerLeft" offsetXY="0 0"
+    <TableLayout width="830" height="690" rectAlignment="LowerLeft" offsetXY="0 -5"
     cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.8)"
     columnWidths="140 0" autoCalculateHeight="true">
         <Row preferredHeight="30">
